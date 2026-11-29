@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated_at": "2026-11-22T18:00:00+09:00",
+ "updated_at": "2026-11-29T18:00:00+09:00",
  "filters": {
   "industries": [
    "제조업",
@@ -16714,6 +16714,298 @@
    "brief_one": "IBK창공·신보 NEST와 동시 선정 시 택1",
    "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179818",
    "added_at": "2026-11-22"
+  },
+  {
+   "id": "586",
+   "file": "586-korail-ai-rail-booster.html",
+   "title": "2026년 한국철도공사 중소기업 산업안전 AI 전환 『AI-RAIL 부스터』 지원과제 중소기업 모집",
+   "summary": "산업안전 AI 전환을 희망하는 중소기업 10개사 이내에 기업당 600만원 내외의 단계별 컨설팅과 AI 안전 인프라를 현물로 지원한다.",
+   "tags": [
+    "산업안전 AX",
+    "컨설팅·인프라",
+    "한국철도공사·상생협력재단"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "경영/기타"
+   ],
+   "deadline_iso": "2026-11-30T18:00:00+09:00",
+   "deadline_display": "2026.11.30",
+   "meta": {
+    "지원": "컨설팅+AI 인프라",
+    "규모": "기업당 600만원 내외",
+    "마감": "11.30(월)18시"
+   },
+   "brief_one": "배점 30점이 철도 현장 연관성, 사업계획서에서 승부",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128083",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "587",
+   "file": "587-gg-west-hub-space-18th.html",
+   "title": "2026년 서부 경기문화창조허브 공간입주 18기 입주기업 모집",
+   "summary": "IP 기반 콘텐츠 분야 7년 미만 기업·예비창업자에게 부천 서부 경기문화창조허브 1인 지정석(1석 연 31.4만원)을 최대 24개월 제공한다.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "경기 부천"
+   ],
+   "industries": [
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-01T14:00:00+09:00",
+   "deadline_display": "2026.12.01",
+   "meta": {
+    "지원": "1인 지정석 입주",
+    "규모": "10석 이상",
+    "마감": "12.01(화)14시"
+   },
+   "brief_one": "1석 연 31.4만원, 1개월 내 본사 이전 필수",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179856",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "588",
+   "file": "588-kau-bi-tenant-dec.html",
+   "title": "2026년 한국항공대학교 창업보육센터 신규 입주기업 모집",
+   "summary": "예비창업자와 창업 5년 이내 기업에 고양 한국항공대 창업보육센터 보육실 6실(월 39.6만~88만원)을 3년 단위로 제공한다.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "경기 고양"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-03T23:59:00+09:00",
+   "deadline_display": "2026.12.03",
+   "meta": {
+    "지원": "보육실 입주",
+    "규모": "6실 각 1개사",
+    "마감": "12.03(목)"
+   },
+   "brief_one": "창업 5년 이내만, 보증보험·예치금 별도",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179879",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "589",
+   "file": "589-kicxup-seoul-tenant-dec.html",
+   "title": "2026년 12월 KICXUP 서울 입주기업 모집",
+   "summary": "설립 7년 미만 창업기업 3개사 내외에 서울 가산 KICXUP 사무공간과 산단 오픈이노베이션 매칭, 신보 보증·투자 연계를 제공한다.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "서울 가산"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-06T18:00:00+09:00",
+   "deadline_display": "2026.12.06",
+   "meta": {
+    "지원": "사무공간·보증 연계",
+    "규모": "3개사 내외",
+    "마감": "12.06(일)18시"
+   },
+   "brief_one": "공고상 공실은 4인실 1곳, 상주 80% 요건",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179852",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "590",
+   "file": "590-gtec-bi-bio-10th.html",
+   "title": "2026년 경기과학기술대학교 창업보육센터 제10차 신규창업기업(바이오 특화) 모집",
+   "summary": "창업 7년 이내 바이오헬스케어 기업·예비창업자에 시흥 경기과기대 보육센터 창업공간(49.5~135.3㎡)과 사업화 지원 제공.",
+   "tags": [
+    "창업보육",
+    "입주공간 · 바이오",
+    "경기 시흥"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-11T18:00:00+09:00",
+   "deadline_display": "2026.12.11",
+   "meta": {
+    "지원": "보육공간 입주",
+    "규모": "공고문 참조",
+    "마감": "12.11(금)18시"
+   },
+   "brief_one": "관리비 1년분·보증금을 입주 전 선납해야 한다",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179863",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "591",
+   "file": "591-ulsan-potential-seed-3rd.html",
+   "title": "2026년 3차 포텐셜 씨드(Potential Seed) 경작형 프로그램 참여기업 모집",
+   "summary": "창업 5년 이내 기술 스타트업(지역 무관)에 울산센터 펀드 2~3억 직접 투자와 TIPS 추천·후속투자 연계를 지원한다.",
+   "tags": [
+    "투자유치",
+    "직접투자 · TIPS 추천",
+    "울산창조경제혁신센터"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "투자유치"
+   ],
+   "deadline_iso": "2026-12-11T16:00:00+09:00",
+   "deadline_display": "2026.12.11",
+   "meta": {
+    "지원": "직접투자 2~3억",
+    "규모": "공고문 미기재",
+    "마감": "12.11(금)16시"
+   },
+   "brief_one": "업력 3~5년은 투자 유치 이력이 없어야 신청 가능",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128084",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "592",
+   "file": "592-sscg-gwanak-tenant-2026h2.html",
+   "title": "2026년 서울창업센터 관악 하반기 입주기업 모집",
+   "summary": "사업 개시 7년 미만(신산업 10년 이내) 창업기업 2개 팀에 서울창업센터 관악 4인실과 센터 프로그램을 최대 4년 지원한다.",
+   "tags": [
+    "창업보육",
+    "입주공간",
+    "서울 관악"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-11T18:00:00+09:00",
+   "deadline_display": "2026.12.11",
+   "meta": {
+    "지원": "4인실 입주",
+    "규모": "2개 팀 내외",
+    "마감": "12.11(금)18시"
+   },
+   "brief_one": "선정 후 1개월 내 본점 이전 못 하면 제외",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179878",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "593",
+   "file": "593-kdb-nextone-busan-6th.html",
+   "title": "2027년 상반기 KDB NextONE 부산 6기 스타트업 모집",
+   "summary": "창업 7년 이내 법인 15개사 내외에 산업은행 직접투자·V:Launch IR 연계·밀착보육과 부산 중구 입주공간을 5개월간 지원한다.",
+   "tags": [
+    "스타트업 보육 · 투자",
+    "부산 6기 모집",
+    "KDB 산업은행"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "직접투자·보육·공간",
+    "규모": "15개사 내외",
+    "마감": "12.18(금)18시"
+   },
+   "brief_one": "부울경은 우대일 뿐, 14기·대구 1기와 중복 불가",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128076",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "594",
+   "file": "594-sba-mideast-logistics-extra.html",
+   "title": "2026년 중동상황 대응 수출위기 극복 물류지원금 지원사업 추가모집 (지원 국가 확대)",
+   "summary": "서울 소재 중소 수출기업의 중동 상황 영향 수출 건 물류비 90%를 기업당 최대 3,000만원까지 사후 정산 지원한다.",
+   "tags": [
+    "수출 물류",
+    "물류비 지원",
+    "서울 한정"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "deadline_display": "예산 소진 시까지(~12.31)",
+   "meta": {
+    "지원": "인정 물류비 90%",
+    "규모": "기업당 최대 3,000만원",
+    "마감": "예산 소진 시"
+   },
+   "brief_one": "접수 순서 아닌 서류 완비 순서로 예산 배정",
+   "source_url": "https://www.sba.seoul.kr/Pages/BusinessApply/PostingDetail.aspx?p=0&mid=8aef17ef-d8e7-f111-b404-d4f5ef4a1e33",
+   "added_at": "2026-11-29"
+  },
+  {
+   "id": "595",
+   "file": "595-smart-factory-2027.html",
+   "title": "2027년 스마트공장 구축지원사업 (정부일반형·제조AI특화·자율형공장·상생형 AX선도모델)",
+   "summary": "국내 중소·중견 제조기업에 스마트공장·AI공장 구축비를 정부일반형 2억·제조AI 2억·자율형 6억·AX선도 12억 한도로 지원한다.",
+   "tags": [
+    "스마트공장",
+    "AI·DX 구축",
+    "중소벤처기업부"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-06T17:00:00+09:00",
+   "deadline_display": "2027.01.06",
+   "meta": {
+    "지원": "구축비 40~70%",
+    "규모": "최대 2억~12억",
+    "마감": "1.6(수)17시"
+   },
+   "brief_one": "4개 사업 중 하나만 신청, 권역별 자부담 차등",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128085",
+   "added_at": "2026-11-29"
   }
  ],
  "clients": [
