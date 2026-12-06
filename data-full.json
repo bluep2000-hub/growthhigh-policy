@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated_at": "2026-11-29T18:00:00+09:00",
+ "updated_at": "2026-12-06T18:00:00+09:00",
  "filters": {
   "industries": [
    "제조업",
@@ -17128,6 +17128,267 @@
    "brief_one": "현금 지원이 아니라 컨설팅 용역으로 제공",
    "source_url": "https://www.kipa.org/kipa/ip001/kw_business_1502.jsp?mode=view&article_no=124643&board_wrapper=%2Fkipa%2Fip001%2Fkw_business_1502.jsp&pager.offset=0&board_no=28&default:category_id=238",
    "added_at": "2026-12-04"
+  },
+  {
+   "id": "600",
+   "file": "600-gmep-2027-medical-export.html",
+   "title": "2027 글로벌 의료기기 수출상담회(GMEP 2027) 참가기업 모집",
+   "summary": "의료기기 분야 국내기업이 2027.3.18~19 COEX에서 해외 바이어 160개사와 1:1 수출상담. 쇼케이스 20개사·계약 체결식은 별도 모집.",
+   "tags": [
+    "의료기기",
+    "수출상담회",
+    "KOTRA"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-18T23:59:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "바이어 1:1 상담",
+    "규모": "바이어 160개사",
+    "마감": "12.18(금)"
+   },
+   "brief_one": "쇼케이스·계약 체결식은 메일로 따로 신청해야 함",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128232",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "601",
+   "file": "601-sb-online-ad-4th.html",
+   "title": "2026년 소상공인 온라인 홍보 지원사업 참여기업 4차 모집",
+   "summary": "소상공인 40개사에 네이버·카카오 포털 광고(광고비 160만원 내외) 대행과 컨설팅·코칭 지원. 정부지원 247.5만원, 자부담 27.5만원+부가세.",
+   "tags": [
+    "판로·마케팅",
+    "포털 광고",
+    "한국중소벤처기업유통원"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-10T18:00:00+09:00",
+   "deadline_display": "2026.12.10",
+   "meta": {
+    "지원": "정부지원 247.5만원",
+    "규모": "40개사 내외",
+    "마감": "12.10(목)18시"
+   },
+   "brief_one": "8개 사업 합산 600만원 한도 넘으면 탈락 처리",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128188",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "602",
+   "file": "602-modu-retry-ir-package.html",
+   "title": "모두의 창업 프로젝트 IR 고도화 패키지 재도전자 모집 (동국대 BMC창업보육센터)",
+   "summary": "모두의 창업 프로젝트 재도전자 4개팀에 1:1 IR 컨설팅, 투자자용 피치덱 제작, 발표 코칭, 모의 데모데이를 지원.",
+   "tags": [
+    "투자유치",
+    "IR 컨설팅",
+    "모두의 창업 재도전자 한정"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "투자유치"
+   ],
+   "deadline_iso": "2026-12-10T18:00:00+09:00",
+   "deadline_display": "2026.12.10",
+   "meta": {
+    "지원": "IR 컨설팅+피치덱",
+    "규모": "4개팀",
+    "마감": "12.10(목)18시"
+   },
+   "brief_one": "모두의 창업 재도전자만, 기제출 서류로 평가",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179929",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "603",
+   "file": "603-molit-startup-center-pangyo.html",
+   "title": "2026년 국토교통 창업지원센터 입주기업 추가 모집",
+   "summary": "업력 7년 이내 국토교통 분야 혁신기술 기업 2개사에 판교 제2테크노밸리 전용 사무공간과 교육·컨설팅·기술금융 연계를 제공한다.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "국토교통 분야 한정"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-11T18:00:00+09:00",
+   "deadline_display": "2026.12.11",
+   "meta": {
+    "지원": "전용 사무공간·교육",
+    "규모": "2개사 이내",
+    "마감": "12.11(금)18시"
+   },
+   "brief_one": "추가 모집 2자리, 국토교통 아이템 아니면 요건 탈락",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179943",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "604",
+   "file": "604-kibo-culture-guarantee-dec.html",
+   "title": "2026년 문화산업특화보증 (12월 공고)",
+   "summary": "게임·방송·영화 등 9개 분야 콘텐츠 제작사에 기획·제작 자금을 제작비 20~40%, 최대 10억원까지 기보 보증으로 지원. 12월 3주차 마감 예정.",
+   "tags": [
+    "콘텐츠",
+    "보증",
+    "콘진원·기보"
+   ],
+   "industries": [
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "정책자금"
+   ],
+   "deadline_iso": "2026-12-18T23:59:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "제작비 20~40% 보증",
+    "규모": "최대 10억원",
+    "마감": "12월 3주차(예정)"
+   },
+   "brief_one": "상시 접수 끝, 12월 3주차 마감 예정",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128246",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "605",
+   "file": "605-jungnang-startup-center-2027.html",
+   "title": "2026년 중랑창업지원센터 신규 입주기업 모집 (2027년 2월 입주)",
+   "summary": "창업 7년 미만 기업·예비창업자 10개사에 중랑창업지원센터 독립형(월 20만원)·공유형(월 3만원) 사무공간과 교육·컨설팅을 제공한다.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "서울 중랑구"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "사무공간·교육·컨설팅",
+    "규모": "10개사",
+    "마감": "12.18(금)18시"
+   },
+   "brief_one": "독립형 4인실 월 20만원, 본사 센터 이전 의무",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179931",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "606",
+   "file": "606-seafood-trade-meet-2027h1.html",
+   "title": "2027년 상반기 무역상담회 참가업체 모집 (수산식품 수출업체)",
+   "summary": "수산식품 수출업체 54개사 내외를 미국 LA·태국·중국 천진·싱가포르 무역상담회에 보내 바이어 1:1 상담과 1인 숙박·통역을 지원한다.",
+   "tags": [
+    "수출",
+    "무역상담회",
+    "수협중앙회"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-28T23:00:00+09:00",
+   "deadline_display": "2026.12.28",
+   "meta": {
+    "지원": "1인 숙박·통역",
+    "규모": "54개사 내외",
+    "마감": "12.28(월)23시"
+   },
+   "brief_one": "항공료 자부담·대면 필참, 선정 후 취소 시 1년 제한",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128231",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "607",
+   "file": "607-heb-central-market-texas.html",
+   "title": "2027년 Central Market/H·E·B 입점 지원 사업",
+   "summary": "화장품·생활 소비재 기업 30여개사에 텍사스 Central Market 한국 테마 행사(2027.9)와 연계해 벤더 상담부터 입점 절차까지 지원한다.",
+   "tags": [
+    "수출",
+    "미국 유통망 입점",
+    "KOTRA 달라스무역관"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "deadline_display": "2026.12.31",
+   "meta": {
+    "지원": "참가비 무료",
+    "규모": "30여개사",
+    "마감": "12.31(목)"
+   },
+   "brief_one": "'26년 수출액 1만달러 이하 기업만 신청 가능",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128212",
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "608",
+   "file": "608-gg-anyang-startup-space-2027.html",
+   "title": "2027년 창업혁신공간 남서부권역(안양) 신규 입주기업 공고",
+   "summary": "예비~창업 3년 이내 기술창업기업 23개사에 안양 창업혁신공간 좌석(무상)·독립실(월관리비 4.4만원)과 메이커스페이스·멘토링을 지원한다.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "경기 안양"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2027-01-03T23:50:00+09:00",
+   "deadline_display": "2027.01.03",
+   "meta": {
+    "지원": "좌석 무상·독립실",
+    "규모": "23개사",
+    "마감": "01.03(일)23:50"
+   },
+   "brief_one": "키움은 업력 1~3년에 매출·투자·고용 실적 하나 필수",
+   "source_url": "https://www.gsp.or.kr/supportProject/UVSD0001.do?sportSeq=6440",
+   "added_at": "2026-12-06"
   }
  ],
  "clients": [
