@@ -4,30 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2026년 인공지능(AI) 기술사업화 지원사업 — GROWTH'HIGH</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ───── 그로스하이 표준형 검토서 — 공통 스타일 ───── */
 
 :root {
   --bg: #FFFFFF;
-  --surface: #FAFAF7;
-  --surface-alt: #F4F2EC;
-  --ink: #0A0A0A;
-  --ink-muted: #4A4A4A;
-  --ink-subtle: #8A8A8A;
-  --line: #E8E6DD;
-  --line-strong: #C9C5B4;
+  --surface: #F6F7F9;
+  --surface-alt: #EEF1F5;
+  --ink: #16181D;
+  --ink-muted: #474B54;
+  --ink-subtle: #6B717C;
+  --line: #E4E6EB;
+  --line-strong: #CDD1D9;
 
-  --brand: #0A1828;
-  --brand-soft: #E5E8ED;
+  --brand: #0D1B4C;
+  --brand-soft: #E8ECF6;
+  --blue: #1246D6;
+  --blue-soft: #EEF3FD;
 
-  --urgent: #C73E2C;
-  --urgent-soft: #FBEAE7;
-  --warning: #A8771E;
-  --warning-soft: #FAF3E0;
+  --urgent: #C8371F;
+  --urgent-soft: #FCEDEA;
+  --warning: #C2491A;
+  --warning-soft: #FDF1EA;
   --success: #2E6B4F;
   --success-soft: #E5F0EA;
   --info-soft: #EEF2F7;
@@ -43,7 +42,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
-  font-feature-settings: "ss01", "ss02";
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
 }
@@ -60,8 +61,8 @@ body {
   justify-content: space-between;
   align-items: baseline;
   padding-bottom: 20px;
-  border-bottom: 2px solid var(--ink);
-  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 48px;
 }
 
 .logo {
@@ -71,7 +72,7 @@ body {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  color: var(--brand);
   line-height: 1;
 }
 
@@ -88,22 +89,18 @@ body {
 
 .logo .tagline {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-subtle);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .doc-meta {
   text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-subtle);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   line-height: 1.6;
 }
 
@@ -126,33 +123,30 @@ body {
 
 .label-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--brand);
   background: var(--brand-soft);
-  padding: 5px 11px;
-  border-radius: 2px;
+  padding: 5px 10px;
+  border-radius: 4px;
 }
 
 .label-tag.alt { background: var(--surface-alt); color: var(--ink-muted); }
 
 .doc-title {
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  margin-bottom: 14px;
-  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  color: var(--brand);
+  text-wrap: balance;
 }
 
 .doc-subtitle {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
   font-weight: 500;
-  letter-spacing: -0.005em;
 }
 
 /* ─── D-day Strip (status colors) ─── */
@@ -160,51 +154,30 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 16px 20px;
-  margin-bottom: 64px;
-  border-left: 4px solid;
+  padding: 14px 20px;
+  margin-bottom: 56px;
+  border-radius: 8px;
 }
 
-.dday-strip.urgent { background: var(--urgent-soft); border-left-color: var(--urgent); }
-.dday-strip.warning { background: var(--warning-soft); border-left-color: var(--warning); }
-.dday-strip.closed { background: var(--closed-soft); border-left-color: var(--closed); }
+.dday-strip.urgent { background: var(--urgent-soft); }
+.dday-strip.warning { background: var(--warning-soft); }
+.dday-strip.upcoming { background: var(--blue-soft); }
+.dday-strip.closed { background: var(--closed-soft); }
 
 .dday-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1;
-  position: relative;
-  padding-left: 18px;
 }
 
 .dday-strip.urgent .dday-badge { color: var(--urgent); }
 .dday-strip.warning .dday-badge { color: var(--warning); }
+.dday-strip.upcoming .dday-badge { color: var(--brand); }
 .dday-strip.closed .dday-badge { color: var(--closed); }
 
-.dday-badge::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.dday-strip.urgent .dday-badge::before { background: var(--urgent); animation: pulse 2s infinite; }
-.dday-strip.warning .dday-badge::before { background: var(--warning); animation: pulse 2.5s infinite; }
-.dday-strip.closed .dday-badge::before { background: var(--closed); }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-  50% { opacity: 0.4; transform: translateY(-50%) scale(1.5); }
-}
-
 .dday-text {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink);
   flex: 1;
   line-height: 1.5;
@@ -213,16 +186,13 @@ body {
 .dday-text strong { font-weight: 700; }
 
 /* ─── Section ─── */
-section { margin-bottom: 64px; }
+section { margin-bottom: 56px; }
 
 .section-header {
-  margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--ink);
+  margin-bottom: 20px;
 }
 
 .section-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-subtle);
@@ -234,10 +204,10 @@ section { margin-bottom: 64px; }
 .section-en .num { color: var(--urgent); margin-right: 6px; }
 
 .section-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 /* ─── A. Meta Grid ─── */
@@ -247,8 +217,9 @@ section { margin-bottom: 64px; }
   gap: 0;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .meta-cell {
@@ -261,19 +232,17 @@ section { margin-bottom: 64px; }
 .meta-cell:nth-last-child(-n+2) { border-bottom: none; }
 
 .meta-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-subtle);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .meta-value {
   font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -284,14 +253,15 @@ section { margin-bottom: 64px; }
 }
 
 .source-link a {
-  color: var(--brand);
-  text-decoration: none;
-  border-bottom: 1px solid var(--brand-soft);
-  transition: border-color 0.2s;
-  font-weight: 500;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(18,70,214,.3);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+  font-weight: 600;
 }
 
-.source-link a:hover { border-bottom-color: var(--brand); }
+.source-link a:hover { text-decoration-color: var(--blue); }
 
 /* ─── B. Core Cards ─── */
 .core-cards {
@@ -302,27 +272,13 @@ section { margin-bottom: 64px; }
 }
 
 .core-card {
-  padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: all 0.25s ease;
-  position: relative;
-}
-
-.core-card:hover { transform: translateY(-2px); border-color: var(--ink); }
-
-.core-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--ink);
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
 }
 
 .card-num {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-subtle);
@@ -341,17 +297,16 @@ section { margin-bottom: 64px; }
 .card-headline {
   font-size: 18px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
   margin-bottom: 12px;
-  color: var(--ink);
+  color: var(--brand);
   letter-spacing: -0.025em;
 }
 
 .card-body {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-muted);
-  line-height: 1.65;
-  letter-spacing: -0.005em;
+  line-height: 1.7;
 }
 
 /* ─── Tables ─── */
@@ -372,7 +327,6 @@ section { margin-bottom: 64px; }
 }
 
 .block-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 500;
   color: var(--ink-subtle);
@@ -393,7 +347,6 @@ table.tracks thead { background: var(--surface); }
 table.tracks th {
   text-align: left;
   padding: 13px 18px;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -416,7 +369,6 @@ table.tracks .track-name { font-weight: 700; }
 
 .new-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 700;
   color: var(--warning);
@@ -452,7 +404,6 @@ table.tracks .track-name { font-weight: 700; }
 .highlight-box.info .highlight-title { color: var(--brand); }
 
 .highlight-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -498,28 +449,16 @@ table.tracks .track-name { font-weight: 700; }
 .checklist-group {
   background: var(--bg);
   border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 22px 26px;
   margin-bottom: 14px;
 }
 
 .group-title {
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--brand);
   margin-bottom: 14px;
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.group-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
 }
 
 .checklist {
@@ -532,8 +471,8 @@ table.tracks .track-name { font-weight: 700; }
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
 }
 
@@ -541,6 +480,7 @@ table.tracks .track-name { font-weight: 700; }
   width: 16px;
   height: 16px;
   border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
   flex-shrink: 0;
   margin-top: 4px;
   cursor: pointer;
@@ -551,8 +491,8 @@ table.tracks .track-name { font-weight: 700; }
 .check:hover { border-color: var(--ink); }
 
 .check.checked {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--brand);
+  border-color: var(--brand);
   position: relative;
 }
 
@@ -568,11 +508,10 @@ table.tracks .track-name { font-weight: 700; }
   transform: rotate(45deg);
 }
 
-.checklist li.bonus { color: var(--brand); font-weight: 500; }
+.checklist li.bonus { color: var(--ink); }
 
 .new-inline {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 700;
   color: var(--warning);
@@ -588,17 +527,17 @@ table.tracks .track-name { font-weight: 700; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: var(--brand);
-  text-decoration: none;
+  font-size: 14px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(18,70,214,.3);
+  text-underline-offset: 3px;
   margin: 18px 0;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--brand-soft);
-  font-weight: 500;
-  transition: border-color 0.2s;
+  font-weight: 600;
+  transition: text-decoration-color 0.2s;
 }
 
-.pdf-link:hover { border-bottom-color: var(--brand); }
+.pdf-link:hover { text-decoration-color: var(--blue); }
 
 /* ─── Details ─── */
 details.more {
@@ -625,7 +564,6 @@ details.more summary::-webkit-details-marker { display: none; }
 
 details.more summary::before {
   content: '+';
-  font-family: 'JetBrains Mono', monospace;
   font-size: 18px;
   font-weight: 400;
   color: var(--ink-subtle);
@@ -653,7 +591,6 @@ details.more h4 {
 details.more h4:first-child { margin-top: 8px; }
 
 details.more h4 .en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 500;
   color: var(--ink-subtle);
@@ -688,9 +625,9 @@ details.more p {
 
 /* ─── Footer ─── */
 .doc-footer {
-  margin-top: 80px;
+  margin-top: 72px;
   padding-top: 24px;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line-strong);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -699,20 +636,19 @@ details.more p {
 }
 
 .footer-brand {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--brand);
   letter-spacing: -0.01em;
 }
 
 .footer-brand .apostrophe { color: var(--urgent); }
 
 .footer-meta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-subtle);
-  letter-spacing: 0.06em;
+  line-height: 1.6;
   text-align: right;
 }
 
@@ -734,8 +670,6 @@ details.more p {
 @media print {
   body { background: white; }
   .doc { padding: 0; max-width: 100%; }
-  .core-card:hover { transform: none; }
-  .dday-badge::before { animation: none; }
   details.more[open] summary { display: none; }
   details.more .more-content { padding: 0; border: none; }
 }
@@ -758,13 +692,12 @@ details.more p {
 .gh-fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
 .gh-fab.open .gh-fab-menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
 .gh-fab-item{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;box-shadow:0 4px 16px rgba(10,24,40,.13);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--brand);white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
-.gh-fab-item:hover{transform:translateX(-3px);box-shadow:0 6px 20px rgba(10,24,40,.2);}
-.gh-fab-ico{font-size:16px;line-height:1;}
-.gh-fab-cta{background:var(--urgent);color:#fff;border-color:var(--urgent);}
-.gh-fab-cta:hover{background:#B33523;}
+.gh-fab-item:hover{background:var(--surface);}
+.gh-fab-cta{background:var(--blue);color:#fff;border-color:var(--blue);}
+.gh-fab-cta:hover{background:#0E39B0;}
 .gh-fab-toggle{position:relative;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;background:var(--brand);color:#fff;box-shadow:0 6px 22px rgba(10,24,40,.32);font-family:inherit;display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease;}
-.gh-fab-toggle:hover{transform:scale(1.06);}
-.gh-fab.open .gh-fab-toggle{background:var(--ink);}
+.gh-fab-toggle:hover{background:#16286A;}
+.gh-fab.open .gh-fab-toggle{background:var(--brand);}
 .gh-fab-toggle-open{display:inline-flex;}
 .gh-fab-toggle-close{display:none;font-size:22px;line-height:1;}
 .gh-fab.open .gh-fab-toggle-open{display:none;}
@@ -772,48 +705,152 @@ details.more p {
 @media print{.gh-fab{display:none !important;}.pdf-modal{display:none !important;}}
 @media (max-width:480px){.gh-fab{right:16px;bottom:16px;}.gh-fab-toggle{width:54px;height:54px;}.gh-fab-item{padding:10px 14px;font-size:13px;}}
 
+/* 상단 개요: 확정안(review-595) 그대로 */
+:root{--navy:#0D1B4C;--body:#33363D;--muted:#5F6673;--deadline:#D2531C;--deadline-soft:#FCEFE8;--soft:#F6F7F9}
+.top .wrap{display:flex;align-items:center;height:60px;max-width:1120px}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand img{width:26px;height:26px;display:block}
+.brand i{font-style:normal;color:var(--blue)}
+.top .back{margin-left:auto;display:inline-block;padding:10px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.top .back:hover{color:var(--ink);text-decoration:underline}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.btn svg{flex:none}
+.org{margin:0 0 10px;font-size:14px;color:var(--muted)}
+h1{margin:0;font-size:28px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
+.h1-sub{display:block;margin-top:4px;font-size:.68em;font-weight:600;color:var(--body);letter-spacing:-.01em}
+.status{margin:18px 0 0;padding:14px 16px;border-radius:8px;background:var(--soft);color:var(--body)}
+.status .end{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.status .sub{display:block;margin-top:2px;font-size:14px}
+.status .dd{font-weight:800;color:var(--ink)}
+.status.soon,.status.upcoming{background:var(--deadline-soft)}
+.status.soon .dd,.status.upcoming .dd,.status.soon .end{color:var(--deadline)}
+.status.closed{background:var(--soft);color:var(--muted)}
+
+.glance{margin:28px 0 0;border-top:2px solid var(--navy)}
+.glance div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.glance dt{color:var(--muted);font-size:15px}
+.glance dd{margin:0;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#16286a}
+.head{margin-bottom:56px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s ease-out,transform .2s ease-out;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .glance div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* 사업 핵심: 다안 */
+/* 다. 원래 카드 다듬기 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:24px;border:1px solid var(--line-strong);border-radius:10px;background:#fff}
+.card h3{margin:0 0 16px;font-size:21px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--ink-muted)}
+.card li small{display:block;font-size:13.5px;color:var(--ink-subtle)}
+.card .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.card .rates div{padding:6px 0 5px;border:1px solid var(--line-strong);border-radius:6px;text-align:center}
+.card .rates dt{font-size:12.5px;color:var(--ink-subtle)}
+.card .rates dd{margin:0;font-size:18px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.cards strong{color:var(--ink);font-weight:700;white-space:nowrap}
+.nw{white-space:nowrap}
+@media (max-width:720px){.cards{grid-template-columns:1fr;gap:28px}}
+
+/* 자격 묶음 토글 */
+details.checklist-group{padding:0}
+details.checklist-group summary.group-title{display:flex;align-items:center;justify-content:space-between;margin:0;padding:18px 24px;cursor:pointer;list-style:none;user-select:none}
+details.checklist-group summary::-webkit-details-marker{display:none}
+details.checklist-group summary::after{content:"";width:8px;height:8px;margin-left:16px;border-right:2px solid var(--ink-subtle);border-bottom:2px solid var(--ink-subtle);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease-out;flex:none}
+details.checklist-group[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.checklist-group summary:hover{background:var(--surface);border-radius:10px}
+details.checklist-group .checklist{padding:4px 24px 22px}
+
+/* 선택·포커스 */
+::selection { background: #D6E0FA; color: var(--brand); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt=""><span>GROWTH<i>'</i>HIGH</span></a>
+    <a class="back" href="./">전체 지원사업 보기</a>
+  </div>
+</header>
 <div class="doc">
-  <header class="brand-header">
-    <div class="logo"><img class="logo-symbol" src="logo.png" alt="GROWTH'HIGH"><span class="logo-text">GROWTH<span class="apostrophe">'</span>HIGH<span class="tagline">Scale-up Studio</span></span></div>
-    <div class="doc-meta"><strong>지원사업 검토 서식</strong>v1.0 STANDARD · 2026.12.07</div>
-  </header>
-  <div class="title-block">
-<div class="label-row"><span class="label-tag">R&D · AI</span><span class="label-tag alt">서울형 R&D</span><span class="label-tag alt">서울경제진흥원</span></div>
-<h1 class="doc-title">2026년 인공지능(AI) 기술사업화 지원사업</h1>
-<div class="doc-subtitle">서울 소재 중소기업 주관 산·학·연 컨소시엄 · 총 60억원 · 과제당 최대 2억원(피지컬 AI 5억원)</div>
-</div>
-<div class="dday-strip closed" data-deadline="2026-03-10T16:00:00+09:00">
-<div class="dday-badge">CLOSED</div>
-<div class="dday-text"><strong>마감 완료</strong> · 2026.03.10 종료 · 참고용 (2027년 공고 전)</div>
-</div>
-<section>
-<div class="section-header"><div class="section-en"><span class="num">A</span>Project Overview</div><h2 class="section-title">사업 개요</h2></div>
-<div class="meta-grid"><div class="meta-cell"><div class="meta-label">지원대상 / Eligibility</div><div class="meta-value">서울 관할 세무서에 사업자등록(본점·지점)한 중소기업이 주관하고 대학·연구소 1곳 이상이 공동 참여하는 컨소시엄, TRL 6단계 이상 과제</div></div><div class="meta-cell"><div class="meta-label">지원규모 / Scale</div><div class="meta-value">총 60억원 · 일반형 20개, AI+X(첨단제조) 5개, 피지컬 AI 2개 과제 내외</div></div><div class="meta-cell"><div class="meta-label">지원내용 / Support</div><div class="meta-value">기술개발·시제품 제작·시험인증 연구개발비 (일반형·AI+X 최대 2억원, 피지컬 AI 최대 5억원) + 연구지표 진단·현장 어드바이저 등 연계 지원</div></div><div class="meta-cell"><div class="meta-label">사업기간 / Period</div><div class="meta-value">협약체결일부터 최대 12개월</div></div><div class="meta-cell"><div class="meta-label">신청기간 / Period</div><div class="meta-value">2026.02.12 09:00 ~ 03.10(화) 16:00 (공고 2026.01.30)</div></div><div class="meta-cell"><div class="meta-label">주관 / Host</div><div class="meta-value">서울특별시 · 서울경제진흥원(SBA) 서울R&D지원센터</div></div><div class="meta-cell"><div class="meta-label">신청 / Apply</div><div class="meta-value">서울R&D지원센터 종합관리시스템 (seoul.rnbd.kr)</div></div></div>
-<div class="source-link"><a href="javascript:void(0)" onclick="openPdfModal()">→ 공고문 원본 보기 (PDF)</a> &nbsp; · &nbsp; 2026년 인공지능(AI) 기술사업화 지원사업 수정공고(2026.1.30) · 대학 또는 연구소 1곳 이상을 공동연구개발기관으로 넣어야 신청 가능</div>
-</section>
-<section>
-<div class="section-header"><div class="section-en"><span class="num">B</span>Program Essentials</div><h2 class="section-title">사업 핵심</h2></div>
-<div class="core-cards"><div class="core-card"><div class="card-num">B.01</div><div class="card-label">핵심 1 / Point</div><div class="card-headline">대학·연구소 1곳 이상<br>컨소시엄 필수</div><div class="card-body">주관연구개발기관은 서울 관할 세무서에 사업자등록한 본점 또는 지점이 있는 중소기업이고, 종된사업장만 서울에 둔 경우는 해당하지 않는다. 공동연구개발기관에 대학 또는 연구소가 1곳 이상 반드시 들어가야 하며 기업끼리만 구성한 컨소시엄은 신청할 수 없다. 공동연구개발기관은 지역 제한이 없고 중견·대기업과 외국법인도 참여할 수 있다.</div></div><div class="core-card"><div class="card-num">B.02</div><div class="card-label">핵심 2 / Point</div><div class="card-headline">시 지원 75%,<br>기관부담 25% 이상</div><div class="card-body">시지원연구개발비는 전체 연구개발비의 75% 이내이고 기관은 25% 이상을 부담하며, 그중 현금은 기관부담금의 10% 이상이다. 시 지원 2억원이면 전체 266,667,000원, 기관부담 66,667,000원(현금 6,667,000원)이다. 최종평가 '우수'·'보통' 과제는 사용한 시지원연구개발비의 5%(중소기업 기준)를 정액 기술료로 낸다.</div></div><div class="core-card"><div class="card-num">B.03</div><div class="card-label">핵심 3 / Point</div><div class="card-headline">서류 2배수 → 발표<br>1.3배수 → 통합선발</div><div class="card-body">서류평가 60점 이상 과제 중 지원목표의 2배수 내외를 발표평가에 올리고, 발표평가 60점 이상 과제 중 1.3배수 내외를 현장점검한 뒤 최종선정위원회가 확정한다. 일반형·AI+X(첨단제조)는 이후 통합선발위원회에서 예비 과제끼리 다시 겨뤄 고득점순으로 추가 선발할 수 있다. 우대가점은 발표평가에 반영하며 최대 5점이다.</div></div></div>
-<div class="table-block"><div class="block-header"><div class="block-title">분야별 지원 규모</div><div class="block-en">Tracks</div></div><table class="tracks"><thead><tr><th>분야</th><th>과제 수</th><th>과제당 지원</th><th>기간</th><th>대상 과제</th></tr></thead><tbody><tr><td class="track-name">일반형</td><td>20개 내외</td><td>최대 2억원</td><td>최대 1년</td><td>자유공모 · 학습과 추론, 시각·언어·청각·복합지능</td></tr><tr><td class="track-name">AI+X(첨단제조)</td><td>5개 내외</td><td>최대 2억원</td><td>최대 1년</td><td>제조업과 AI 기술의 융합 (공급망 관리, 제조, 제품)</td></tr><tr><td class="track-name">피지컬 AI</td><td>2개 내외</td><td>최대 5억원</td><td>최대 1년</td><td>AI를 로봇·기계·장비에 적용해 실제 환경에서 자율 인지·판단·제어 (모빌리티 AI, 로봇 AI)</td></tr><tr><td class="track-name">합계</td><td>총 60억원</td><td>평가의견에 따라 조정 가능</td><td>—</td><td>모두 기술료 징수형</td></tr></tbody></table></div><div class="table-block"><div class="block-header"><div class="block-title">우대가점 (발표평가, 최대 5점)</div><div class="block-en">Bonus</div></div><table class="tracks"><thead><tr><th>항목 (접수마감일 기준)</th><th>점수</th></tr></thead><tbody><tr><td class="track-name">여성기업, 장애인기업 (중복 가능)</td><td>각 1점</td></tr><tr><td class="track-name">최근 3년 서울시 산학연 연구개발 지원사업 최종평가 '우수' 주관기관</td><td>1점</td></tr><tr><td class="track-name">최근 3년 서울혁신챌린지 최종평가 '우수'·'보통' 주관기관이 신성장산업 R&D에 지원</td><td>1점</td></tr><tr><td class="track-name">하이서울기업</td><td>2점</td></tr><tr><td class="track-name">SBA 지원시설 입주 또는 입주 예정</td><td>1점</td></tr><tr><td class="track-name">기업부설연구소 보유</td><td>1점</td></tr><tr><td class="track-name">'약자와의 동행' 관련 기술개발 과제 (PMS에 1,000자 이내 작성)</td><td>2점</td></tr><tr><td class="track-name">규제샌드박스 규제특례(실증특례·임시허가·적극행정) 승인 기업</td><td>2점</td></tr><tr><td class="track-name">최근 3년 내 완료한 SBA 주관 PoC(실증)·오픈이노베이션 과제의 후속 기술개발</td><td>2점</td></tr><tr><td class="track-name">양재AI미래융합혁신지구·AI 양재 허브 입주 주관기관 (단순 센터 회원 제외)</td><td>2점</td></tr><tr><td class="track-name">감점: 최근 3년 부정행위·서울형 R&D 제재 / 정당한 사유 없는 과제 포기</td><td>−10점 / −1점</td></tr></tbody></table></div><div class="highlight-box warning"><div class="highlight-title">신청·협약 유의<span class="highlight-en">Key Conditions</span></div><ul class="highlight-list"><li>온라인 접수는 2.12(목) 09:00부터이며 최종 제출 후 수정 불가, 임시저장 후 미제출 시 접수 누락됨</li><li>협약 과제는 「인공지능 신뢰성 검·인증」을 반드시 신청하고 인증 비용을 연구개발비(연구활동비-그 밖의 비용)에 계상해야 함 (고영향 인공지능이면 「인공지능 신뢰성 인증」 필수)</li><li>최종 선정통보일부터 30일 이내 지급이행보증보험증권을 내지 않으면 협약 중지 (보증기간: 연구개발기간 + 6개월)</li><li>연구책임자는 연구개발기간 동안 인건비계상률을 최소 30% 이상 계상해야 하며, 주관기관은 위탁정산수수료를 필수 계상함</li><li>최종평가 '우수'·'보통' 과제는 다음 해부터 5년간 매년 성과활용보고서 제출 (미제출 시 3년간 참여제한)</li></ul></div>
-</section>
-<section>
-<div class="section-header"><div class="section-en"><span class="num">C</span>Eligibility Checklist</div><h2 class="section-title">자격 체크리스트</h2></div>
-<div class="checklist-group"><div class="group-title">공통 자격 / Common</div><ul class="checklist"><li><span class="check"></span><span>주관: 서울 관할 세무서에 사업자등록한 「중소기업기본법」 제2조 중소기업 (본점 또는 지점, 종된사업장 제외)</span></li><li><span class="check"></span><span>공동: 대학 산학협력단 또는 연구기관 1곳 이상 필수, 기업은 선택 (지역 제한 없음, 외국법인 가능)</span></li><li><span class="check"></span><span>TRL 6단계 이상 연구개발, 주관연구책임자는 소속 기업의 대표자·연구소장급 원칙</span></li></ul></div><div class="checklist-group"><div class="group-title">모집 제외 / Exclusion</div><ul class="checklist"><li><span class="check"></span><span>개발목표·내용이 같은 과제로 서울형 R&D·중앙정부·다른 지자체 사업 중복 지원</span></li><li><span class="check"></span><span>서울형 R&D 동일 세부사업 수행 중 (잔여기간 6개월 이내 예외), 공고일 기준 3년 전까지 서울형 R&D 4회 이상 선정</span></li><li><span class="check"></span><span>부도, 국세·지방세 체납처분, 채무불이행 (접수마감 전 해소·유예, 회생인가, 재창업자금·재기지원보증 예외)</span></li><li><span class="check"></span><span>최근 결산 부채비율 1,000% 이상 또는 완전자본잠식 (접수마감일 기준 창업 3년 미만 등 예외)</span></li><li><span class="check"></span><span>서울시 산학연 R&D·국가R&D 참여제한 중, 각종 의무사항 불이행, 지급이행보증보험증권 발급 불가</span></li></ul></div><div class="checklist-group"><div class="group-title">제출서류 / Documents</div><ul class="checklist"><li><span class="check"></span><span>연구개발계획서 (직인 날인), 주관·공동기관 사업자등록증(증명원), 참여연구자 전체 개인정보·신용정보 동의서</span></li><li><span class="check"></span><span>신청자격 요건검토 확인서·청렴 확약서·최근 3년 R&D 수행 현황 (시스템 입력), 해당 시 가점 증빙 (파일당 20MB)</span></li><li><span class="check"></span><span>서류평가 통과 시 연구개발비 사용계획서, 최근년도 결산 재무제표 (국세청 발급 재무상태표)</span></li></ul></div>
-<a href="javascript:void(0)" class="pdf-link" onclick="openPdfModal()">→ 공고문 PDF 원본 보기</a>
-</section>
-<footer class="doc-footer">
-<div class="footer-brand">GROWTH<span class="apostrophe">'</span>HIGH — Scale-up Studio</div>
-<div class="footer-meta">Source: 서울특별시 · 서울경제진흥원 (2026년 인공지능(AI) 기술사업화 지원사업 수정공고)<br>Reviewed: 2026.12.07 · v1.0 Standard</div>
-</footer>
+  <div class="head">
+    <h1>2026년 인공지능(AI) 기술사업화 지원사업</h1>
+    <p class="status" id="status" data-deadline="2026-03-10T16:00:00+09:00" data-start="2026-02-12T09:00:00+09:00">
+      <span class="end">2026년 3월 10일(화) 16시 마감</span>
+      <span class="sub">접수 시작 2026년 2월 12일(목)</span>
+    </p>
+
+    <dl class="glance">
+      <div><dt>대상</dt><dd>서울 중소기업 주관 + 대학·연구소 컨소시엄 (TRL 6 이상)</dd></div>
+      <div><dt>최대 지원</dt><dd>과제당 최대 2억원 (피지컬 AI 최대 5억원)</dd></div>
+      <div><dt>신청 불가</dt><dd>동일 과제 중복 지원, 서울형 R&D 4회 이상 선정, 체납</dd></div>
+      <div><dt>주관</dt><dd>서울특별시 · 서울경제진흥원(SBA)</dd></div>
+    </dl>
+
+    <div class="actions">
+      <a class="btn primary" href="pdfs/60-ai-tech-commercialization.pdf" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>공고문 원본 보기</a>
+      <button class="btn" type="button" id="copy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>링크 복사</button>
+    </div>
+  </div>
+  <section>
+    <div class="section-header"><h2 class="section-title">사업 핵심 요약</h2></div>
+    <div class="cards">
+    <article class="card">
+      <h3>대학·연구소 1곳 이상<br>컨소시엄 필수</h3>
+      <ul>
+        <li>서울 세무서 사업자등록 중소기업 주관</li>
+        <li>종된사업장만 서울이면 불가</li>
+        <li>대학·연구소 <strong>1곳 이상</strong> 공동 참여</li>
+        <li>공동기관 지역 무관, 외국법인도 가능</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>시 지원 75%,<br>기관부담 25% 이상</h3>
+      <ul>
+        <li>시지원 <strong>75% 이내</strong>·기관부담 25% 이상</li>
+        <li>기관부담금의 10% 이상 현금</li>
+        <li>시 지원 2억원이면 기관부담 66,667,000원</li>
+        <li>우수·보통 과제는 5% 정액 기술료</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>서류 2배수 → 발표<br>1.3배수 → 통합선발</h3>
+      <ul>
+        <li>서류 60점 이상 중 2배수 발표평가</li>
+        <li>발표 60점 이상 중 1.3배수 현장점검</li>
+        <li>일반형·AI+X는 통합선발로 추가 선발 가능</li>
+        <li>우대가점 발표평가 반영, <strong>최대 5점</strong></li>
+      </ul>
+    </article>
+  </div>
+  </section>
+  <section>
+    <div class="section-header"><h2 class="section-title">자격 체크리스트</h2></div>
+    <details class="checklist-group"><summary class="group-title">공통 자격</summary><ul class="checklist"><li><span class="check"></span><span>주관: 서울 관할 세무서에 사업자등록한 「중소기업기본법」 제2조 중소기업 (본점 또는 지점, 종된사업장 제외)</span></li><li><span class="check"></span><span>공동: 대학 산학협력단 또는 연구기관 1곳 이상 필수, 기업은 선택 (지역 제한 없음, 외국법인 가능)</span></li><li><span class="check"></span><span>TRL 6단계 이상 연구개발, 주관연구책임자는 소속 기업의 대표자·연구소장급 원칙</span></li></ul></details><details class="checklist-group"><summary class="group-title">모집 제외</summary><ul class="checklist"><li><span class="check"></span><span>개발목표·내용이 같은 과제로 서울형 R&D·중앙정부·다른 지자체 사업 중복 지원</span></li><li><span class="check"></span><span>서울형 R&D 동일 세부사업 수행 중 (잔여기간 6개월 이내 예외), 공고일 기준 3년 전까지 서울형 R&D 4회 이상 선정</span></li><li><span class="check"></span><span>부도, 국세·지방세 체납처분, 채무불이행 (접수마감 전 해소·유예, 회생인가, 재창업자금·재기지원보증 예외)</span></li><li><span class="check"></span><span>최근 결산 부채비율 1,000% 이상 또는 완전자본잠식 (접수마감일 기준 창업 3년 미만 등 예외)</span></li><li><span class="check"></span><span>서울시 산학연 R&D·국가R&D 참여제한 중, 각종 의무사항 불이행, 지급이행보증보험증권 발급 불가</span></li></ul></details>
+  </section>
+  <footer class="doc-footer">
+    <div class="footer-brand">GROWTH<span class="apostrophe">'</span>HIGH — Scale-up Studio</div>
+    <div class="footer-meta">출처: 서울특별시 · 서울경제진흥원 (2026년 인공지능(AI) 기술사업화 지원사업 수정공고)<br>검토일 2026.12.07</div>
+  </footer>
 </div>
   <div class="gh-fab" id="ghFab">
     <div class="gh-fab-menu">
-      <a class="gh-fab-item" href="https://growthhigh.co.kr" target="_blank" rel="noopener"><span class="gh-fab-ico">&#127968;</span>홈페이지</a>
-      <a class="gh-fab-item" href="https://blog.naver.com/growthhigh" target="_blank" rel="noopener"><span class="gh-fab-ico">&#9997;&#65039;</span>블로그</a>
-      <a class="gh-fab-item gh-fab-cta" href="https://yuncommon.notion.site/351815d712b980abaaace37e5eb0354c" target="_blank" rel="noopener"><span class="gh-fab-ico">&#128172;</span>무료 진단 상담</a>
+      <a class="gh-fab-item" href="https://growthhigh.co.kr" target="_blank" rel="noopener">홈페이지</a>
+      <a class="gh-fab-item" href="https://blog.naver.com/growthhigh" target="_blank" rel="noopener">블로그</a>
+      <a class="gh-fab-item gh-fab-cta" href="https://yuncommon.notion.site/351815d712b980abaaace37e5eb0354c" target="_blank" rel="noopener">무료 진단 상담</a>
     </div>
     <button class="gh-fab-toggle" id="ghFabToggle" aria-label="상담 메뉴 열기" aria-expanded="false">
       <span class="gh-fab-toggle-open"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C6.477 3 2 6.79 2 11.5c0 2.27 1.05 4.32 2.76 5.84-.12 1.06-.5 2.5-1.36 3.66 1.74-.2 3.3-.86 4.45-1.66 1.1.36 2.32.56 3.62.56 5.523 0 10-3.79 10-8.5S17.523 3 12 3z" fill="#fff"/></svg></span>
@@ -858,6 +895,36 @@ var PDF_NAME="(수정) [공고문] 2026년 인공지능 기술사업화 지원�
 })();
 
 </script>
-<script src="dday.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  // 접수 상태: 시작 전 = 접수 예정, 시작~마감 = D-n, 마감 후 = 접수 마감, 마감일 없음 = 상시
+  var el = document.getElementById('status');
+  var fmt = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+  var day = function(d){ var p = fmt.format(d).split('-').map(Number); return Date.UTC(p[0],p[1]-1,p[2]); };
+  if (el.dataset.deadline) {
+    var now = new Date(), start = el.dataset.start ? new Date(el.dataset.start) : null, end = new Date(el.dataset.deadline);
+    var sub = el.querySelector('.sub'), tag, after = '';
+    if (now > end) { tag = '접수 마감'; el.classList.add('closed'); }
+    else if (start && now < start) {
+      var s = Math.round((day(start) - day(now)) / 864e5);
+      tag = '접수 예정'; after = ' · ' + (s === 1 ? '내일' : s + '일 뒤'); el.classList.add('upcoming');
+    } else {
+      var n = Math.round((day(end) - day(now)) / 864e5);
+      tag = n === 0 ? '오늘 마감' : '접수 중 D-' + n; el.classList.add(n <= 7 ? 'soon' : 'open');
+    }
+    sub.insertAdjacentText('beforeend', after);
+    sub.insertAdjacentHTML('afterbegin', '<span class="dd">' + tag + '</span>' + (sub.textContent ? ' · ' : ''));
+  }
+
+  var t;
+  document.getElementById('copy').addEventListener('click', async function(){
+    var url = 'https://curation.growthhigh.co.kr/60-ai-tech-commercialization.html';
+    try { await navigator.clipboard.writeText(url); } catch (e) { var x = document.createElement('textarea'); x.value = url; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); }
+    var toast = document.getElementById('toast'); toast.textContent = '검토서 링크를 복사했어요'; toast.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>

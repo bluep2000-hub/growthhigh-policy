@@ -3,31 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026년 AI 융합 에스테틱 의료기기 글로벌 사업화 기반구축 사업(1차년도) — GROWTH'HIGH</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>2026년 AI 융합 에스테틱 의료기기글로벌 사업화 기반구축 사업 (1차년도) — GROWTH'HIGH</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ───── 그로스하이 표준형 검토서 — 공통 스타일 ───── */
 
 :root {
   --bg: #FFFFFF;
-  --surface: #FAFAF7;
-  --surface-alt: #F4F2EC;
-  --ink: #0A0A0A;
-  --ink-muted: #4A4A4A;
-  --ink-subtle: #8A8A8A;
-  --line: #E8E6DD;
-  --line-strong: #C9C5B4;
+  --surface: #F6F7F9;
+  --surface-alt: #EEF1F5;
+  --ink: #16181D;
+  --ink-muted: #474B54;
+  --ink-subtle: #6B717C;
+  --line: #E4E6EB;
+  --line-strong: #CDD1D9;
 
-  --brand: #0A1828;
-  --brand-soft: #E5E8ED;
+  --brand: #0D1B4C;
+  --brand-soft: #E8ECF6;
+  --blue: #1246D6;
+  --blue-soft: #EEF3FD;
 
-  --urgent: #C73E2C;
-  --urgent-soft: #FBEAE7;
-  --warning: #A8771E;
-  --warning-soft: #FAF3E0;
+  --urgent: #C8371F;
+  --urgent-soft: #FCEDEA;
+  --warning: #C2491A;
+  --warning-soft: #FDF1EA;
   --success: #2E6B4F;
   --success-soft: #E5F0EA;
   --info-soft: #EEF2F7;
@@ -43,7 +42,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
-  font-feature-settings: "ss01", "ss02";
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
 }
@@ -60,8 +61,8 @@ body {
   justify-content: space-between;
   align-items: baseline;
   padding-bottom: 20px;
-  border-bottom: 2px solid var(--ink);
-  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 48px;
 }
 
 .logo {
@@ -71,7 +72,7 @@ body {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  color: var(--brand);
   line-height: 1;
 }
 
@@ -88,22 +89,18 @@ body {
 
 .logo .tagline {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-subtle);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .doc-meta {
   text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-subtle);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   line-height: 1.6;
 }
 
@@ -126,33 +123,30 @@ body {
 
 .label-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--brand);
   background: var(--brand-soft);
-  padding: 5px 11px;
-  border-radius: 2px;
+  padding: 5px 10px;
+  border-radius: 4px;
 }
 
 .label-tag.alt { background: var(--surface-alt); color: var(--ink-muted); }
 
 .doc-title {
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  margin-bottom: 14px;
-  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  color: var(--brand);
+  text-wrap: balance;
 }
 
 .doc-subtitle {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
   font-weight: 500;
-  letter-spacing: -0.005em;
 }
 
 /* ─── D-day Strip (status colors) ─── */
@@ -160,51 +154,30 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 16px 20px;
-  margin-bottom: 64px;
-  border-left: 4px solid;
+  padding: 14px 20px;
+  margin-bottom: 56px;
+  border-radius: 8px;
 }
 
-.dday-strip.urgent { background: var(--urgent-soft); border-left-color: var(--urgent); }
-.dday-strip.warning { background: var(--warning-soft); border-left-color: var(--warning); }
-.dday-strip.closed { background: var(--closed-soft); border-left-color: var(--closed); }
+.dday-strip.urgent { background: var(--urgent-soft); }
+.dday-strip.warning { background: var(--warning-soft); }
+.dday-strip.upcoming { background: var(--blue-soft); }
+.dday-strip.closed { background: var(--closed-soft); }
 
 .dday-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1;
-  position: relative;
-  padding-left: 18px;
 }
 
 .dday-strip.urgent .dday-badge { color: var(--urgent); }
 .dday-strip.warning .dday-badge { color: var(--warning); }
+.dday-strip.upcoming .dday-badge { color: var(--brand); }
 .dday-strip.closed .dday-badge { color: var(--closed); }
 
-.dday-badge::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.dday-strip.urgent .dday-badge::before { background: var(--urgent); animation: pulse 2s infinite; }
-.dday-strip.warning .dday-badge::before { background: var(--warning); animation: pulse 2.5s infinite; }
-.dday-strip.closed .dday-badge::before { background: var(--closed); }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-  50% { opacity: 0.4; transform: translateY(-50%) scale(1.5); }
-}
-
 .dday-text {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink);
   flex: 1;
   line-height: 1.5;
@@ -213,16 +186,13 @@ body {
 .dday-text strong { font-weight: 700; }
 
 /* ─── Section ─── */
-section { margin-bottom: 64px; }
+section { margin-bottom: 56px; }
 
 .section-header {
-  margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--ink);
+  margin-bottom: 20px;
 }
 
 .section-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-subtle);
@@ -234,10 +204,10 @@ section { margin-bottom: 64px; }
 .section-en .num { color: var(--urgent); margin-right: 6px; }
 
 .section-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 /* ─── A. Meta Grid ─── */
@@ -247,8 +217,9 @@ section { margin-bottom: 64px; }
   gap: 0;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .meta-cell {
@@ -261,19 +232,17 @@ section { margin-bottom: 64px; }
 .meta-cell:nth-last-child(-n+2) { border-bottom: none; }
 
 .meta-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-subtle);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .meta-value {
   font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -284,14 +253,15 @@ section { margin-bottom: 64px; }
 }
 
 .source-link a {
-  color: var(--brand);
-  text-decoration: none;
-  border-bottom: 1px solid var(--brand-soft);
-  transition: border-color 0.2s;
-  font-weight: 500;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(18,70,214,.3);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+  font-weight: 600;
 }
 
-.source-link a:hover { border-bottom-color: var(--brand); }
+.source-link a:hover { text-decoration-color: var(--blue); }
 
 /* ─── B. Core Cards ─── */
 .core-cards {
@@ -302,27 +272,13 @@ section { margin-bottom: 64px; }
 }
 
 .core-card {
-  padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: all 0.25s ease;
-  position: relative;
-}
-
-.core-card:hover { transform: translateY(-2px); border-color: var(--ink); }
-
-.core-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--ink);
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
 }
 
 .card-num {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-subtle);
@@ -341,17 +297,16 @@ section { margin-bottom: 64px; }
 .card-headline {
   font-size: 18px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
   margin-bottom: 12px;
-  color: var(--ink);
+  color: var(--brand);
   letter-spacing: -0.025em;
 }
 
 .card-body {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-muted);
-  line-height: 1.65;
-  letter-spacing: -0.005em;
+  line-height: 1.7;
 }
 
 /* ─── Tables ─── */
@@ -372,7 +327,6 @@ section { margin-bottom: 64px; }
 }
 
 .block-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 500;
   color: var(--ink-subtle);
@@ -393,7 +347,6 @@ table.tracks thead { background: var(--surface); }
 table.tracks th {
   text-align: left;
   padding: 13px 18px;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -416,7 +369,6 @@ table.tracks .track-name { font-weight: 700; }
 
 .new-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 700;
   color: var(--warning);
@@ -452,7 +404,6 @@ table.tracks .track-name { font-weight: 700; }
 .highlight-box.info .highlight-title { color: var(--brand); }
 
 .highlight-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -498,28 +449,16 @@ table.tracks .track-name { font-weight: 700; }
 .checklist-group {
   background: var(--bg);
   border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 22px 26px;
   margin-bottom: 14px;
 }
 
 .group-title {
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--brand);
   margin-bottom: 14px;
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.group-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
 }
 
 .checklist {
@@ -532,8 +471,8 @@ table.tracks .track-name { font-weight: 700; }
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
 }
 
@@ -541,6 +480,7 @@ table.tracks .track-name { font-weight: 700; }
   width: 16px;
   height: 16px;
   border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
   flex-shrink: 0;
   margin-top: 4px;
   cursor: pointer;
@@ -551,8 +491,8 @@ table.tracks .track-name { font-weight: 700; }
 .check:hover { border-color: var(--ink); }
 
 .check.checked {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--brand);
+  border-color: var(--brand);
   position: relative;
 }
 
@@ -568,11 +508,10 @@ table.tracks .track-name { font-weight: 700; }
   transform: rotate(45deg);
 }
 
-.checklist li.bonus { color: var(--brand); font-weight: 500; }
+.checklist li.bonus { color: var(--ink); }
 
 .new-inline {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 700;
   color: var(--warning);
@@ -588,17 +527,17 @@ table.tracks .track-name { font-weight: 700; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: var(--brand);
-  text-decoration: none;
+  font-size: 14px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(18,70,214,.3);
+  text-underline-offset: 3px;
   margin: 18px 0;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--brand-soft);
-  font-weight: 500;
-  transition: border-color 0.2s;
+  font-weight: 600;
+  transition: text-decoration-color 0.2s;
 }
 
-.pdf-link:hover { border-bottom-color: var(--brand); }
+.pdf-link:hover { text-decoration-color: var(--blue); }
 
 /* ─── Details ─── */
 details.more {
@@ -625,7 +564,6 @@ details.more summary::-webkit-details-marker { display: none; }
 
 details.more summary::before {
   content: '+';
-  font-family: 'JetBrains Mono', monospace;
   font-size: 18px;
   font-weight: 400;
   color: var(--ink-subtle);
@@ -653,7 +591,6 @@ details.more h4 {
 details.more h4:first-child { margin-top: 8px; }
 
 details.more h4 .en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 500;
   color: var(--ink-subtle);
@@ -688,9 +625,9 @@ details.more p {
 
 /* ─── Footer ─── */
 .doc-footer {
-  margin-top: 80px;
+  margin-top: 72px;
   padding-top: 24px;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line-strong);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -699,20 +636,19 @@ details.more p {
 }
 
 .footer-brand {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--brand);
   letter-spacing: -0.01em;
 }
 
 .footer-brand .apostrophe { color: var(--urgent); }
 
 .footer-meta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-subtle);
-  letter-spacing: 0.06em;
+  line-height: 1.6;
   text-align: right;
 }
 
@@ -734,8 +670,6 @@ details.more p {
 @media print {
   body { background: white; }
   .doc { padding: 0; max-width: 100%; }
-  .core-card:hover { transform: none; }
-  .dday-badge::before { animation: none; }
   details.more[open] summary { display: none; }
   details.more .more-content { padding: 0; border: none; }
 }
@@ -758,13 +692,12 @@ details.more p {
 .gh-fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
 .gh-fab.open .gh-fab-menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
 .gh-fab-item{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;box-shadow:0 4px 16px rgba(10,24,40,.13);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--brand);white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
-.gh-fab-item:hover{transform:translateX(-3px);box-shadow:0 6px 20px rgba(10,24,40,.2);}
-.gh-fab-ico{font-size:16px;line-height:1;}
-.gh-fab-cta{background:var(--urgent);color:#fff;border-color:var(--urgent);}
-.gh-fab-cta:hover{background:#B33523;}
+.gh-fab-item:hover{background:var(--surface);}
+.gh-fab-cta{background:var(--blue);color:#fff;border-color:var(--blue);}
+.gh-fab-cta:hover{background:#0E39B0;}
 .gh-fab-toggle{position:relative;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;background:var(--brand);color:#fff;box-shadow:0 6px 22px rgba(10,24,40,.32);font-family:inherit;display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease;}
-.gh-fab-toggle:hover{transform:scale(1.06);}
-.gh-fab.open .gh-fab-toggle{background:var(--ink);}
+.gh-fab-toggle:hover{background:#16286A;}
+.gh-fab.open .gh-fab-toggle{background:var(--brand);}
 .gh-fab-toggle-open{display:inline-flex;}
 .gh-fab-toggle-close{display:none;font-size:22px;line-height:1;}
 .gh-fab.open .gh-fab-toggle-open{display:none;}
@@ -772,126 +705,151 @@ details.more p {
 @media print{.gh-fab{display:none !important;}.pdf-modal{display:none !important;}}
 @media (max-width:480px){.gh-fab{right:16px;bottom:16px;}.gh-fab-toggle{width:54px;height:54px;}.gh-fab-item{padding:10px 14px;font-size:13px;}}
 
+/* 상단 개요: 확정안(review-595) 그대로 */
+:root{--navy:#0D1B4C;--body:#33363D;--muted:#5F6673;--deadline:#D2531C;--deadline-soft:#FCEFE8;--soft:#F6F7F9}
+.top .wrap{display:flex;align-items:center;height:60px;max-width:1120px}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand img{width:26px;height:26px;display:block}
+.brand i{font-style:normal;color:var(--blue)}
+.top .back{margin-left:auto;display:inline-block;padding:10px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.top .back:hover{color:var(--ink);text-decoration:underline}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.btn svg{flex:none}
+.org{margin:0 0 10px;font-size:14px;color:var(--muted)}
+h1{margin:0;font-size:28px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
+.h1-sub{display:block;margin-top:4px;font-size:.68em;font-weight:600;color:var(--body);letter-spacing:-.01em}
+.status{margin:18px 0 0;padding:14px 16px;border-radius:8px;background:var(--soft);color:var(--body)}
+.status .end{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.status .sub{display:block;margin-top:2px;font-size:14px}
+.status .dd{font-weight:800;color:var(--ink)}
+.status.soon,.status.upcoming{background:var(--deadline-soft)}
+.status.soon .dd,.status.upcoming .dd,.status.soon .end{color:var(--deadline)}
+.status.closed{background:var(--soft);color:var(--muted)}
+
+.glance{margin:28px 0 0;border-top:2px solid var(--navy)}
+.glance div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.glance dt{color:var(--muted);font-size:15px}
+.glance dd{margin:0;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#16286a}
+.head{margin-bottom:56px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s ease-out,transform .2s ease-out;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .glance div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* 사업 핵심: 다안 */
+/* 다. 원래 카드 다듬기 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:24px;border:1px solid var(--line-strong);border-radius:10px;background:#fff}
+.card h3{margin:0 0 16px;font-size:21px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--ink-muted)}
+.card li small{display:block;font-size:13.5px;color:var(--ink-subtle)}
+.card .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.card .rates div{padding:6px 0 5px;border:1px solid var(--line-strong);border-radius:6px;text-align:center}
+.card .rates dt{font-size:12.5px;color:var(--ink-subtle)}
+.card .rates dd{margin:0;font-size:18px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.cards strong{color:var(--ink);font-weight:700;white-space:nowrap}
+.nw{white-space:nowrap}
+@media (max-width:720px){.cards{grid-template-columns:1fr;gap:28px}}
+
+/* 자격 묶음 토글 */
+details.checklist-group{padding:0}
+details.checklist-group summary.group-title{display:flex;align-items:center;justify-content:space-between;margin:0;padding:18px 24px;cursor:pointer;list-style:none;user-select:none}
+details.checklist-group summary::-webkit-details-marker{display:none}
+details.checklist-group summary::after{content:"";width:8px;height:8px;margin-left:16px;border-right:2px solid var(--ink-subtle);border-bottom:2px solid var(--ink-subtle);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease-out;flex:none}
+details.checklist-group[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.checklist-group summary:hover{background:var(--surface);border-radius:10px}
+details.checklist-group .checklist{padding:4px 24px 22px}
+
+/* 선택·포커스 */
+::selection { background: #D6E0FA; color: var(--brand); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BYN8GNHPDW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BYN8GNHPDW');
-</script>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt=""><span>GROWTH<i>'</i>HIGH</span></a>
+    <a class="back" href="./">전체 지원사업 보기</a>
+  </div>
+</header>
 <div class="doc">
+  <div class="head">
+    <h1>2026년 AI 융합 에스테틱 의료기기글로벌 사업화 기반구축 사업 <span class="h1-sub">(1차년도)</span></h1>
+    <p class="status" id="status" data-deadline="2026-08-19T18:00:00+09:00">
+      <span class="end">2026년 8월 19일(수) 18시 마감</span>
+      <span class="sub"></span>
+    </p>
 
-  <header class="brand-header">
-    <div class="logo"><img class="logo-symbol" src="logo.png" alt="GROWTH'HIGH"><span class="logo-text">GROWTH<span class="apostrophe">'</span>HIGH<span class="tagline">Scale-up Studio</span></span></div>
-    <div class="doc-meta"><strong>지원사업 검토 서식</strong>v1.0 STANDARD · 2026.08.02</div>
-  </header>
+    <dl class="glance">
+      <div><dt>대상</dt><dd>AI 융합 에스테틱 의료기기 개발 중소·벤처기업 (전국)</dd></div>
+      <div><dt>최대 지원</dt><dd>시제품 개발 최대 7,000만원 등 9개 프로그램</dd></div>
+      <div><dt>신청 불가</dt><dd>국가연구개발사업 참여제한, 국세·지방세 체납, 과업 이미 수행 중</dd></div>
+    </dl>
 
-  <div class="title-block">
-    <div class="label-row">
-      <span class="label-tag">시제품·인증 전주기</span><span class="label-tag alt">3개 기관 통합모집</span><span class="label-tag alt">산업부·원주의료기기진흥원</span>
+    <div class="actions">
+      <a class="btn primary" href="pdfs/260-ai-esthetic-device.pdf" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>공고문 원본 보기</a>
+      <button class="btn" type="button" id="copy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>링크 복사</button>
     </div>
-    <h1 class="doc-title">2026년 AI 융합 에스테틱 의료기기<br>글로벌 사업화 기반구축 사업 (1차년도)</h1>
-    <div class="doc-subtitle">(재)원주의료기기산업진흥원 공고 제2026-45호 · 「바이오산업 개방형 생태계 조성 촉진」</div>
   </div>
-
-  <div class="dday-strip warning" data-deadline="2026-08-19T18:00:00+09:00">
-    <div class="dday-badge">D−17</div>
-    <div class="dday-text"><strong>접수중</strong> · 2026.7.28(화) ~ <strong>8.19(수) 마감</strong> · 지원기관별 이메일 접수 (도착분에 한함)</div>
+  <section>
+    <div class="section-header"><h2 class="section-title">사업 핵심 요약</h2></div>
+    <div class="cards">
+    <article class="card">
+      <h3>전국 소재<br>AI 융합 의료기기</h3>
+      <ul>
+        <li>전국 소재 중소·벤처기업</li>
+        <li>에스테틱 의료기기·AI·ICT 디바이스 기업 등</li>
+        <li>AI 융합 에스테틱 의료기기 제조·개발 기업</li>
+        <li>AI를 온디바이스로 적용한 제품</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>시제품 개발<br>최대 7,000만원</h3>
+      <ul>
+        <li>AI 기반 시제품 개발 <strong>7,000만원</strong></li>
+        <li>GMP 인증·MFDS 허가신청 각 2,000만원</li>
+        <li>성능시험 1,500만원 등 9개 프로그램</li>
+        <li>3건 이하 복수 신청 가능</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>선지급 후<br>사후정산</h3>
+      <ul>
+        <li>기업이 해당 기관에 먼저 지급</li>
+        <li>수행기간 종료 후 외부 평가로 사후정산</li>
+        <li>평가 결과 따라 신청 금액과 다르게 지원 가능</li>
+        <li>자부담 <strong>10% 이상</strong><small>1천만원 미만 지원금은 면제</small></li>
+      </ul>
+    </article>
   </div>
-
-  <section>
-    <div class="section-header">
-      <div class="section-en"><span class="num">A</span>Project Overview</div>
-      <h2 class="section-title">사업 개요</h2>
-    </div>
-    <div class="meta-grid">
-      <div class="meta-cell"><div class="meta-label">대상 / Eligibility</div><div class="meta-value">전국 소재 AI 융합 에스테틱 의료기기 개발 중소·벤처기업</div></div><div class="meta-cell"><div class="meta-label">신청 형태 / Type</div><div class="meta-value">3개 지원기관 통합모집 (3건 이하 복수 신청)</div></div><div class="meta-cell"><div class="meta-label">지원 내용 / Support</div><div class="meta-value">시제품 개발 최대 7,000만원 등 9개 프로그램</div></div><div class="meta-cell"><div class="meta-label">자부담 / Cost</div><div class="meta-value">지원금액의 10% 이상 (지원금 1천만원 미만은 부담 없음)</div></div><div class="meta-cell"><div class="meta-label">수행 기간 / Period</div><div class="meta-value">협약 체결일 ~ 2026.11.30(월)</div></div><div class="meta-cell"><div class="meta-label">선정 규모 / Awards</div><div class="meta-value">공고문에 건수 미기재 — 담당자 확인 필요</div></div>
-    </div>
-    <div class="source-link">
-      <a href="javascript:void(0)" onclick="openPdfModal()">→ 공고문 원본 보기 (PDF)</a>
-      &nbsp; · &nbsp; 신청처: 지원기관별 이메일 제출 (재단 홈페이지 www.wmit.or.kr에서 서식 다운로드)
-    </div>
   </section>
-
   <section>
-    <div class="section-header">
-      <div class="section-en"><span class="num">B</span>Program Essentials</div>
-      <h2 class="section-title">사업 핵심</h2>
-    </div>
-    <div class="core-cards">
-      <div class="core-card"><div class="card-num">B.01</div><div class="card-label">대상 기업 / Eligibility</div><div class="card-headline">전국 소재<br>AI 융합 의료기기</div><div class="card-body"><strong>전국 소재 기업</strong>이 대상입니다. 에스테틱 의료기기 제조기업, 인공지능 관련기업, ICT 디바이스 제조기업 등 중소·벤처기업 중 <strong>AI가 융합된 에스테틱 의료기기를 제조·생산하거나 개발하려는 기업</strong>이 신청할 수 있습니다.</div></div><div class="core-card"><div class="card-num">B.02</div><div class="card-label">지원 규모 / Scale</div><div class="card-headline">시제품 개발<br>최대 7,000만원</div><div class="card-body">가장 큰 항목은 AI 기반 에스테틱 의료기기 시제품 개발 지원(7,000만원)입니다. GMP 인증 2,000만원, MFDS 허가신청 2,000만원, 성능시험 1,500만원 등 <strong>9개 프로그램에서 3건 이하로 복수 신청</strong>할 수 있습니다.</div></div><div class="core-card"><div class="card-num">B.03</div><div class="card-label">지급 방식 / Payment</div><div class="card-headline">선지급 후<br>사후정산</div><div class="card-body"><strong>기업이 해당 기관에 먼저 지급한 뒤 수행기간 종료 후 외부 평가를 거쳐 사후정산</strong>하는 구조입니다. 평가 결과에 따라 신청한 금액과 다르게 지원될 수 있습니다.</div></div>
-    </div>
-    
-    <div class="table-block">
-      <div class="block-header">
-        <div class="block-title">지원기관별 프로그램</div>
-        <div class="block-en">Programs</div>
-      </div>
-      <table class="tracks">
-        <thead><tr><th>지원기관</th><th>프로그램</th><th>지원한도</th></tr></thead>
-        <tbody><tr><td class="track-name">(재)원주의료기기산업진흥원</td><td>AI 기반 에스테틱 의료기기 시제품 개발 — AI 알고리즘·SW 개발, 제품 디자인, 기구설계, 목업 제작</td><td>7,000만원</td></tr><tr><td class="track-name">(재)원주의료기기산업진흥원</td><td>품질체계(GMP) 인증서 획득 (KGMP·ISO 13485 등) 심사·등록 수수료</td><td>2,000만원</td></tr><tr><td class="track-name">(재)원주의료기기산업진흥원</td><td>국내 MFDS 허가신청 지원</td><td>2,000만원</td></tr><tr><td class="track-name">(재)원주의료기기산업진흥원</td><td>성능시험 / 전기기계적 안정성 / 전자파 안정성 시험성적서 발급</td><td>1,500 / 1,000 / 500만원</td></tr><tr><td class="track-name">(재)원주의료기기산업진흥원</td><td>해외 바이오 매칭·수출 박람회·상담회 (5개사 내외, 항공료·숙박비 제외 일체 지원)</td><td>공고문 미기재</td></tr><tr><td class="track-name">(재)원주의료기기산업진흥원</td><td>기업 현장애로사항 컨설팅 / 해외 마케팅(카탈로그·학회전시회·SNS)</td><td>각 500만원</td></tr><tr><td class="track-name">(재)한국AI의료헬스케어연구원</td><td>사이버보안 평가 · 소프트웨어 밸리데이션 국내외 인증서 획득 (공인시험·인증기관 연계)</td><td>공고문 미기재</td></tr><tr><td class="track-name">연세대학교 미래산학협력단</td><td>AI 알고리즘 개발 및 의료진 컨설팅 · 임상시험 프로토콜 개발 · 사용적합성 평가(형성·총괄)</td><td>공고문 미기재</td></tr></tbody>
-      </table>
-    </div>
-    
-    <div class="highlight-box success">
-      <div class="highlight-title">신청 전 확인 사항<span class="highlight-en">Before Applying</span></div>
-      <ul class="highlight-list"><li><strong>2026년 11월 30일까지 완료 가능한 내용으로만 신청</strong>해야 합니다. 정당한 사유 없이 과제 수행을 포기하면 참여제한 등 제재를 받을 수 있습니다.</li><li>지원금 <strong>1천만원 미만은 서면평가, 1천만원 이상은 대면평가(발표질의응답 30분)</strong>로 진행합니다.</li><li>기업부담금은 지원금액의 10% 이상이며, <strong>지원금 1천만원 미만이면 기업부담이 없습니다.</strong></li><li>지원기관마다 신청 서식이 다릅니다(서식1-1·1-2·1-3). 원주의료기기산업진흥원은 첨부서류 A~C(용역기관 견적서·사업자등록증·비교견적서)가 추가로 필요합니다.</li><li>성과활용 의무기간은 <strong>과제 종료 후 5년</strong>입니다.</li></ul>
-    </div>
+    <div class="section-header"><h2 class="section-title">자격 체크리스트</h2></div>
+    <details class="checklist-group"><summary class="group-title">공통 자격</summary><ul class="checklist"><li><span class="check"></span><span><strong>전국 소재</strong> AI 융합 에스테틱 의료기기 개발 기업 (제조기업 또는 개발 희망 기업)</span></li><li><span class="check"></span><span>에스테틱 의료기기 제조기업 · 인공지능 관련기업 · ICT 디바이스 제조기업 등 <strong>중소·벤처기업</strong></span></li><li><span class="check"></span><span>AI 기술을 <strong>온디바이스 형태로 제품에 적용</strong>해 기능 자체가 AI 중심으로 바뀌는 제품</span></li><li><span class="check"></span><span>2026년 11월 30일까지 과제 수행 완료가 가능한 일정</span></li></ul></details><details class="checklist-group"><summary class="group-title">지원 제외</summary><ul class="checklist"><li><span class="check"></span><span>국가연구개발사업에 <strong>참여제한 중</strong>인 경우</span></li><li><span class="check"></span><span>각종 보고서 제출·기술료 납부·정산금 또는 환수금 납부 등 재단 의무사항 불이행</span></li><li><span class="check"></span><span>부도 · 법정관리 · 국세 및 지방세 체납 · 금융기관 채무불이행 규제 중 (회생인가·재기지원 인정 시 제외)</span></li><li><span class="check"></span><span>지원과제 선정 전 신청 과업을 이미 수행 중인 경우 (전시회 참가·바이어 초청은 예외)</span></li><li><span class="check"></span><span>기업 또는 대표자·총괄책임자가 형사사건으로 기소되거나 기업비위로 수사 중인 경우</span></li></ul></details>
   </section>
-
-  <section>
-    <div class="section-header">
-      <div class="section-en"><span class="num">C</span>Eligibility Checklist</div>
-      <h2 class="section-title">자격 체크리스트</h2>
-    </div>
-    
-    <div class="checklist-group">
-      <div class="group-title">공통 자격 / Common</div>
-      <ul class="checklist"><li><span class="check"></span><span><strong>전국 소재</strong> AI 융합 에스테틱 의료기기 개발 기업 (제조기업 또는 개발 희망 기업)</span></li><li><span class="check"></span><span>에스테틱 의료기기 제조기업 · 인공지능 관련기업 · ICT 디바이스 제조기업 등 <strong>중소·벤처기업</strong></span></li><li><span class="check"></span><span>AI 기술을 <strong>온디바이스 형태로 제품에 적용</strong>해 기능 자체가 AI 중심으로 바뀌는 제품</span></li><li><span class="check"></span><span>2026년 11월 30일까지 과제 수행 완료가 가능한 일정</span></li></ul>
-    </div>
-    <div class="checklist-group">
-      <div class="group-title">지원 제외 / Exclusion</div>
-      <ul class="checklist"><li><span class="check"></span><span>국가연구개발사업에 <strong>참여제한 중</strong>인 경우</span></li><li><span class="check"></span><span>각종 보고서 제출·기술료 납부·정산금 또는 환수금 납부 등 재단 의무사항 불이행</span></li><li><span class="check"></span><span>부도 · 법정관리 · 국세 및 지방세 체납 · 금융기관 채무불이행 규제 중 (회생인가·재기지원 인정 시 제외)</span></li><li><span class="check"></span><span>지원과제 선정 전 신청 과업을 이미 수행 중인 경우 (전시회 참가·바이어 초청은 예외)</span></li><li><span class="check"></span><span>기업 또는 대표자·총괄책임자가 형사사건으로 기소되거나 기업비위로 수사 중인 경우</span></li></ul>
-    </div>
-    <div class="checklist-group">
-      <div class="group-title">제출 서류 / Documents</div>
-      <ul class="checklist"><li class="bonus"><span class="check"></span><span>사업신청서[서식1] · 개인(기업) 정보 제공 및 활용동의서[서식2] · 신청자격 적정성 확인서[서식3]</span></li><li class="bonus"><span class="check"></span><span>(원주의료기기산업진흥원 신청 시) 용역기관 견적서 · 용역기관 사업자등록증 · 타 용역기관 비교견적서</span></li><li class="bonus"><span class="check"></span><span>공통서류 — 사업자등록증(홈택스 발급) · 최근 2년간 재무제표</span></li><li class="bonus"><span class="check"></span><span>직인 또는 서명 날인 후 원본 스캔, <strong>순서대로 정리해 PDF 1개 파일로 제출</strong> (원본 보관 필요)</span></li></ul>
-    </div>
-    <a href="javascript:void(0)" class="pdf-link" onclick="openPdfModal()">→ 공고문 PDF 원본 보기</a>
-    <details class="more">
-      <summary>더보기 — 추진일정 / 평가배점 / 최종평가 / 접수처</summary>
-      <div class="more-content">
-        
-        <h4>추진 일정<span class="en">Timeline</span></h4>
-        <p>공고·접수 7/28~8/19 → 사전검토 8/20~8/25 → 선정 평가위원회 ~8/31 → 결과통보 9/1 → 협약체결 9/1~ → (필요시) 사업추진현황 점검 10월 → 최종보고서 및 결과물 제출 11/30 → 최종평가 ~12/20 → 최종결과 통보 12/20 → 지원금 지급 12/24 → 사후관리(고용·매출 등 성과관리) 2027.1~</p>
-        <h4>서면평가 배점<span class="en">Document Review</span></h4>
-        <ul><li>사업계획의 적정성 30점 — 사업목표 및 세부계획의 적정성(15) · 사업 수행기간의 타당성(15)</li><li>시장성 20점 — 국내외 시장규모 및 성장 가능성(10) · 제품의 시장점유 확대 가능성(10)</li><li>사업화 30점 — 수행기관 자체(직접) 수행 가능성(30)</li><li>기대효과 20점 — 매출증대·고용창출 및 기타 경제적 효과(20)</li></ul>
-        <h4>대면평가 배점<span class="en">Interview</span></h4>
-        <ul><li>지원사업 수행역량 25점 — 수행인력 및 수행능력(5) · 회계·경영 상태(5) · 제품 개발 진척도(10) · 제품화 실현 가능 여부(5)</li><li>지원제품 기술역량 15점 — 신규성·독창성(5) · 용이성·확장 가능성(5) · 시장 점유 가능성(5)</li><li>사업계획의 적정성 45점 — 사업 필요성(10) · 계획·목표 적정성(10) · 추진내용·일정(10) · 용역기관 선정 적정성 및 신청비용 합리성(15)</li><li>기대성과 15점 — 향후 활용방안(10) · 매출증대·고용창출 등 경제적 효과(5)</li></ul>
-        <h4>최종평가와 후속 조치<span class="en">Final Review</span></h4>
-        <p>최종보고서를 기준으로 계획 대비 목표 달성 여부, 사업화 가능성, 사업비 집행 적정 유무를 평가합니다. 90점 이상은 '혁신성과', 75~90점은 '보통', 60~75점은 '성실수행'으로 지원금을 지급하며, 60점 미만 '불성실수행'은 특별평가를 실시해 제재 여부와 환수를 결정합니다.</p>
-        <h4>접수처<span class="en">Contact</span></h4>
-        <ul><li>(재)원주의료기기산업진흥원 — 임선주 연구원 033-760-6158 / lsj2@wmit.or.kr</li><li>(재)한국AI의료헬스케어연구원 — 최형석 연구원 033-781-1183 / chs245@koaim.re.kr</li><li>연세대학교 미래산학협력단 — 권소은 연구원 033-741-1711 / mdctc@yonsei.ac.kr</li><li>공고문·서식 다운로드 — 재단 홈페이지 www.wmit.or.kr 공지사항</li></ul>
-        </div>
-    </details>
-  </section>
-
   <footer class="doc-footer">
     <div class="footer-brand">GROWTH<span class="apostrophe">'</span>HIGH — Scale-up Studio</div>
-    <div class="footer-meta">Source: (재)원주의료기기산업진흥원 공고 제2026-45호 · 산업통상부·강원특별자치도(원주시) 지원<br>Reviewed: 2026.08.02 · v1.0 Standard</div>
+    <div class="footer-meta">출처: (재)원주의료기기산업진흥원 공고 제2026-45호 · 산업통상부·강원특별자치도(원주시) 지원<br>검토일 2026.08.02</div>
   </footer>
-
 </div>
-
   <div class="gh-fab" id="ghFab">
     <div class="gh-fab-menu">
-      <a class="gh-fab-item" href="https://growthhigh.co.kr" target="_blank" rel="noopener"><span class="gh-fab-ico">&#127968;</span>홈페이지</a>
-      <a class="gh-fab-item" href="https://blog.naver.com/growthhigh" target="_blank" rel="noopener"><span class="gh-fab-ico">&#9997;&#65039;</span>블로그</a>
-      <a class="gh-fab-item gh-fab-cta" href="https://yuncommon.notion.site/351815d712b980abaaace37e5eb0354c" target="_blank" rel="noopener"><span class="gh-fab-ico">&#128172;</span>무료 진단 상담</a>
+      <a class="gh-fab-item" href="https://growthhigh.co.kr" target="_blank" rel="noopener">홈페이지</a>
+      <a class="gh-fab-item" href="https://blog.naver.com/growthhigh" target="_blank" rel="noopener">블로그</a>
+      <a class="gh-fab-item gh-fab-cta" href="https://yuncommon.notion.site/351815d712b980abaaace37e5eb0354c" target="_blank" rel="noopener">무료 진단 상담</a>
     </div>
     <button class="gh-fab-toggle" id="ghFabToggle" aria-label="상담 메뉴 열기" aria-expanded="false">
       <span class="gh-fab-toggle-open"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C6.477 3 2 6.79 2 11.5c0 2.27 1.05 4.32 2.76 5.84-.12 1.06-.5 2.5-1.36 3.66 1.74-.2 3.3-.86 4.45-1.66 1.1.36 2.32.56 3.62.56 5.523 0 10-3.79 10-8.5S17.523 3 12 3z" fill="#fff"/></svg></span>
@@ -936,6 +894,36 @@ var PDF_NAME="2026년 AI 융합 에스테틱 의료기기 글로벌 사업화 �
 })();
 
 </script>
-<script src="dday.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  // 접수 상태: 시작 전 = 접수 예정, 시작~마감 = D-n, 마감 후 = 접수 마감, 마감일 없음 = 상시
+  var el = document.getElementById('status');
+  var fmt = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+  var day = function(d){ var p = fmt.format(d).split('-').map(Number); return Date.UTC(p[0],p[1]-1,p[2]); };
+  if (el.dataset.deadline) {
+    var now = new Date(), start = el.dataset.start ? new Date(el.dataset.start) : null, end = new Date(el.dataset.deadline);
+    var sub = el.querySelector('.sub'), tag, after = '';
+    if (now > end) { tag = '접수 마감'; el.classList.add('closed'); }
+    else if (start && now < start) {
+      var s = Math.round((day(start) - day(now)) / 864e5);
+      tag = '접수 예정'; after = ' · ' + (s === 1 ? '내일' : s + '일 뒤'); el.classList.add('upcoming');
+    } else {
+      var n = Math.round((day(end) - day(now)) / 864e5);
+      tag = n === 0 ? '오늘 마감' : '접수 중 D-' + n; el.classList.add(n <= 7 ? 'soon' : 'open');
+    }
+    sub.insertAdjacentText('beforeend', after);
+    sub.insertAdjacentHTML('afterbegin', '<span class="dd">' + tag + '</span>' + (sub.textContent ? ' · ' : ''));
+  }
+
+  var t;
+  document.getElementById('copy').addEventListener('click', async function(){
+    var url = 'https://curation.growthhigh.co.kr/260-ai-esthetic-device.html';
+    try { await navigator.clipboard.writeText(url); } catch (e) { var x = document.createElement('textarea'); x.value = url; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); }
+    var toast = document.getElementById('toast'); toast.textContent = '검토서 링크를 복사했어요'; toast.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>

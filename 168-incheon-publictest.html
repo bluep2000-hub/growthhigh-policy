@@ -3,31 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 인천 공공 실증 오픈이노베이션 — GROWTH'HIGH</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>인천 공공 실증 오픈이노베이션참여기업 모집 — GROWTH'HIGH</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ───── 그로스하이 표준형 검토서 — 공통 스타일 ───── */
 
 :root {
   --bg: #FFFFFF;
-  --surface: #FAFAF7;
-  --surface-alt: #F4F2EC;
-  --ink: #0A0A0A;
-  --ink-muted: #4A4A4A;
-  --ink-subtle: #8A8A8A;
-  --line: #E8E6DD;
-  --line-strong: #C9C5B4;
+  --surface: #F6F7F9;
+  --surface-alt: #EEF1F5;
+  --ink: #16181D;
+  --ink-muted: #474B54;
+  --ink-subtle: #6B717C;
+  --line: #E4E6EB;
+  --line-strong: #CDD1D9;
 
-  --brand: #0A1828;
-  --brand-soft: #E5E8ED;
+  --brand: #0D1B4C;
+  --brand-soft: #E8ECF6;
+  --blue: #1246D6;
+  --blue-soft: #EEF3FD;
 
-  --urgent: #C73E2C;
-  --urgent-soft: #FBEAE7;
-  --warning: #A8771E;
-  --warning-soft: #FAF3E0;
+  --urgent: #C8371F;
+  --urgent-soft: #FCEDEA;
+  --warning: #C2491A;
+  --warning-soft: #FDF1EA;
   --success: #2E6B4F;
   --success-soft: #E5F0EA;
   --info-soft: #EEF2F7;
@@ -43,7 +42,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
-  font-feature-settings: "ss01", "ss02";
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
 }
@@ -60,38 +61,46 @@ body {
   justify-content: space-between;
   align-items: baseline;
   padding-bottom: 20px;
-  border-bottom: 2px solid var(--ink);
-  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 48px;
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  color: var(--brand);
   line-height: 1;
 }
+
+.logo-symbol {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.logo-text { display: inline-block; }
 
 .logo .apostrophe { color: var(--urgent); font-weight: 800; }
 
 .logo .tagline {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-subtle);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .doc-meta {
   text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-subtle);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   line-height: 1.6;
 }
 
@@ -114,33 +123,30 @@ body {
 
 .label-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--brand);
   background: var(--brand-soft);
-  padding: 5px 11px;
-  border-radius: 2px;
+  padding: 5px 10px;
+  border-radius: 4px;
 }
 
 .label-tag.alt { background: var(--surface-alt); color: var(--ink-muted); }
 
 .doc-title {
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  margin-bottom: 14px;
-  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  color: var(--brand);
+  text-wrap: balance;
 }
 
 .doc-subtitle {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
   font-weight: 500;
-  letter-spacing: -0.005em;
 }
 
 /* ─── D-day Strip (status colors) ─── */
@@ -148,51 +154,30 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 16px 20px;
-  margin-bottom: 64px;
-  border-left: 4px solid;
+  padding: 14px 20px;
+  margin-bottom: 56px;
+  border-radius: 8px;
 }
 
-.dday-strip.urgent { background: var(--urgent-soft); border-left-color: var(--urgent); }
-.dday-strip.warning { background: var(--warning-soft); border-left-color: var(--warning); }
-.dday-strip.closed { background: var(--closed-soft); border-left-color: var(--closed); }
+.dday-strip.urgent { background: var(--urgent-soft); }
+.dday-strip.warning { background: var(--warning-soft); }
+.dday-strip.upcoming { background: var(--blue-soft); }
+.dday-strip.closed { background: var(--closed-soft); }
 
 .dday-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1;
-  position: relative;
-  padding-left: 18px;
 }
 
 .dday-strip.urgent .dday-badge { color: var(--urgent); }
 .dday-strip.warning .dday-badge { color: var(--warning); }
+.dday-strip.upcoming .dday-badge { color: var(--brand); }
 .dday-strip.closed .dday-badge { color: var(--closed); }
 
-.dday-badge::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.dday-strip.urgent .dday-badge::before { background: var(--urgent); animation: pulse 2s infinite; }
-.dday-strip.warning .dday-badge::before { background: var(--warning); animation: pulse 2.5s infinite; }
-.dday-strip.closed .dday-badge::before { background: var(--closed); }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-  50% { opacity: 0.4; transform: translateY(-50%) scale(1.5); }
-}
-
 .dday-text {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink);
   flex: 1;
   line-height: 1.5;
@@ -201,16 +186,13 @@ body {
 .dday-text strong { font-weight: 700; }
 
 /* ─── Section ─── */
-section { margin-bottom: 64px; }
+section { margin-bottom: 56px; }
 
 .section-header {
-  margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--ink);
+  margin-bottom: 20px;
 }
 
 .section-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-subtle);
@@ -222,10 +204,10 @@ section { margin-bottom: 64px; }
 .section-en .num { color: var(--urgent); margin-right: 6px; }
 
 .section-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 /* ─── A. Meta Grid ─── */
@@ -235,8 +217,9 @@ section { margin-bottom: 64px; }
   gap: 0;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .meta-cell {
@@ -249,19 +232,17 @@ section { margin-bottom: 64px; }
 .meta-cell:nth-last-child(-n+2) { border-bottom: none; }
 
 .meta-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-subtle);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .meta-value {
   font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -272,14 +253,15 @@ section { margin-bottom: 64px; }
 }
 
 .source-link a {
-  color: var(--brand);
-  text-decoration: none;
-  border-bottom: 1px solid var(--brand-soft);
-  transition: border-color 0.2s;
-  font-weight: 500;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(18,70,214,.3);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+  font-weight: 600;
 }
 
-.source-link a:hover { border-bottom-color: var(--brand); }
+.source-link a:hover { text-decoration-color: var(--blue); }
 
 /* ─── B. Core Cards ─── */
 .core-cards {
@@ -290,27 +272,13 @@ section { margin-bottom: 64px; }
 }
 
 .core-card {
-  padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: all 0.25s ease;
-  position: relative;
-}
-
-.core-card:hover { transform: translateY(-2px); border-color: var(--ink); }
-
-.core-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--ink);
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
 }
 
 .card-num {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-subtle);
@@ -329,17 +297,16 @@ section { margin-bottom: 64px; }
 .card-headline {
   font-size: 18px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
   margin-bottom: 12px;
-  color: var(--ink);
+  color: var(--brand);
   letter-spacing: -0.025em;
 }
 
 .card-body {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-muted);
-  line-height: 1.65;
-  letter-spacing: -0.005em;
+  line-height: 1.7;
 }
 
 /* ─── Tables ─── */
@@ -360,7 +327,6 @@ section { margin-bottom: 64px; }
 }
 
 .block-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 500;
   color: var(--ink-subtle);
@@ -381,7 +347,6 @@ table.tracks thead { background: var(--surface); }
 table.tracks th {
   text-align: left;
   padding: 13px 18px;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -404,7 +369,6 @@ table.tracks .track-name { font-weight: 700; }
 
 .new-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 700;
   color: var(--warning);
@@ -440,7 +404,6 @@ table.tracks .track-name { font-weight: 700; }
 .highlight-box.info .highlight-title { color: var(--brand); }
 
 .highlight-en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -486,28 +449,16 @@ table.tracks .track-name { font-weight: 700; }
 .checklist-group {
   background: var(--bg);
   border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 22px 26px;
   margin-bottom: 14px;
 }
 
 .group-title {
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--brand);
   margin-bottom: 14px;
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.group-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
 }
 
 .checklist {
@@ -520,8 +471,8 @@ table.tracks .track-name { font-weight: 700; }
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
 }
 
@@ -529,6 +480,7 @@ table.tracks .track-name { font-weight: 700; }
   width: 16px;
   height: 16px;
   border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
   flex-shrink: 0;
   margin-top: 4px;
   cursor: pointer;
@@ -539,8 +491,8 @@ table.tracks .track-name { font-weight: 700; }
 .check:hover { border-color: var(--ink); }
 
 .check.checked {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--brand);
+  border-color: var(--brand);
   position: relative;
 }
 
@@ -556,11 +508,10 @@ table.tracks .track-name { font-weight: 700; }
   transform: rotate(45deg);
 }
 
-.checklist li.bonus { color: var(--brand); font-weight: 500; }
+.checklist li.bonus { color: var(--ink); }
 
 .new-inline {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 700;
   color: var(--warning);
@@ -576,17 +527,17 @@ table.tracks .track-name { font-weight: 700; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: var(--brand);
-  text-decoration: none;
+  font-size: 14px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(18,70,214,.3);
+  text-underline-offset: 3px;
   margin: 18px 0;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--brand-soft);
-  font-weight: 500;
-  transition: border-color 0.2s;
+  font-weight: 600;
+  transition: text-decoration-color 0.2s;
 }
 
-.pdf-link:hover { border-bottom-color: var(--brand); }
+.pdf-link:hover { text-decoration-color: var(--blue); }
 
 /* ─── Details ─── */
 details.more {
@@ -613,7 +564,6 @@ details.more summary::-webkit-details-marker { display: none; }
 
 details.more summary::before {
   content: '+';
-  font-family: 'JetBrains Mono', monospace;
   font-size: 18px;
   font-weight: 400;
   color: var(--ink-subtle);
@@ -641,7 +591,6 @@ details.more h4 {
 details.more h4:first-child { margin-top: 8px; }
 
 details.more h4 .en {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 9px;
   font-weight: 500;
   color: var(--ink-subtle);
@@ -676,9 +625,9 @@ details.more p {
 
 /* ─── Footer ─── */
 .doc-footer {
-  margin-top: 80px;
+  margin-top: 72px;
   padding-top: 24px;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line-strong);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -687,20 +636,19 @@ details.more p {
 }
 
 .footer-brand {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--brand);
   letter-spacing: -0.01em;
 }
 
 .footer-brand .apostrophe { color: var(--urgent); }
 
 .footer-meta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-subtle);
-  letter-spacing: 0.06em;
+  line-height: 1.6;
   text-align: right;
 }
 
@@ -722,8 +670,6 @@ details.more p {
 @media print {
   body { background: white; }
   .doc { padding: 0; max-width: 100%; }
-  .core-card:hover { transform: none; }
-  .dday-badge::before { animation: none; }
   details.more[open] summary { display: none; }
   details.more .more-content { padding: 0; border: none; }
 }
@@ -746,13 +692,12 @@ details.more p {
 .gh-fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
 .gh-fab.open .gh-fab-menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
 .gh-fab-item{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;box-shadow:0 4px 16px rgba(10,24,40,.13);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--brand);white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
-.gh-fab-item:hover{transform:translateX(-3px);box-shadow:0 6px 20px rgba(10,24,40,.2);}
-.gh-fab-ico{font-size:16px;line-height:1;}
-.gh-fab-cta{background:var(--urgent);color:#fff;border-color:var(--urgent);}
-.gh-fab-cta:hover{background:#B33523;}
+.gh-fab-item:hover{background:var(--surface);}
+.gh-fab-cta{background:var(--blue);color:#fff;border-color:var(--blue);}
+.gh-fab-cta:hover{background:#0E39B0;}
 .gh-fab-toggle{position:relative;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;background:var(--brand);color:#fff;box-shadow:0 6px 22px rgba(10,24,40,.32);font-family:inherit;display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease;}
-.gh-fab-toggle:hover{transform:scale(1.06);}
-.gh-fab.open .gh-fab-toggle{background:var(--ink);}
+.gh-fab-toggle:hover{background:#16286A;}
+.gh-fab.open .gh-fab-toggle{background:var(--brand);}
 .gh-fab-toggle-open{display:inline-flex;}
 .gh-fab-toggle-close{display:none;font-size:22px;line-height:1;}
 .gh-fab.open .gh-fab-toggle-open{display:none;}
@@ -760,136 +705,152 @@ details.more p {
 @media print{.gh-fab{display:none !important;}.pdf-modal{display:none !important;}}
 @media (max-width:480px){.gh-fab{right:16px;bottom:16px;}.gh-fab-toggle{width:54px;height:54px;}.gh-fab-item{padding:10px 14px;font-size:13px;}}
 
+/* 상단 개요: 확정안(review-595) 그대로 */
+:root{--navy:#0D1B4C;--body:#33363D;--muted:#5F6673;--deadline:#D2531C;--deadline-soft:#FCEFE8;--soft:#F6F7F9}
+.top .wrap{display:flex;align-items:center;height:60px;max-width:1120px}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand img{width:26px;height:26px;display:block}
+.brand i{font-style:normal;color:var(--blue)}
+.top .back{margin-left:auto;display:inline-block;padding:10px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.top .back:hover{color:var(--ink);text-decoration:underline}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.btn svg{flex:none}
+.org{margin:0 0 10px;font-size:14px;color:var(--muted)}
+h1{margin:0;font-size:28px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
+.h1-sub{display:block;margin-top:4px;font-size:.68em;font-weight:600;color:var(--body);letter-spacing:-.01em}
+.status{margin:18px 0 0;padding:14px 16px;border-radius:8px;background:var(--soft);color:var(--body)}
+.status .end{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.status .sub{display:block;margin-top:2px;font-size:14px}
+.status .dd{font-weight:800;color:var(--ink)}
+.status.soon,.status.upcoming{background:var(--deadline-soft)}
+.status.soon .dd,.status.upcoming .dd,.status.soon .end{color:var(--deadline)}
+.status.closed{background:var(--soft);color:var(--muted)}
+
+.glance{margin:28px 0 0;border-top:2px solid var(--navy)}
+.glance div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.glance dt{color:var(--muted);font-size:15px}
+.glance dd{margin:0;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#16286a}
+.head{margin-bottom:56px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s ease-out,transform .2s ease-out;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .glance div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* 사업 핵심: 다안 */
+/* 다. 원래 카드 다듬기 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:24px;border:1px solid var(--line-strong);border-radius:10px;background:#fff}
+.card h3{margin:0 0 16px;font-size:21px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--ink-muted)}
+.card li small{display:block;font-size:13.5px;color:var(--ink-subtle)}
+.card .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.card .rates div{padding:6px 0 5px;border:1px solid var(--line-strong);border-radius:6px;text-align:center}
+.card .rates dt{font-size:12.5px;color:var(--ink-subtle)}
+.card .rates dd{margin:0;font-size:18px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.cards strong{color:var(--ink);font-weight:700;white-space:nowrap}
+.nw{white-space:nowrap}
+@media (max-width:720px){.cards{grid-template-columns:1fr;gap:28px}}
+
+/* 자격 묶음 토글 */
+details.checklist-group{padding:0}
+details.checklist-group summary.group-title{display:flex;align-items:center;justify-content:space-between;margin:0;padding:18px 24px;cursor:pointer;list-style:none;user-select:none}
+details.checklist-group summary::-webkit-details-marker{display:none}
+details.checklist-group summary::after{content:"";width:8px;height:8px;margin-left:16px;border-right:2px solid var(--ink-subtle);border-bottom:2px solid var(--ink-subtle);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease-out;flex:none}
+details.checklist-group[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.checklist-group summary:hover{background:var(--surface);border-radius:10px}
+details.checklist-group .checklist{padding:4px 24px 22px}
+
+/* 선택·포커스 */
+::selection { background: #D6E0FA; color: var(--brand); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BYN8GNHPDW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BYN8GNHPDW');
-</script>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt=""><span>GROWTH<i>'</i>HIGH</span></a>
+    <a class="back" href="./">전체 지원사업 보기</a>
+  </div>
+</header>
 <div class="doc">
+  <div class="head">
+    <h1>인천 공공 실증 오픈이노베이션참여기업 모집</h1>
+    <p class="status" id="status" data-deadline="2026-07-10T23:59:00+09:00">
+      <span class="end">2026년 7월 10일(금) 23시 59분 마감</span>
+      <span class="sub"></span>
+    </p>
 
-  <header class="brand-header">
-    <div class="logo">GROWTH<span class="apostrophe">'</span>HIGH<span class="tagline">Scale-up Studio</span></div>
-    <div class="doc-meta"><strong>지원사업 검토 서식</strong>v1.0 STANDARD · 2026.06.28</div>
-  </header>
+    <dl class="glance">
+      <div><dt>대상</dt><dd>인천 공공기관 실증 가능 창업·중소기업</dd></div>
+      <div><dt>최대 지원</dt><dd>기업별 2,700만원 내외 사업화 지원금 + 현장 실증</dd></div>
+      <div><dt>신청 불가</dt><dd>국세·지방세 체납, 채무불이행 규제, 휴·폐업</dd></div>
+      <div><dt>주관</dt><dd>인천창조경제혁신센터 · 3개사 선정</dd></div>
+    </dl>
 
-  <div class="title-block">
-    <div class="label-row">
-      <span class="label-tag">ICT·AI</span><span class="label-tag alt">오픈이노베이션</span><span class="label-tag alt">인천창조경제혁신센터</span>
+    <div class="actions">
+      <a class="btn primary" href="https://ccei.creativekorea.or.kr/incheon/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>공고문 원본 보기</a>
+      <button class="btn" type="button" id="copy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>링크 복사</button>
     </div>
-    <h1 class="doc-title">인천 공공 실증 오픈이노베이션<br>참여기업 모집</h1>
-    <div class="doc-subtitle">인천창조경제혁신센터 공고 제2026-065호</div>
   </div>
-
-  <div class="dday-strip warning" data-deadline="2026-07-10T23:59:00+09:00">
-    <div class="dday-badge">D−12</div>
-    <div class="dday-text"><strong>모집중</strong> · 2026.6.22(월) ~ <strong>7.10(금) 23:59 마감</strong> · 구글폼 신청</div>
+  <section>
+    <div class="section-header"><h2 class="section-title">사업 핵심 요약</h2></div>
+    <div class="cards">
+    <article class="card">
+      <h3>인천 공공기관<br>실증 가능</h3>
+      <ul>
+        <li>인천 공공기관과 실증과제 추진 가능 기업</li>
+        <li>창업기업·중소기업 대상</li>
+        <li>관외 기업 인천 설치·이전<small>협약 종료 1개월 전까지</small></li>
+        <li>본점·지점·연구소·공장 중 1개소</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>2,700만원<br>사업화 지원금</h3>
+      <ul>
+        <li>기업별 <strong>2,700만원</strong> 내외 사업화 지원금</li>
+        <li>인건비·재료비·외주용역비·일반수용비</li>
+        <li>현장 실증·전문가 컨설팅·우수기업 후속 연계</li>
+        <li>선지출 후 비용 지급<small>부가세 제외</small></li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>서류 → 발표<br>→ 협약</h3>
+      <ul>
+        <li>서류평가 7.13 (2배수)</li>
+        <li>발표평가 7.20<small>대표 참석, 최종 3개사</small></li>
+        <li>협약·킥오프 7.27, 실증 7.27~11.30</li>
+        <li>수요기술 6개 중 1개<small>중복 신청 불가</small></li>
+      </ul>
+    </article>
   </div>
-
-  <section>
-    <div class="section-header">
-      <div class="section-en"><span class="num">A</span>Project Overview</div>
-      <h2 class="section-title">사업 개요</h2>
-    </div>
-    <div class="meta-grid">
-      <div class="meta-cell"><div class="meta-label">대상 / Eligibility</div><div class="meta-value">인천 공공기관 실증 가능 창업·중소기업</div></div><div class="meta-cell"><div class="meta-label">신청 형태 / Type</div><div class="meta-value">수요기술 1개 선택 신청</div></div><div class="meta-cell"><div class="meta-label">지원 내용 / Support</div><div class="meta-value">사업화 지원금·현장 실증·컨설팅</div></div><div class="meta-cell"><div class="meta-label">자부담 / Cost</div><div class="meta-value">선지출 후 비용 지급 (부가세 제외)</div></div><div class="meta-cell"><div class="meta-label">수행 기간 / Period</div><div class="meta-value">협약일 ~ 2026.11.30</div></div><div class="meta-cell"><div class="meta-label">선정 규모 / Awards</div><div class="meta-value">3개사 (기업별 과제 1개)</div></div>
-    </div>
-    <div class="source-link">
-      <a href="https://ccei.creativekorea.or.kr/incheon/" target="_blank" rel="noopener">→ 공고 원문은 인천창조경제혁신센터 누리집에서 확인</a>
-      &nbsp; · &nbsp; 신청처: 구글폼 (forms.gle/5QbbsYtqQkMLGLzR7)
-    </div>
   </section>
-
   <section>
-    <div class="section-header">
-      <div class="section-en"><span class="num">B</span>Program Essentials</div>
-      <h2 class="section-title">사업 핵심</h2>
-    </div>
-    <div class="core-cards">
-      <div class="core-card"><div class="card-num">B.01</div><div class="card-label">대상 기업 / Eligibility</div><div class="card-headline">인천 공공기관<br>실증 가능</div><div class="card-body">인천 공공기관과 실증과제 추진이 가능한 창업기업·중소기업. 관외 기업은 협약 종료 1개월 전까지 본점·지점·연구소·공장 중 1개소를 인천에 설치·이전 필수.</div></div><div class="core-card"><div class="card-num">B.02</div><div class="card-label">지원 규모 / Scale</div><div class="card-headline">2,700만원<br>사업화 지원금</div><div class="card-body">최종 선정기업 대상 기업별 2,700만원 내외 사업화 지원금(인건비·재료비·외주용역비·일반수용비). 현장 실증, 분야별 전문가 컨설팅, 우수기업 후속 연계.</div></div><div class="core-card"><div class="card-num">B.03</div><div class="card-label">신청 방식 / Method</div><div class="card-headline">서류 → 발표<br>→ 협약</div><div class="card-body">서류평가(7.13, 2배수) → 발표평가(7.20, 대표 참석, 최종 3개사) → 협약·킥오프(7.27) → 실증(7.27~11.30). 수요기술 6개 중 1개 선택, 중복 신청 불가.</div></div>
-    </div>
-
-    <div class="table-block">
-      <div class="block-header">
-        <div class="block-title">공공기관 수요기술 (6개)</div>
-        <div class="block-en">Demand Tech</div>
-      </div>
-      <table class="tracks">
-        <thead><tr><th>기관</th><th>수요기술</th><th>분야</th></tr></thead>
-        <tbody>
-          <tr><td class="track-name">인천관광공사</td><td>유리천정 열손실·누수방지</td><td>시설</td></tr><tr><td class="track-name">인천관광공사</td><td>지능형 CCTV 전기실·기계실 경보</td><td>AI·CCTV</td></tr><tr><td class="track-name">인천교통공사</td><td>신호기계실 스마트 감시·승강설비·분전반 열화상</td><td>AI 감시(3종)</td></tr><tr><td class="track-name">인천시설공단</td><td>스마트 출입통제·통합 이용객 관리</td><td>AI 출입통제</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="highlight-box success">
-      <div class="highlight-title">지원 사항 / 운영 유의<span class="highlight-en">Bonus &amp; Notes</span></div>
-      <ul class="highlight-list">
-        <li>사업화 지원금 <strong>기업별 2,700만원 내외</strong> (선지출 후 지급)</li><li>우수기업 대상 <strong>글로벌 진출·고도화·투자</strong> 후속 연계</li><li>관외 기업은 협약 종료 1개월 전까지 <strong>인천 사업장 설치·이전 필수</strong></li>
-      </ul>
-    </div>
+    <div class="section-header"><h2 class="section-title">자격 체크리스트</h2></div>
+    <details class="checklist-group"><summary class="group-title">공통 자격</summary><ul class="checklist"><li><span class="check"></span><span>인천 공공기관과 <strong>실증과제 추진 가능</strong>한 창업·중소기업</span></li><li><span class="check"></span><span>수요기술 6개 중 <strong>1개 선택</strong> 신청 (2개 이상 중복 불가)</span></li><li><span class="check"></span><span>관외 기업: 협약 종료 1개월 전까지 인천 사업장 설치·이전</span></li></ul></details><details class="checklist-group"><summary class="group-title">지원 제외</summary><ul class="checklist"><li><span class="check"></span><span>국세·지방세 체납 · 채무불이행 규제 · 휴·폐업</span></li><li><span class="check"></span><span>창업제외 업종 영위 · 중기부 창업/국가R&D 참여제한 제재</span></li><li><span class="check"></span><span>기타 인천창조경제혁신센터 판단 지원제한 대상</span></li></ul></details><details class="checklist-group"><summary class="group-title">우대 가점</summary><ul class="checklist"><li class="bonus"><span class="check"></span><span>우수기업 대상 후속 연계(글로벌 진출·고도화·투자) 지원</span></li></ul></details>
   </section>
-
-  <section>
-    <div class="section-header">
-      <div class="section-en"><span class="num">C</span>Eligibility Checklist</div>
-      <h2 class="section-title">자격 체크리스트</h2>
-    </div>
-
-    <div class="checklist-group">
-      <div class="group-title">공통 자격 / Common</div>
-      <ul class="checklist">
-        <li><span class="check"></span><span>인천 공공기관과 <strong>실증과제 추진 가능</strong>한 창업·중소기업</span></li><li><span class="check"></span><span>수요기술 6개 중 <strong>1개 선택</strong> 신청 (2개 이상 중복 불가)</span></li><li><span class="check"></span><span>관외 기업: 협약 종료 1개월 전까지 인천 사업장 설치·이전</span></li>
-      </ul>
-    </div>
-    <div class="checklist-group">
-      <div class="group-title">지원 제외 / Exclusion</div>
-      <ul class="checklist">
-        <li><span class="check"></span><span>국세·지방세 체납 · 채무불이행 규제 · 휴·폐업</span></li><li><span class="check"></span><span>창업제외 업종 영위 · 중기부 창업/국가R&D 참여제한 제재</span></li><li><span class="check"></span><span>기타 인천창조경제혁신센터 판단 지원제한 대상</span></li>
-      </ul>
-    </div>
-    <div class="checklist-group">
-      <div class="group-title">우대 가점 / Bonus Points</div>
-      <ul class="checklist">
-        <li class="bonus"><span class="check"></span><span>우수기업 대상 후속 연계(글로벌 진출·고도화·투자) 지원</span></li>
-      </ul>
-    </div>
-    <a href="https://ccei.creativekorea.or.kr/incheon/" class="pdf-link" target="_blank" rel="noopener">→ 공고 원문은 인천창조경제혁신센터 누리집에서 확인</a>
-    <details class="more">
-      <summary>더보기 — 신청서류 / 평가절차 / 일정 / 문의</summary>
-      <div class="more-content">
-
-        <h4>제출서류<span class="en">Documents</span></h4>
-        <ul>
-          <li>신청서·개인(기업)정보 동의서(붙임 2), 사업계획서(자유양식 PPT/PDF)</li><li>사업자등록증·국세/지방세 완납증명서(3개월 이내 발급)</li><li>기업 소개자료·IR덱 등 (실적 증빙은 서류 합격자에 한해 제출)</li>
-        </ul>
-        <h4>추진 일정<span class="en">Timeline</span></h4>
-        <p>모집(~7.10) → 서류평가(7.13, 결과 7.15) → 발표평가(7.20, 결과 7.22) → 협약·킥오프(7.27) → 실증(7.27~11.30).</p>
-        <h4>문의<span class="en">Contact</span></h4>
-        <ul>
-          <li>(운영) ㈜킹고스프링 031-5171-5851 / kwoncw@kingospring.com</li><li>(주관) 인천창조경제혁신센터 032-458-5025 / openwave@ccei.kr</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-
   <footer class="doc-footer">
     <div class="footer-brand">GROWTH<span class="apostrophe">'</span>HIGH — Scale-up Studio</div>
-    <div class="footer-meta">Source: 인천창조경제혁신센터 공고 제2026-065호 · 인천 공공 실증 오픈이노베이션 참여기업 모집<br>Issued: 2026.06.28 · v1.0 Standard</div>
+    <div class="footer-meta">출처: 인천창조경제혁신센터 공고 제2026-065호 · 인천 공공 실증 오픈이노베이션 참여기업 모집<br>검토일 2026.06.28</div>
   </footer>
-
 </div>
-
   <div class="gh-fab" id="ghFab">
     <div class="gh-fab-menu">
-      <a class="gh-fab-item" href="https://growthhigh.co.kr" target="_blank" rel="noopener"><span class="gh-fab-ico">&#127968;</span>홈페이지</a>
-      <a class="gh-fab-item" href="https://blog.naver.com/growthhigh" target="_blank" rel="noopener"><span class="gh-fab-ico">&#9997;&#65039;</span>블로그</a>
-      <a class="gh-fab-item gh-fab-cta" href="https://yuncommon.notion.site/351815d712b980abaaace37e5eb0354c" target="_blank" rel="noopener"><span class="gh-fab-ico">&#128172;</span>무료 진단 상담</a>
+      <a class="gh-fab-item" href="https://growthhigh.co.kr" target="_blank" rel="noopener">홈페이지</a>
+      <a class="gh-fab-item" href="https://blog.naver.com/growthhigh" target="_blank" rel="noopener">블로그</a>
+      <a class="gh-fab-item gh-fab-cta" href="https://yuncommon.notion.site/351815d712b980abaaace37e5eb0354c" target="_blank" rel="noopener">무료 진단 상담</a>
     </div>
     <button class="gh-fab-toggle" id="ghFabToggle" aria-label="상담 메뉴 열기" aria-expanded="false">
       <span class="gh-fab-toggle-open"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C6.477 3 2 6.79 2 11.5c0 2.27 1.05 4.32 2.76 5.84-.12 1.06-.5 2.5-1.36 3.66 1.74-.2 3.3-.86 4.45-1.66 1.1.36 2.32.56 3.62.56 5.523 0 10-3.79 10-8.5S17.523 3 12 3z" fill="#fff"/></svg></span>
@@ -909,25 +870,61 @@ details.more p {
   </div>
 
 <script>
-
+var PDF_DATA="https://ccei.creativekorea.or.kr/incheon/";
 var PDF_NAME="인천 공공 실증 오픈이노베이션 참여기업 모집 공고.pdf";
 </script>
 <script>
+
 (function(){
-  document.querySelectorAll('.check').forEach(function(check){
-    check.addEventListener('click', function(){ check.classList.toggle('checked'); });
-  });
+  // 체크박스 토글
+  document.querySelectorAll('.check').forEach(check => {
+  check.addEventListener('click', () => check.classList.toggle('checked'));
+});
+
+  // 플로팅 버튼
   var fab=document.getElementById('ghFab'),tg=document.getElementById('ghFabToggle');
   if(tg){tg.addEventListener('click',function(e){e.stopPropagation();var o=fab.classList.toggle('open');tg.setAttribute('aria-expanded',o?'true':'false');});
   document.addEventListener('click',function(e){if(fab.classList.contains('open')&&!fab.contains(e.target)){fab.classList.remove('open');tg.setAttribute('aria-expanded','false');}});}
+  // PDF 모달
   var modal=document.getElementById('pdfModal'),frame=document.getElementById('pdfModalFrame'),dl=document.getElementById('pdfDownloadBtn');
-  window.openPdfModal=function(){if(!modal||typeof PDF_DATA==='undefined')return;frame.src=PDF_DATA;dl.href=PDF_DATA;dl.setAttribute('download',PDF_NAME);document.getElementById('pdfModalTitle').textContent=PDF_NAME;modal.classList.add('open');document.body.style.overflow='hidden';};
+  window.openPdfModal=function(){if(!modal)return;frame.src=PDF_DATA;dl.href=PDF_DATA;dl.setAttribute('download',PDF_NAME);document.getElementById('pdfModalTitle').textContent=PDF_NAME;modal.classList.add('open');document.body.style.overflow='hidden';};
   function closePdf(){if(!modal)return;modal.classList.remove('open');frame.src='';document.body.style.overflow='';}
   var cb=document.getElementById('pdfModalClose');if(cb)cb.addEventListener('click',closePdf);
   if(modal)modal.addEventListener('click',function(e){if(e.target===modal)closePdf();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closePdf();});
 })();
+
 </script>
-<script src="dday.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  // 접수 상태: 시작 전 = 접수 예정, 시작~마감 = D-n, 마감 후 = 접수 마감, 마감일 없음 = 상시
+  var el = document.getElementById('status');
+  var fmt = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+  var day = function(d){ var p = fmt.format(d).split('-').map(Number); return Date.UTC(p[0],p[1]-1,p[2]); };
+  if (el.dataset.deadline) {
+    var now = new Date(), start = el.dataset.start ? new Date(el.dataset.start) : null, end = new Date(el.dataset.deadline);
+    var sub = el.querySelector('.sub'), tag, after = '';
+    if (now > end) { tag = '접수 마감'; el.classList.add('closed'); }
+    else if (start && now < start) {
+      var s = Math.round((day(start) - day(now)) / 864e5);
+      tag = '접수 예정'; after = ' · ' + (s === 1 ? '내일' : s + '일 뒤'); el.classList.add('upcoming');
+    } else {
+      var n = Math.round((day(end) - day(now)) / 864e5);
+      tag = n === 0 ? '오늘 마감' : '접수 중 D-' + n; el.classList.add(n <= 7 ? 'soon' : 'open');
+    }
+    sub.insertAdjacentText('beforeend', after);
+    sub.insertAdjacentHTML('afterbegin', '<span class="dd">' + tag + '</span>' + (sub.textContent ? ' · ' : ''));
+  }
+
+  var t;
+  document.getElementById('copy').addEventListener('click', async function(){
+    var url = 'https://curation.growthhigh.co.kr/168-incheon-publictest.html';
+    try { await navigator.clipboard.writeText(url); } catch (e) { var x = document.createElement('textarea'); x.value = url; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); }
+    var toast = document.getElementById('toast'); toast.textContent = '검토서 링크를 복사했어요'; toast.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>
