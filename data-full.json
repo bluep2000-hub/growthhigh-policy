@@ -4312,7 +4312,7 @@
    "id": "151",
    "file": "151-gyeonggi-ai-global.html",
    "title": "2026 경기 AI기업 글로벌 공동연구·해외진출",
-   "summary": "경기 소재 AI 기업의 글로벌 공동연구개발과 해외진출을 지원해요.",
+   "summary": "경기 소재 AI 기업 글로벌 공동연구개발·해외진출 지원.",
    "tags": [],
    "industries": [
     "제조업",
@@ -4333,7 +4333,7 @@
    "id": "152",
    "file": "152-saas-transition-consulting.html",
    "title": "2026 SaaS 전환·개발 컨설팅 (2차)",
-   "summary": "SaaS 전환·개발이 필요한 수요기업 대상 맞춤 컨설팅을 지원해요. (2차)",
+   "summary": "SaaS 전환·개발 수요기업 대상 맞춤 컨설팅 지원(2차).",
    "tags": [],
    "industries": [
     "지식서비스업"
@@ -4351,7 +4351,7 @@
    "id": "153",
    "file": "153-vietnam-kcontent-expo.html",
    "title": "2026 K-베트남 콘텐츠 엑스포",
-   "summary": "콘텐츠 기업의 베트남 K-콘텐츠 엑스포 참가·수출상담을 지원해요.",
+   "summary": "콘텐츠 기업 베트남 K-콘텐츠 엑스포 참가·수출상담 지원.",
    "tags": [],
    "industries": [
     "지식서비스업",
@@ -4372,7 +4372,7 @@
    "id": "154",
    "file": "154-knock-content-valuation.html",
    "title": "2026 케이녹(KNOCK) 콘텐츠가치평가",
-   "summary": "콘텐츠 IP 보유기업 대상 케이녹(KNOCK) 콘텐츠 가치평가 라운드예요.",
+   "summary": "콘텐츠 IP 보유기업 대상 케이녹(KNOCK) 콘텐츠 가치평가 라운드.",
    "tags": [],
    "industries": [
     "지식서비스업",
@@ -4393,26 +4393,27 @@
    "id": "155",
    "file": "155-culture-content-guarantee.html",
    "title": "2026년 문화콘텐츠기업보증",
-   "summary": "문화콘텐츠 기업 대상 제작·운영 자금 보증이에요. (상시)",
+   "summary": "콘텐츠 9개 분야 기업 대상 제작·운영 자금 보증. 기업당 통합한도 최대 10억원(기획 3억·제작 7억), 3~11월 매월 1~7일 접수.",
    "tags": [],
    "industries": [
     "지식서비스업",
     "게임개발업"
    ],
    "types": [
-    "투자유치"
+    "정책자금"
    ],
-   "deadline_iso": null,
-   "deadline_display": "예산 소진시까지 (상시)",
+   "deadline_iso": "2026-11-07T17:00:00+09:00",
+   "deadline_display": "3~11월 매월 1~7일",
    "meta": {
-    "마감": "예산 소진시까지 (상시)"
+    "마감": "3~11월 매월 1~7일",
+    "지원": "통합한도 최대 10억원"
    }
   },
   {
    "id": "156",
    "file": "156-agrifood-global-package.html",
    "title": "2026년 농식품글로벌성장패키지(공모형 추가)",
-   "summary": "농식품 기업의 글로벌 진출을 패키지로 지원해요. (공모형 추가)",
+   "summary": "농식품 기업 글로벌 진출 패키지 지원(공모형 추가).",
    "tags": [],
    "industries": [
     "제조업"
@@ -4430,7 +4431,7 @@
    "id": "157",
    "file": "157-industrial-service-personnel.html",
    "title": "2027년 신규 병역지정업체(산업기능요원) 신청",
-   "summary": "제조 중소기업 대상 산업기능요원 병역지정업체 신규 선정·인원 신청이에요. (상시)",
+   "summary": "제조 중소기업 대상 산업기능요원 병역지정업체 신규 선정·인원 신청.",
    "tags": [],
    "industries": [
     "제조업",
@@ -4451,45 +4452,47 @@
    "id": "159",
    "file": "159-culture-completion-guarantee.html",
    "title": "2026년 문화산업 완성보증",
-   "summary": "문화산업 프로젝트 대상 완성보증이에요. (상시)",
+   "summary": "선판매계약 체결 콘텐츠 제작기업 대상 완성보증. 기업당 15억원(방송·수출용 최대 50억원), 3~11월 매월 1~7일 접수.",
    "tags": [],
    "industries": [
     "지식서비스업",
     "게임개발업"
    ],
    "types": [
-    "투자유치"
+    "정책자금"
    ],
-   "deadline_iso": null,
-   "deadline_display": "예산 소진시까지 (상시)",
+   "deadline_iso": "2026-11-07T17:00:00+09:00",
+   "deadline_display": "3~11월 매월 1~7일",
    "meta": {
-    "마감": "예산 소진시까지 (상시)"
+    "마감": "3~11월 매월 1~7일",
+    "지원": "완성보증 최대 50억원"
    }
   },
   {
    "id": "160",
    "file": "160-content-ip-guarantee.html",
    "title": "2026년 콘텐츠IP보증",
-   "summary": "콘텐츠 IP 기반 자금조달을 위한 콘텐츠IP보증이에요. (상시)",
+   "summary": "콘텐츠IP 활용 법인기업 대상 IP 사업화 보증 최대 10억원. 3~11월 매월 1~7일 접수, 사전상담 필수.",
    "tags": [],
    "industries": [
     "지식서비스업",
     "게임개발업"
    ],
    "types": [
-    "투자유치"
+    "정책자금"
    ],
-   "deadline_iso": null,
-   "deadline_display": "예산 소진시까지 (상시)",
+   "deadline_iso": "2026-11-07T17:00:00+09:00",
+   "deadline_display": "3~11월 매월 1~7일",
    "meta": {
-    "마감": "예산 소진시까지 (상시)"
+    "마감": "3~11월 매월 1~7일",
+    "지원": "IP 사업화 보증 10억원"
    }
   },
   {
    "id": "161",
    "file": "161-core-hub.html",
    "title": "2026년 하반기 『Core기업』 모집",
-   "summary": "유망 창업·중소기업 대상 하반기 『Core기업』을 모집해요.",
+   "summary": "유망 창업·중소기업 대상 하반기 『Core기업』 모집.",
    "tags": [],
    "industries": [
     "제조업",
@@ -4511,7 +4514,7 @@
    "id": "162",
    "file": "162-openinno-strategy.html",
    "title": "2026 민관협력 오픈이노베이션 전략과제 해결형(Top-Down) (2차)",
-   "summary": "대기업·기관 전략과제 해결형(Top-Down) 오픈이노베이션 창업기업을 모집해요. (2차)",
+   "summary": "대기업·기관 전략과제 해결형(Top-Down) 오픈이노베이션 창업기업 모집(2차).",
    "tags": [],
    "industries": [
     "제조업",
@@ -4532,7 +4535,7 @@
    "id": "163",
    "file": "163-taiwan-testmkt.html",
    "title": "2026 대만 유통망 한국상품전 연계 테스트마케팅",
-   "summary": "소비재 기업의 대만 오프라인 유통망 한국상품전 연계 테스트마케팅을 지원해요.",
+   "summary": "소비재 기업 대만 오프라인 유통망 한국상품전 연계 테스트마케팅 지원.",
    "tags": [],
    "industries": [
     "제조업"
@@ -4552,7 +4555,7 @@
    "id": "164",
    "file": "164-gif-idea.html",
    "title": "2026년 GIF 창업 아이디어 경진대회",
-   "summary": "예비·초기 창업자 대상 GIF 창업 아이디어 경진대회예요.",
+   "summary": "예비·초기 창업자 대상 GIF 창업 아이디어 경진대회.",
    "tags": [],
    "industries": [
     "제조업",
@@ -4572,7 +4575,7 @@
    "id": "165",
    "file": "165-ai-bigdata-sosang.html",
    "title": "2026 AI·빅데이터 기반 소상공인 매출 증대 프로젝트",
-   "summary": "소상공인 대상 AI·빅데이터 기반 매출 증대 프로젝트예요.",
+   "summary": "소상공인 대상 AI·빅데이터 기반 매출 증대 프로젝트.",
    "tags": [],
    "industries": [
     "제조업"
@@ -4592,7 +4595,7 @@
    "id": "166",
    "file": "166-global-openinno.html",
    "title": "2026 AI 글로벌 챌린지 오픈이노베이션",
-   "summary": "AI 기업의 글로벌 오픈이노베이션 참가를 지원해요. (AI 글로벌 챌린지)",
+   "summary": "AI 기업 글로벌 오픈이노베이션 참가 지원(AI 글로벌 챌린지).",
    "tags": [],
    "industries": [
     "지식서비스업"
@@ -4612,7 +4615,7 @@
    "id": "167",
    "file": "167-koindex-consortium.html",
    "title": "2026 대한민국산업전시회(KoINDEX) 수출컨소시엄 단체관",
-   "summary": "수출기업의 대한민국산업전시회(KoINDEX) 수출컨소시엄 단체관 참가를 지원해요.",
+   "summary": "수출기업 대한민국산업전시회(KoINDEX) 수출컨소시엄 단체관 참가 지원.",
    "tags": [],
    "industries": [
     "제조업"
@@ -4630,7 +4633,7 @@
    "id": "168",
    "file": "168-incheon-publictest.html",
    "title": "2026 인천 공공 실증 오픈이노베이션",
-   "summary": "인천 지역 공공 실증 오픈이노베이션 참여기업을 모집해요.",
+   "summary": "인천 지역 공공 실증 오픈이노베이션 참여기업 모집.",
    "tags": [],
    "industries": [
     "제조업",
@@ -4649,7 +4652,7 @@
    "id": "169",
    "file": "169-publish-rnd.html",
    "title": "2026년 출판콘텐츠 기술개발 지원",
-   "summary": "출판 분야 콘텐츠 기술개발(R&D)을 지원해요.",
+   "summary": "출판 분야 콘텐츠 기술개발(R&D) 지원.",
    "tags": [],
    "industries": [
     "지식서비스업"
@@ -4667,7 +4670,7 @@
    "id": "170",
    "file": "170-k-edutech.html",
    "title": "2026 K-에듀테크 콘테스트",
-   "summary": "에듀테크 기업·팀 대상 K-에듀테크 콘테스트예요.",
+   "summary": "에듀테크 기업·팀 대상 K-에듀테크 콘테스트.",
    "tags": [],
    "industries": [
     "지식서비스업"
@@ -5418,37 +5421,64 @@
    "id": "03",
    "file": "03-panro-track1.html",
    "title": "2026 소공인 판로개척지원 민간협업형(Track1) 추가 모집",
-   "summary": "",
+   "summary": "패션·뷰티·푸드 제조 소공인(업종 코드 C10~C34) 판로 지원. 소공인당 평균 3천만원 내외(국고 70%, 자부담 30% 협업기관 부담), 최대 120개사.",
    "tags": [],
-   "industries": [],
-   "types": [],
+   "industries": [
+    "제조업"
+   ],
+   "types": [
+    "판로수출"
+   ],
    "deadline_iso": "2026-06-19T18:00:00+09:00",
    "deadline_display": "2026.06.19. 18:00",
-   "meta": {}
+   "meta": {
+    "지원": "평균 3천만원 내외 (국고 70%)",
+    "규모": "최대 120개사",
+    "마감": "6.19(금) 18:00"
+   }
   },
   {
    "id": "03",
    "file": "03-sports-loan-tuntun (1).html",
    "title": "2026년 스포츠산업 융자 (튼튼론)",
-   "summary": "",
+   "summary": "체육시설업·체육용구생산업·스포츠서비스업 대상 융자. 업체당 최대 85억원, 이율 2.96%(분기 변동), 연 5차수 접수.",
    "tags": [],
-   "industries": [],
-   "types": [],
-   "deadline_iso": null,
-   "deadline_display": "",
-   "meta": {}
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "types": [
+    "정책자금"
+   ],
+   "deadline_iso": "2026-09-01T18:00:00+09:00",
+   "deadline_display": "9.1(화)",
+   "meta": {
+    "지원": "최대 85억원 융자",
+    "비율": "이율 2.96%",
+    "마감": "9.1(화)"
+   }
   },
   {
    "id": "08",
    "file": "08-defense-startup-challenge.html",
    "title": "방산 스타트업 챌린지 (모두의 챌린지–방산)",
-   "summary": "",
+   "summary": "방산 수요기업(대·중견·공공)·군 협업 과제 기반 창업기업 사업화. 과제별 최대 1억원, 50개 과제 내외.",
    "tags": [],
-   "industries": [],
-   "types": [],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "types": [
+    "창업"
+   ],
    "deadline_iso": "2026-06-29T16:00:00+09:00",
    "deadline_display": "2026.06.29. 16:00",
-   "meta": {},
+   "meta": {
+    "지원": "과제별 최대 1억원",
+    "규모": "50개 과제 내외",
+    "마감": "6.29(월) 16:00"
+   },
    "notion_key": "MSS_1068742",
    "notion_url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1068742&parentSeq=1068742"
   },
@@ -5456,49 +5486,85 @@
    "id": "129",
    "file": "129-sports-preleader.html",
    "title": "2026년 스포츠산업 예비 선도기업 육성 지원사업",
-   "summary": "",
+   "summary": "업력 3년 이상 스포츠용품 제조·서비스·시설업 대상 성장 지원. 최대 1억원·최장 3년(정부 70%·자부담 30%), 10개사 내외.",
    "tags": [],
-   "industries": [],
-   "types": [],
-   "deadline_iso": null,
-   "deadline_display": "",
-   "meta": {}
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "types": [
+    "경영/기타"
+   ],
+   "deadline_iso": "2026-02-04T18:00:00+09:00",
+   "deadline_display": "2.4(수) 18:00",
+   "meta": {
+    "지원": "최대 1억원 (정부 70%)",
+    "규모": "10개사 내외",
+    "마감": "2.4(수) 18:00"
+   }
   },
   {
    "id": "130",
    "file": "130-youth-startup-academy.html",
    "title": "2026년 창업성공패키지 [청년창업사관학교] 기본과정",
-   "summary": "",
+   "summary": "39세 이하·창업 3년 이내 대표자 대상 청년창업사관학교 기본과정. 사업화자금 평균 0.7억·최대 1억원(정부 70% 이하), 650개사.",
    "tags": [],
-   "industries": [],
-   "types": [],
-   "deadline_iso": null,
-   "deadline_display": "",
-   "meta": {}
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-02-13T16:00:00+09:00",
+   "deadline_display": "2.13(금) 16:00",
+   "meta": {
+    "지원": "평균 0.7억·최대 1억원",
+    "규모": "650개사",
+    "마감": "2.13(금) 16:00"
+   }
   },
   {
    "id": "131",
    "file": "131-strong-sme-growth.html",
    "title": "2026년 소상공인 도약 지원 사업 (강한소상공인 성장지원)",
-   "summary": "",
+   "summary": "정상 영업 소상공인(로컬·혁신유형) 대상 성장지원 300만원 + 사업화 최대 1억원(정부 100%). 성장지원 500개사 → 사업화 250개사.",
    "tags": [],
-   "industries": [],
-   "types": [],
-   "deadline_iso": null,
-   "deadline_display": "",
-   "meta": {}
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-05-06T16:00:00+09:00",
+   "deadline_display": "5.6(수) 16:00",
+   "meta": {
+    "지원": "사업화 최대 1억원",
+    "규모": "사업화 250개사",
+    "마감": "5.6(수) 16:00"
+   }
   },
   {
    "id": "78",
    "file": "78-kotra-paris-batimat.html",
    "title": "2026 파리 BATIMAT 건축전시회 한국관",
-   "summary": "",
+   "summary": "건자재·인테리어 수출기업 대상 파리 BATIMAT 한국관 참가 지원. 부스임차·장치비 70% 이내, 운송 1CBM 편도 100%.",
    "tags": [],
-   "industries": [],
-   "types": [],
+   "industries": [
+    "제조업"
+   ],
+   "types": [
+    "판로수출"
+   ],
    "deadline_iso": "2026-06-09T18:00:00+09:00",
    "deadline_display": "2026.06.09. 18:00",
-   "meta": {}
+   "meta": {
+    "지원": "부스임차·장치비 70%",
+    "마감": "6.9(화) 18:00"
+   }
   },
   {
    "id": "195",
@@ -10451,7 +10517,7 @@
     "규모": "공고문 참조",
     "마감": "12.31(목)"
    },
-   "brief_one": "공개 공고 본문에 지원규모·입주조건이 없어 원문 확인 필요",
+   "brief_one": "지원규모·입주조건은 공고 원문 확인 필요",
    "added_at": "2026-09-06"
   },
   {
@@ -12707,12 +12773,12 @@
    "types": [
     "투자유치"
    ],
-   "deadline_iso": null,
-   "deadline_display": "수시모집",
+   "deadline_iso": "2026-11-30T18:00:00+09:00",
+   "deadline_display": "수시모집 (과업 11.30 종료)",
    "meta": {
     "지원": "IR 컨설팅·데모데이",
     "규모": "5개사 내외",
-    "마감": "수시모집"
+    "마감": "수시 (11.30 종료)"
    },
    "brief_one": "수시모집, 사업 종료 11.30",
    "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126667",
