@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE · 버리는 코드 · 업종별 랜딩 시안 10판 (첫 화면 21st.dev Sites 레퍼런스 8종, ?v=1~8) (?industry=제조업|지식서비스업|게임개발업) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지원사업 | GROWTH'HIGH</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 색: 업종색(뉴스레터와 같은 값)을 면으로 쓴다. 모서리 규칙: 카드·배너·구독칸 16px, 버튼 10px, 칩은 알약. */
+:root{
+  --sans:'Pretendard',-apple-system,system-ui,sans-serif;
+  --ink:#16181D;--tx-2:#4A4F5A;--tx-3:#6B717C;
+  --line:#E3E5EA;--line-2:#C9CDD5;--paper:#F6F7F9;
+  --run:#B4610A;--no:#C03A2B;
+  --ind:#1246D6;--ind-bg:#E8EEFC;--ind-sh:18,70,214;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:15px;line-height:1.55;
+  word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+.hd{height:72px;display:flex;align-items:center;gap:40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px;border-radius:6px}
+.gnav{display:flex;gap:28px;font-size:15px;color:rgba(255,255,255,.72)}
+.gnav a:hover{color:#fff}
+.gnav a[aria-current]{color:#fff;font-weight:700}
+.hd .sub{margin-left:auto;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;background:#fff;color:var(--ind)}
+.hd .sub:hover{background:rgba(255,255,255,.88)}
+
+
+/* 배너 자리 */
+.slot{margin-top:72px;border-radius:16px;background:var(--paper);border:1px dashed var(--line-2);height:150px;
+  display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--tx-3)}
+
+/* 전체 사업 */
+.all{padding-top:88px}
+.all-h{display:flex;align-items:baseline;gap:12px}
+.all-h h2{font-size:40px;font-weight:800;letter-spacing:-.045em}
+.all-h span{font-size:20px;font-weight:700;color:var(--tx-3)}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:3;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 0;margin-top:20px;border-bottom:1px solid var(--line)}
+.chip{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--tx-2);transition:background .15s}
+.chip b{font-weight:800;color:var(--ink);margin-left:5px}
+.chip:hover{background:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--ind);border-color:var(--ind);color:#fff}
+.chip[aria-pressed="true"] b{color:#fff}
+.sort{margin-left:auto;font-size:14px;font-weight:700;color:var(--tx-2);padding:7px 12px;border-radius:10px;border:1px solid var(--line)}
+.sort:hover{background:var(--paper)}
+
+/* 마감 구간: 왼쪽 이름이 따라 내려오는 2단 */
+.grp{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:36px}
+.grp-h{position:sticky;top:84px;align-self:start;padding-top:20px}
+.grp-h h3{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.grp-h h3.soon{color:var(--run)}
+.grp-h p{font-size:15px;font-weight:600;color:var(--tx-3);margin-top:4px}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:84px 1fr 200px 84px;gap:20px;align-items:center;padding:20px 14px;border-bottom:1px solid var(--line);
+  transition:background .15s}
+.row:hover{background:var(--ind-bg)}
+.dd{display:flex;flex-direction:column;gap:3px}
+.num{font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.dd small{font-size:13px;color:var(--tx-3);font-weight:600}
+.t{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.q{font-size:14px;color:var(--tx-2);margin-right:4px}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--tx-2);white-space:nowrap}
+.pill.new{background:var(--ind);color:#fff}
+.s{font-size:14px;color:var(--tx-2)}
+.go{justify-self:end;font-size:14px;font-weight:700;color:var(--ind)}
+.empty{padding:48px 0;color:var(--tx-2);font-size:16px}
+
+details.past{margin-top:56px;border-top:1px solid var(--line)}
+details.past summary{cursor:pointer;padding:20px 0;font-size:16px;font-weight:700;color:var(--tx-2);list-style:none}
+details.past summary::-webkit-details-marker{display:none}
+details.past summary::before{content:"+";display:inline-block;width:20px;color:var(--tx-3)}
+details.past[open] summary::before{content:"−"}
+details.past .row{opacity:.7}
+
+/* 바닥: 업종색 면으로 닫기 */
+.subscribe{background:var(--ind);color:#fff;margin-top:96px}
+.subscribe .wrap{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:end;padding-top:80px;padding-bottom:80px}
+.subscribe h2{font-size:64px;font-weight:800;letter-spacing:-.055em;line-height:1}
+.subscribe .when{font-size:19px;color:rgba(255,255,255,.78);margin-top:18px}
+.subform label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.subform .f{display:flex;gap:8px}
+.subform input{flex:1;font:inherit;font-size:16px;padding:14px 16px;border:0;border-radius:10px;color:var(--ink);background:#fff}
+.subform input::placeholder{color:var(--tx-3)}
+.subform button{background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:10px;white-space:nowrap}
+.subform button:active{transform:translateY(1px)}
+.subform .ph{font-size:13px;color:rgba(255,255,255,.72);margin-top:10px}
+.subscribe :focus-visible{outline-color:#fff}
+.ft{padding:28px 0 36px}
+.ft .wrap{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--tx-2)}
+.ft a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .gnav{display:none}
+  .hd{height:64px}
+  .slot{margin-top:40px;height:110px}
+  .all{padding-top:56px}
+  .all-h h2{font-size:30px}
+  .tools{flex-wrap:nowrap;overflow-x:auto;margin:16px -20px 0;padding:12px 20px}
+  .chip,.sort{flex:none}
+  .grp{grid-template-columns:1fr;gap:0;padding-top:28px}
+  .grp-h{position:static;padding:0 0 12px;display:flex;align-items:baseline;gap:8px}
+  .grp-h h3{font-size:21px}
+  .grp-h p{margin:0}
+  .row{grid-template-columns:64px 1fr;gap:4px 14px;padding:16px 4px;align-items:start}
+  .row .s{grid-column:2}
+  .row .go{display:none}
+  .num{font-size:21px}
+  .subscribe{margin-top:64px}
+  .subscribe .wrap{grid-template-columns:1fr;gap:32px;padding-top:56px;padding-bottom:56px}
+  .subscribe h2{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 9판: 흰 머리띠 + 첫 화면 시안 6종 ===== */
+.hd{max-width:1200px;margin:0 auto;padding:0 40px}
+.hd .gnav{color:var(--tx-3)}.hd .gnav a:hover{color:var(--ink)}.hd .gnav a[aria-current]{color:var(--ink)}
+.hd .sub{background:var(--ink);color:#fff}.hd .sub:hover{background:#000}
+#first{padding-bottom:8px}
+.ttl{font-size:64px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.fx{display:flex;flex-wrap:wrap;margin-top:18px;font-size:16px;color:var(--tx-2)}
+.fx span{padding:0 14px;border-left:1px solid var(--line-2)}.fx span:first-child{padding-left:0;border-left:0}
+.fx b{color:var(--ink);font-weight:800}
+.ctr{text-align:center}.ctr .fx{justify-content:center}
+.btns{display:flex;gap:10px;margin-top:28px}.ctr .btns{justify-content:center}
+.b1,.b2{font-size:15px;font-weight:700;padding:12px 20px;border-radius:10px;transition:transform 160ms cubic-bezier(.23,1,.32,1),background .15s}
+.b1{background:var(--ink);color:#fff}.b1:hover{background:#000}
+.b2{border:1px solid var(--line-2);color:var(--ink);background:#fff}.b2:hover{background:var(--paper)}
+.b1:active,.b2:active{transform:scale(.97)}
+.bx{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -20px rgba(16,24,40,.18)}
+.bx h3{font-size:17px;font-weight:800;letter-spacing:-.025em;margin-bottom:14px}.bx h3 span{color:var(--tx-3);font-weight:700;margin-left:4px}
+.d{font-size:24px;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.d.soon{color:var(--run)}.d.today{color:var(--no)}
+.it{display:flex;flex-direction:column;gap:6px;min-width:0}
+.it small{font-size:12.5px;color:var(--tx-3);font-weight:600}
+.it b{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it i{font-style:normal;font-size:13.5px;color:var(--tx-2);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.it em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--tx-2);margin-top:auto}
+.it:hover b{color:var(--ind)}
+.lr{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.lr:first-of-type{border-top:0}
+.lr .d{font-size:18px}
+.lr span:last-child{font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lr:hover span:last-child{color:var(--ind)}
+
+.rw{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.rw:first-child{border-top:0}
+.rw .d{font-size:18px}
+.rw b{display:block;font-size:14.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rw .rt small{display:block;font-size:12.5px;color:var(--tx-3);margin-top:2px}
+.rw .dt{font-size:12.5px;color:var(--tx-3);font-weight:600}
+.rw:hover b{color:var(--ind)}
+
+/* 1 Wellfound: 큰 제목 + 카드 두 장 */
+.v1{padding-top:64px}
+.v1 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:44px auto 0}
+.v1 .pc{border-radius:22px;padding:28px 26px 20px}
+.v1 .pc h3{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.v1 .pc h3 span{display:block;font-size:15px;font-weight:700;margin-top:6px}
+.v1 .pb{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px}
+.v1 .in{margin-top:20px;border-radius:14px;padding:4px 16px}
+.v1 .dk{background:#16181D;color:#fff}.v1 .dk h3 span{color:rgba(255,255,255,.6)}
+.v1 .dk .pb{background:#fff;color:#16181D}
+.v1 .dk .in{background:rgba(255,255,255,.07)}
+.v1 .dk .rw{border-color:rgba(255,255,255,.1)}.v1 .dk .rw .d{color:#fff}.v1 .dk .rw .d.soon{color:#F2A85B}
+.v1 .dk .rw .rt small,.v1 .dk .rw .dt{color:rgba(255,255,255,.55)}.v1 .dk .rw:hover b{color:#fff;text-decoration:underline}
+.v1 .lt{background:var(--ind-bg)}.v1 .lt h3 span{color:var(--tx-2)}
+.v1 .lt .pb{background:var(--ind);color:#fff}
+.v1 .lt .in{background:#fff}
+
+/* 2 Grain: 왼쪽 제목 + 오른쪽 목록 패널 */
+.v2{padding-top:64px;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.v2 .ttl{font-size:58px}
+.win{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 48px -28px rgba(16,24,40,.28);overflow:hidden}
+.win .tabs{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line);background:var(--paper)}
+.win .tabs button{font-size:14px;font-weight:700;padding:8px 14px;border-radius:9px;color:var(--tx-3)}
+.win .tabs button b{margin-left:6px}
+.win[data-tab=a] .tabs button:first-child,.win[data-tab=b] .tabs button:last-child{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.win .ls{padding:6px 22px 10px}
+.win[data-tab=a] .lb,.win[data-tab=b] .la{display:none}
+
+/* 3 Wrike: 왼쪽 제목 + 떠 있는 카드 */
+.v3{padding-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.v3 .ttl{font-size:58px}
+.stk{position:relative;height:460px}
+.fl{position:absolute;width:270px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 36px -22px rgba(16,24,40,.3);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.fl:hover{transform:translateY(-3px)}
+.fl{width:255px}.fl:nth-child(1){left:0;top:0}.fl:nth-child(2){left:280px;top:64px}.fl:nth-child(3){left:24px;top:232px}.fl:nth-child(4){left:304px;top:296px}
+.fl .it b{-webkit-line-clamp:2}
+
+/* 4 Velt: 칩 + 제목 / 표 + 겹친 카드 */
+.v4{padding-top:64px;display:grid;grid-template-columns:.9fr 1.2fr;gap:48px;align-items:center}
+.v4 .ttl{font-size:58px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:22px;font-size:13.5px;font-weight:700;color:var(--tx-2)}
+.chips span{display:flex;align-items:center;gap:6px}.chips span::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ind)}
+.chips b{color:var(--ink)}
+.tb{position:relative;padding-bottom:104px}
+.tb h3{font-size:14px;font-weight:800;margin-bottom:10px}
+.tb table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line);background:#fff}
+.tb th{text-align:left;font-size:12.5px;color:var(--tx-3);font-weight:700;padding:10px 14px;background:var(--paper);border-bottom:1px solid var(--line)}
+.tb td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:first-child{font-weight:700;max-width:300px}
+.tb td a:hover{color:var(--ind)}
+.tb td.k{white-space:nowrap;font-weight:800}.tb td.k.soon{color:var(--run)}
+.tb td.s2{color:var(--tx-2);font-size:13px}
+.tb tr.hl td{background:var(--ind-bg)}.tb tr.hl td:last-child{box-shadow:inset -3px 0 0 var(--ind)}
+.ov{position:absolute;right:-12px;bottom:0;width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 40px -20px rgba(16,24,40,.35)}
+.ov .oh{background:var(--ind);color:#fff;font-size:13px;font-weight:700;padding:8px 14px}
+.ov .ob{padding:14px}
+.ov p{font-size:13.5px;color:var(--tx-2);line-height:1.55}
+.ov a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--ind)}
+
+/* 5 Typesense: 제목 + 검색창 + 결과 */
+.v5{padding-top:64px}
+.sr5{max-width:760px;margin:40px auto 0;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 24px 48px -30px rgba(16,24,40,.3)}
+.sr5 .sb{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 18px;border-bottom:1px solid var(--line)}
+.sr5 .sb svg{flex:none;color:var(--tx-3)}
+.sr5 input{flex:1;font:inherit;font-size:16px;border:0;padding:12px 0;outline:none;color:var(--ink);background:transparent}
+.sr5 .cn{font-size:13px;color:var(--tx-3);font-weight:600;white-space:nowrap;padding-right:10px}
+.sr5 .ls{padding:4px 22px 8px;min-height:120px}
+.sr5 .em{padding:28px 0;color:var(--tx-2)}
+
+/* 6 Warp: 점 달력 */
+.v6{padding-top:64px}
+.v6 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.v6 .top .btns{margin-top:0}
+.cal{margin-top:40px;border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:44px;background:#fff}
+.cal h3{font-size:15px;font-weight:800;margin-bottom:16px}
+.dots{display:grid;grid-template-columns:22px repeat(var(--wk),18px);grid-auto-rows:18px;gap:7px;font-size:11px;color:var(--tx-3);font-weight:600}
+.dots .wl{line-height:18px}
+.dots .ml{grid-row:1;font-size:11px;white-space:nowrap}
+.dt0{width:12px;height:12px;margin:3px;border-radius:50%;background:var(--line)}
+.dt0.past{background:transparent;border:1px solid var(--line)}
+.dt0.has{background:var(--ink)}.dt0.nw{background:var(--ind)}.dt0.two{width:16px;height:16px;margin:1px}
+.dt0.today{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.lg{display:flex;gap:14px;margin-top:16px;font-size:12px;color:var(--tx-3);font-weight:600}
+.lg span{display:flex;align-items:center;gap:5px}.lg i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.lg i.nw{background:var(--ind)}.lg i.td{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+
+/* 7 Tailwind: 아주 큰 제목 + 어두운 패널 + 흰 카드 */
+.v7{padding-top:56px}
+.v7 .ttl{font-size:104px;letter-spacing:-.055em;line-height:1}
+.v7 .row7{display:flex;align-items:center;gap:28px;margin-top:22px;flex-wrap:wrap}
+.v7 .row7 .fx,.v7 .row7 .btns{margin-top:0}
+.stg{position:relative;margin-top:44px;padding-bottom:40px}
+.dp{width:68%;background:#16181D;border-radius:18px;padding:22px 26px 14px;color:#fff}
+.dp h3{font-size:14px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:6px}
+.dp .rw{border-color:rgba(255,255,255,.09)}.dp .rw .d{color:#fff}.dp .rw .d.soon{color:#F2A85B}
+.dp .rw .dt{display:none}.dp .rw .rt small{color:rgba(255,255,255,.5)}.dp .rw:hover b{color:#fff;text-decoration:underline}
+.wc{position:absolute;right:0;bottom:0;width:36%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;
+  box-shadow:0 30px 60px -30px rgba(16,24,40,.4)}
+.wc .d{font-size:64px;letter-spacing:-.06em}
+.wc .it{gap:8px}
+
+/* 8 Folk: 앱 화면 통째로 */
+.v8{padding-top:64px}
+.app{margin-top:40px;border:1px solid var(--line);border-radius:18px;background:#fff;display:grid;grid-template-columns:190px 1fr 330px;height:430px;overflow:hidden;
+  box-shadow:0 30px 60px -36px rgba(16,24,40,.35)}
+.app .sd{background:var(--paper);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.app .sd button{display:flex;justify-content:space-between;text-align:left;font-size:14px;font-weight:600;padding:9px 12px;border-radius:9px;color:var(--tx-2)}
+.app .sd button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.app .md{overflow-y:auto;padding:4px 20px}
+.app .md .rw{padding:13px 8px;margin:0 -8px;border-radius:8px}
+.app .md .rw.on{background:var(--ind-bg)}
+.app .dtl{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.app .dtl .d{font-size:44px;letter-spacing:-.05em}
+.app .dtl b{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.4}
+.app .dtl p{font-size:14px;color:var(--tx-2);line-height:1.6}
+.app .dtl dl{display:grid;grid-template-columns:44px 1fr;gap:6px 10px;font-size:13.5px;margin-top:4px}
+.app .dtl dt{color:var(--tx-3);font-weight:600}
+.app .dtl .b1{margin-top:auto;text-align:center}
+
+/* 시안 전환 막대 */
+.sw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;
+  background:#16181D;color:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.sw button{width:36px;height:36px;border-radius:999px;font-weight:800;color:rgba(255,255,255,.7);flex:none}
+.sw button[aria-pressed=true]{background:#fff;color:#16181D}
+.sw .nm{padding:0 12px 0 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.sw a{font-size:12px;color:rgba(255,255,255,.6);padding-right:12px;white-space:nowrap}
+@media (max-width:860px){
+  .hd{padding:0 20px}
+  .ttl,.v2 .ttl,.v3 .ttl,.v4 .ttl{font-size:42px}.v7 .ttl{font-size:52px}.fx{font-size:14px}.fx span{padding:0 10px}
+  .v1,.v2,.v3,.v4,.v5,.v6,.v7,.v8{padding-top:36px}
+  .v1 .two,.v2,.v3,.v4{grid-template-columns:1fr;gap:28px}
+  .stk{height:auto;display:grid;gap:12px}.fl{position:static;width:auto}
+  .tb{padding-bottom:0}.tb td.s2,.tb th:last-child{display:none}.ov{position:static;width:auto;margin-top:12px}
+  .v6 .top{flex-direction:column;align-items:flex-start}.cal{grid-template-columns:1fr;padding:20px;gap:28px}
+  .dots{grid-template-columns:22px repeat(var(--wk),1fr);gap:5px}
+  .dp{width:auto}.wc{position:static;width:auto;margin-top:12px}
+  .app{grid-template-columns:1fr;height:auto}.app .sd{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .app .sd button{flex:none;gap:8px}.app .md{max-height:420px}.app .dtl{display:none}
+  .sw .nm,.sw a{display:none}.sw button{width:32px;height:32px}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="https://growthhigh.co.kr"><img src="logo.png" alt="">GROWTH'HIGH</a>
+  <nav class="gnav" aria-label="주 메뉴"><a aria-current="page" href="#">지원사업</a><a href="https://growthhigh.co.kr/Session">세션</a><a href="#">툴킷</a><a href="https://growthhigh.co.kr">홈페이지</a></nav>
+  <a class="sub" href="#subscribe">구독하기</a>
+</header>
+<div id="first"></div>
+
+<main class="wrap">
+  <div class="slot">배너 자리 (세션)</div>
+
+  <section class="all" id="all">
+    <div class="all-h"><h2>전체 사업</h2><span id="allc"></span></div>
+    <div class="tools" id="tools"></div>
+    <div id="alllist"></div>
+  </section>
+
+  <div class="slot">배너 자리 (툴킷)</div>
+
+  <details class="past" id="past"><summary></summary><div class="rows" id="pastlist" style="border-top:0"></div></details>
+</main>
+
+<section class="subscribe" id="subscribe"><div class="wrap">
+  <div><h2 id="subt">지원사업</h2><p class="when">매주 일요일 메일로 받아요</p></div>
+  <form class="subform" onsubmit="return false">
+    <label for="em">이메일</label>
+    <div class="f"><input id="em" type="email" placeholder="name@company.com"><button type="submit">구독하기</button></div>
+    <p class="ph">구독 자리 (연결 전)</p>
+  </form>
+</div></section>
+<footer class="ft"><div class="wrap">
+  <span class="brand"><img src="logo.png" alt="">GROWTH'HIGH</span>
+  <a href="https://growthhigh.co.kr">growthhigh.co.kr</a>
+</div></footer>
+
+<script>
+// ponytail: 신규 기준은 이번 호 new_ids_from 고정값. 실제 구현에서는 허브에 올린 이번 호 신규 id 목록을 읽는다.
+const NEW_FROM = 596;
+const IND = {"제조업":["#1246D6","#E8EEFC","18,70,214"],"지식서비스업":["#6D28D9","#F0E9FC","109,40,217"],"게임개발업":["#C81851","#FCE7EE","200,24,81"]};
+const ind = IND[new URLSearchParams(location.search).get("industry")] ? new URLSearchParams(location.search).get("industry") : "제조업";
+const T = new Date(); T.setHours(0,0,0,0);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dl = p => p.deadline_iso ? Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5) : null;
+const md = p => { const d = new Date(p.deadline_iso.slice(0,10)); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`; };
+const isNew = p => /^\d+$/.test(p.id) && +p.id >= NEW_FROM;
+const isCom = p => (p.industries||[]).length === 3;
+const sup = p => esc((p.meta||{})["지원"]);
+const WD = "일월화수목금토";
+let filter = "all", day = null, sortNew = false;
+
+const dday = n => n === null ? ["상시",""] : n < 0 ? ["마감",""] : n === 0 ? ["오늘","today"] : [`D-${n}`, n <= 7 ? "soon" : ""];
+
+const row = (p, showNew = true) => { const n = dl(p), [t, k] = dday(n);
+  const pills = (showNew && isNew(p) ? `<span class="pill new">새로 올라옴</span>` : "") + (isCom(p) ? `<span class="pill">업종 공통</span>` : "");
+  return `<a class="row" href="${esc(p.file)}">
+    <span class="dd"><span class="num ${k}">${t}</span><small>${n === null ? "마감일 없음" : md(p)}</small></span>
+    <span><span class="t">${esc(p.title)}</span><span class="meta">${p.brief_one ? `<span class="q">${esc(p.brief_one)}</span>` : ""}${pills}</span></span>
+    <span class="s">${sup(p)}</span><span class="go">자세히 보기</span></a>`; };
+
+// ===== 9판 첫 화면 시안 6종 (21st.dev 레퍼런스) =====
+let FD = null;
+const VN = ["Wellfound","Grain","Wrike","Velt","Typesense","Warp","Tailwind CSS","Folk"];
+const VSRC = ["wellfound.com","grain.com","www.wrike.com","velt.dev","typesense.org","www.warp.dev","tailwindcss.com","www.folk.app"];
+const ddt = p => dl(p) === null ? "마감일 없음" : md(p) + " 마감";
+const it = (p, o = {}) => { const [t, k] = dday(dl(p));
+  return `<a class="it" href="${esc(p.file)}">${o.tag || ""}${o.noD ? "" : `<span class="d ${k}">${t}</span>`}<small>${ddt(p)}</small>
+    <b>${esc(p.title)}</b>${p.brief_one && !o.noQ ? `<i>${esc(p.brief_one)}</i>` : ""}${sup(p) && !o.noS ? `<em>${sup(p)}</em>` : ""}</a>`; };
+const rw = p => { const [t, k] = dday(dl(p));
+  return `<a class="rw" href="${esc(p.file)}"><span class="d ${k}">${t}</span><span class="rt"><b>${esc(p.title)}</b>${sup(p) ? `<small>${sup(p)}</small>` : ""}</span><small class="dt">${dl(p) === null ? "" : md(p)}</small></a>`; };
+// 5번 검색
+function srch(q){ q = q.trim(); const L = q ? FD.open.filter(p => p.title.includes(q)) : FD.news;
+  document.querySelector(".sr5 .cn").textContent = q ? `찾은 사업 ${L.length}건` : `이번 주 새로 올라온 사업 ${L.length}건`;
+  document.querySelector(".sr5 .ls").innerHTML = L.slice(0, 6).map(rw).join("") || `<p class="em">맞는 사업이 없어요.</p>`; }
+// 8번 앱 화면
+let F8 = [];
+function f8(kind){ F8 = kind === "new" ? FD.news : kind === "soon" ? FD.open.filter(p => dl(p) !== null && dl(p) <= 14) : FD.open;
+  document.querySelectorAll(".app .sd button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === kind));
+  document.querySelector(".app .md").innerHTML = F8.map((p, i) => rw(p).replace('class="rw"', `class="rw" data-i="${i}"`)).join(""); f8d(0); }
+function f8d(i){ const p = F8[i]; if (!p) return; const [t, k] = dday(dl(p));
+  document.querySelectorAll(".app .md .rw").forEach(r => r.classList.toggle("on", +r.dataset.i === i));
+  document.querySelector(".app .dtl").innerHTML = `<span class="d ${k}">${t}</span><b>${esc(p.title)}</b>${p.brief_one ? `<p>${esc(p.brief_one)}</p>` : ""}
+    <dl><dt>마감</dt><dd>${ddt(p)}</dd>${sup(p) ? `<dt>지원</dt><dd>${sup(p)}</dd>` : ""}</dl><a class="b1" href="${esc(p.file)}">한 장 요약 보기</a>`; }
+// 6번 점 달력: 이번 주 월요일부터 12주
+const calDots = (open) => { const WK = 12, s = new Date(T); s.setDate(s.getDate() - (s.getDay() + 6) % 7);
+  const by = {}; open.forEach(p => { const n = dl(p); if (n === null) return; (by[n] = by[n] || []).push(p); });
+  let h = `<span></span>`; let lastM = -1;
+  for (let w = 0; w < WK; w++){ const d = new Date(s); d.setDate(s.getDate() + w * 7); h += `<span class="ml" style="grid-column:${w + 2}">${d.getMonth() !== lastM ? (lastM = d.getMonth(), `${d.getMonth() + 1}월`) : ""}</span>`; }
+  for (let r = 0; r < 7; r++){ h += `<span class="wl" style="grid-row:${r + 2}">${r % 2 ? "" : "월화수목금토일"[r]}</span>`;
+    for (let w = 0; w < WK; w++){ const d = new Date(s); d.setDate(s.getDate() + w * 7 + r); const n = Math.round((d - T) / 864e5), ps = by[n] || [];
+      const c = n < 0 ? "past" : ps.length ? (ps.some(isNew) ? "has nw" : "has") + (ps.length > 1 ? " two" : "") : "";
+      h += `<span class="dt0 ${c}${n === 0 ? " today" : ""}" style="grid-row:${r + 2};grid-column:${w + 2}" title="${d.getMonth() + 1}.${d.getDate()}${ps.length ? " · " + esc(ps.map(p => p.title).join(", ")) : ""}"></span>`; } }
+  return `<div class="dots" style="--wk:${WK}">${h}</div>`; };
+const VV = {
+ 1: ({news, soonPs, soonN, H, FX}) => `<section class="v1 wrap"><div class="ctr">${H}${FX}</div><div class="two">
+   <div class="pc dk"><h3>이번 주 새로 올라온 사업<span>${news.length}건</span></h3><a class="pb" href="#all">전체 사업 보기</a><div class="in">${news.slice(0, 4).map(rw).join("")}</div></div>
+   <div class="pc lt"><h3>곧 마감<span>2주 안 ${soonN}건</span></h3><a class="pb" href="#all">마감 순으로 보기</a><div class="in">${soonPs.slice(0, 4).map(rw).join("")}</div></div></div></section>`,
+ 2: ({news, soonPs, soonN, H, FX, BT}) => `<section class="v2 wrap"><div>${H}${FX}${BT}</div>
+   <div class="win" data-tab="a"><div class="tabs"><button onclick="this.closest('.win').dataset.tab='a'">이번 주 새로 올라옴<b>${news.length}</b></button><button onclick="this.closest('.win').dataset.tab='b'">곧 마감<b>${soonN}</b></button></div>
+   <div class="ls la">${news.slice(0, 6).map(rw).join("")}</div><div class="ls lb">${soonPs.slice(0, 6).map(rw).join("")}</div></div></section>`,
+ 3: ({news, H, FX, BT}) => `<section class="v3 wrap"><div>${H}${FX}${BT}</div><div class="stk">${news.slice(0, 4).map(p => `<div class="fl">${it(p, {noQ: 1})}</div>`).join("")}</div></section>`,
+ 4: ({open, news, H, BT}) => { const hl = news[0];
+   return `<section class="v4 wrap"><div><div class="chips"><span>접수 중 <b>${open.length}건</b></span><span>이번 주 새로 <b>${news.length}건</b></span><span>매주 일요일 갱신</span></div>${H}${BT}</div>
+   <div class="tb"><h3>이번 주 새로 올라온 사업</h3><table><thead><tr><th>사업명</th><th>마감</th><th>지원</th></tr></thead><tbody>
+   ${news.slice(0, 5).map((p, i) => { const [t, k] = dday(dl(p)); return `<tr class="${i ? "" : "hl"}"><td><a href="${esc(p.file)}">${esc(p.title)}</a></td><td class="k ${k}">${t}</td><td class="s2">${sup(p)}</td></tr>`; }).join("")}</tbody></table>
+   ${hl ? `<div class="ov"><div class="oh">이번 주 새 사업 중 가장 먼저 마감</div><div class="ob"><p>${esc(hl.brief_one || hl.title)}</p><a href="${esc(hl.file)}">자세히 보기</a></div></div>` : ""}</div></section>`; },
+ 5: ({H, FX}) => `<section class="v5 wrap"><div class="ctr">${H}${FX}</div><div class="sr5"><label class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input type="search" placeholder="사업명으로 찾기" aria-label="사업명으로 찾기" oninput="srch(this.value)"><span class="cn"></span></label><div class="ls"></div></div></section>`,
+ 6: ({open, H, FX, BT}) => `<section class="v6 wrap"><div class="top"><div>${H}${FX}</div>${BT}</div>
+   <div class="cal"><div><h3>마감 달력</h3>${calDots(open)}<div class="lg"><span><i class="nw"></i>새로 올라온 사업</span><span><i></i>그 밖의 사업</span><span><i class="td"></i>오늘</span></div></div>
+   <div><h3>다가오는 마감</h3>${open.filter(p => dl(p) !== null).slice(0, 6).map(rw).join("")}</div></div></section>`,
+ 7: ({news, soonPs, H, FX, BT}) => { const hot = soonPs[0];
+   return `<section class="v7 wrap">${H}<div class="row7">${FX}${BT}</div><div class="stg"><div class="dp"><h3>이번 주 새로 올라온 사업 ${news.length}건</h3>${news.slice(0, 5).map(rw).join("")}</div>
+   ${hot ? `<div class="wc">${it(hot, {tag: `<small>가장 먼저 마감</small>`})}</div>` : ""}</div></section>`; },
+ 8: ({open, news, soonN, H, FX, BT}) => `<section class="v8 wrap"><div class="ctr">${H}${FX}${BT}</div><div class="app">
+   <div class="sd"><button data-k="new" onclick="f8('new')">새로 올라옴<b>${news.length}</b></button><button data-k="soon" onclick="f8('soon')">곧 마감<b>${soonN}</b></button><button data-k="all" onclick="f8('all')">전체<b>${open.length}</b></button></div>
+   <div class="md" onmouseover="const r=event.target.closest('.rw');if(r)f8d(+r.dataset.i)" onfocusin="const r=event.target.closest('.rw');if(r)f8d(+r.dataset.i)"></div><div class="dtl"></div></div></section>`,
+};
+function showV(v){
+  const o = FD;
+  const H = `<h1 class="ttl">${ind} 지원사업</h1>`;
+  const FX = `<p class="fx"><span>접수 중 <b>${o.open.length}건</b></span><span>이번 주 새로 <b>${o.news.length}건</b></span><span>매주 일요일 갱신</span></p>`;
+  const BT = `<div class="btns"><a class="b1" href="#all">전체 사업 ${o.open.length}건 보기</a><a class="b2" href="#subscribe">구독하기</a></div>`;
+  first.innerHTML = VV[v]({...o, H, FX, BT});
+  sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === v));
+  sw.querySelector(".nm").textContent = `${v}. ${VN[v - 1]}`;
+  sw.querySelector("a").href = `https://21st.dev/community/sites/${VSRC[v - 1]}`;
+  if (v === 5) srch(""); if (v === 8) f8("new");
+  history.replaceState(null, "", `?industry=${encodeURIComponent(ind)}&v=${v}`);
+}
+const sw = document.createElement("nav"); sw.className = "sw"; sw.setAttribute("aria-label", "시안 바꾸기");
+sw.innerHTML = [1,2,3,4,5,6,7,8].map(i => `<button data-v="${i}" aria-label="${i}번 ${VN[i - 1]}">${i}</button>`).join("") + `<span class="nm"></span><a target="_blank" rel="noopener">원본 보기</a>`;
+sw.addEventListener("click", e => { const b = e.target.closest("button"); if (b){ showV(+b.dataset.v); scrollTo(0, 0); } });
+document.body.appendChild(sw);
+
+fetch("data-full.json").then(r => r.json()).then(d => {
+  const [c1, c2, sh] = IND[ind], root = document.documentElement.style;
+  root.setProperty("--ind", c1); root.setProperty("--ind-bg", c2); root.setProperty("--ind-sh", sh);
+  document.title = `${ind} 지원사업 | GROWTH'HIGH`;
+  subt.textContent = `${ind} 지원사업`;
+
+  const ps = d.programs.filter(p => (p.industries||[]).includes(ind));
+  const open = ps.filter(p => dl(p) === null || dl(p) >= 0).sort((a, b) => (dl(a) ?? 9999) - (dl(b) ?? 9999));
+  const pastPs = ps.filter(p => dl(p) !== null && dl(p) < 0).sort((a, b) => dl(b) - dl(a));
+  const news = open.filter(isNew);
+
+  // 곧 마감: 새 사업과 겹치지 않게, 14일 안 마감 순
+  const soonPs = open.filter(p => !isNew(p) && dl(p) !== null && dl(p) <= 14);
+  FD = {open, news, soonPs, soonN: open.filter(p => dl(p) !== null && dl(p) <= 14).length};
+  showV(+new URLSearchParams(location.search).get("v") || 1);
+  allc.textContent = `${open.length}건`;
+  document.querySelector("#past summary").textContent = `지난 사업 ${pastPs.length}건 보기`;
+  pastlist.innerHTML = pastPs.slice(0, 30).map(p => row(p, false)).join("");
+
+
+  const F = {all:["전체", () => true], soon:["마감 임박", p => dl(p) !== null && dl(p) <= 7], new:["새로 올라온 사업", isNew],
+    com:["업종 공통", isCom], always:["상시", p => dl(p) === null]};
+  tools.innerHTML = Object.entries(F).map(([k, [lab, f]]) =>
+    `<button class="chip" data-f="${k}" aria-pressed="${k === "all"}">${lab}<b>${open.filter(f).length}</b></button>`).join("")
+    + `<button class="sort" id="sortb">마감 순</button>`;
+
+  const BANDS = [["7일 안 마감", n => n !== null && n <= 7, "soon"], ["2주 안 마감", n => n !== null && n > 7 && n <= 14],
+    ["한 달 안 마감", n => n !== null && n > 14 && n <= 31], ["한 달 이후", n => n !== null && n > 31], ["상시 접수", n => n === null]];
+  const grp = (lab, xs, k = "") => `<div class="grp"><div class="grp-h"><h3 class="${k}">${lab}</h3><p>${xs.length}건</p></div>
+    <div class="rows">${xs.map(p => row(p)).join("")}</div></div>`;
+  function render(){
+    let xs = open.filter(F[filter][1]);
+    if (day !== null) xs = xs.filter(p => dl(p) === day);
+    if (!xs.length) return alllist.innerHTML = `<p class="empty">조건에 맞는 사업이 없어요. 「전체」를 눌러 다시 보세요.</p>`;
+    alllist.innerHTML = sortNew ? grp("최신 순", [...xs].sort((a, b) => (+b.id||0) - (+a.id||0)))
+      : BANDS.map(([lab, f, k]) => { const g = xs.filter(p => f(dl(p))); return g.length ? grp(lab, g, k) : ""; }).join("");
+  }
+  tools.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "sortb"){ sortNew = !sortNew; b.textContent = sortNew ? "최신 순" : "마감 순"; return render(); }
+    filter = b.dataset.f; day = null;
+    tools.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    render();
+  });
+  render();
+});
+</script>
+</body>
+</html>
