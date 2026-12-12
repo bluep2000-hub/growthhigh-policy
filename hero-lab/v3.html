@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE · 버리는 코드 · 21st.dev 움직이는 히어로 3차 8종 (첫 판 결, 덜 과하게) (?v=1~8) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제조업 지원사업 | GROWTH'HIGH</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#16181D;--tx-2:#4A4F5A;--tx-3:#6B717C;--line:#E3E5EA;--paper:#F6F7F9;--ind:#1246D6;--ind-bg:#E8EEFC;--run:#B4610A;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.55;
+  word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ind);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+/* 공통 머리띠 */
+.hd{position:relative;z-index:20;height:72px;display:flex;align-items:center;gap:40px;max-width:1200px;margin:0 auto;padding:0 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px;border-radius:6px}
+.gnav{display:flex;gap:28px;color:var(--tx-3)}
+.gnav a:hover{color:var(--ink)}.gnav a[aria-current]{color:var(--ink);font-weight:700}
+.hd .sub{margin-left:auto;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;background:var(--ink);color:#fff}
+
+/* 공통 글·버튼 */
+.t1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.facts{display:flex;flex-wrap:wrap;margin-top:20px;font-size:16px;color:var(--tx-2)}
+.facts span{padding:0 14px;border-left:1px solid var(--line)}
+.facts span:first-child{padding-left:0;border-left:0}
+.facts b{color:var(--ink);font-weight:800}
+.center{text-align:center}.center .facts{justify-content:center}
+.btn{display:inline-block;margin-top:28px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:13px 22px;border-radius:10px;
+  transition:transform 160ms var(--ease),background .15s}
+.btn:hover{background:#000}.btn:active{transform:scale(.97)}
+
+/* 한 장 요약 그림 */
+.doc{position:relative;display:block;border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(16,24,40,.06);
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 16px 36px -18px rgba(16,24,40,.35)}
+.doc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.doc .bd{position:absolute;left:8px;top:8px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--ink);color:#fff;letter-spacing:-.02em}
+.doc .bd.soon{background:var(--run)}
+
+.v{display:none}.v.on{display:block}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* 1 Orbit Cards: 제목 둘레에 떠 있는 카드 */
+.v1 .stage{position:relative;height:calc(100vh - 72px);min-height:640px;display:flex;align-items:center;justify-content:center}
+.v1 .stage>.doc{position:absolute;width:150px;aspect-ratio:3/4;rotate:var(--r);animation:bob 6s ease-in-out infinite;animation-delay:var(--dl);transition:scale .25s var(--ease)}
+.v1 .stage>.doc:hover{scale:1.06;animation-play-state:paused}
+.v1 .head{position:relative;z-index:2}
+@keyframes bob{50%{translate:0 -12px}}
+
+/* 2 Tilted Grid: 활처럼 휜 한 줄 */
+.v2 .head{padding-top:64px}
+.v2 .rail{position:relative;height:300px;margin-top:48px;perspective:1200px;overflow:hidden}
+.v2 .rail .doc{position:absolute;top:50%;left:0;width:240px;height:170px;margin-top:-85px;border-radius:12px;will-change:transform}
+
+/* 3 Shuffle Grid: 4x4 칸이 자리를 바꿈 */
+.v3 .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;min-height:calc(100vh - 72px);padding:32px 40px 48px}
+.v3 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.v3 .tiles .doc{aspect-ratio:1;border-radius:8px;box-shadow:none}
+.v3 .tiles .doc .bd{font-size:11px;left:6px;top:6px;padding:2px 6px}
+
+/* 4 3D Marquee: 비스듬한 그림 벽 */
+.v4 .head{padding-top:56px}
+.v4 .box{position:relative;height:540px;margin-top:40px;border-radius:24px;background:var(--paper);overflow:hidden}
+.v4 .wall{position:absolute;left:50%;top:50%;width:1400px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-38deg);transform-style:preserve-3d}
+.v4 .col{display:flex;flex-direction:column;gap:20px;animation:up 60s linear infinite}
+.v4 .col:nth-child(even){animation-name:dn;animation-duration:70s}
+.v4 .wall .doc{aspect-ratio:4/3;flex:none}
+@keyframes up{to{transform:translateY(-50%)}}
+@keyframes dn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+
+/* 5 Vertical Marquee: 글 카드 기둥 */
+.v5 .head{padding-top:56px}
+.v5 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:560px;margin-top:40px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.v5 .col{display:flex;flex-direction:column;gap:16px;animation:up 50s linear infinite}
+.v5 .col:nth-child(even){animation-name:dn;animation-duration:58s}
+.v5 .cols:hover .col{animation-play-state:paused}
+.tc{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;flex:none;transition:border-color .15s}
+.tc:hover{border-color:var(--ind)}
+.tc .dd{font-size:24px;font-weight:800;letter-spacing:-.045em;line-height:1}.tc .dd.soon{color:var(--run)}
+.tc small{font-size:12.5px;color:var(--tx-3);font-weight:600}
+.tc b{font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.tc i{font-style:normal;font-size:13px;color:var(--tx-2)}
+.tc .nw{align-self:flex-start;font-size:11.5px;font-weight:800;color:var(--ind);background:var(--ind-bg);padding:2px 7px;border-radius:5px}
+
+/* 6 Curtain Split: 그림이 양옆으로 갈라지며 제목이 드러남 */
+.v6{height:220vh}
+.v6 .sticky{display:flex;align-items:center;justify-content:center}
+.v6 .head{position:relative;z-index:1;will-change:opacity,transform}
+.v6 .half{position:absolute;top:50%;left:50%;z-index:2;width:240px;height:320px;will-change:transform}
+.v6 .half .doc{position:absolute;inset:0}
+.v6 .hint{position:absolute;bottom:40px;left:50%;translate:-50% 0;font-size:13px;color:var(--tx-3);font-weight:600}
+
+/* 7 Perspective Tunnel: 그림이 안쪽에서 다가옴 */
+.v7{height:260vh}
+.v7 .sticky{perspective:900px;display:flex;align-items:center;justify-content:center}
+.v7 .head{position:relative;z-index:5}
+.v7 .fly{position:absolute;left:50%;top:50%;width:180px;aspect-ratio:3/4;margin:-120px 0 0 -90px;will-change:transform,opacity}
+.v7 .fly .doc{width:100%;height:100%}
+
+/* 8 Editorial Column: 올린 칸에만 그림이 펼쳐짐 */
+.v8 .cols{display:flex;height:calc(100vh - 72px);min-height:620px;border-top:1px solid var(--line)}
+.v8 .c0{flex:1.5;padding:56px 40px 40px;display:flex;flex-direction:column;justify-content:flex-end;border-right:1px solid var(--line)}
+.v8 .c0 .t1{font-size:clamp(44px,5vw,72px)}
+.v8 .col{position:relative;flex:1;border-right:1px solid var(--line);overflow:hidden;transition:flex-grow .6s var(--ease)}
+.v8 .col:last-child{border-right:0}
+.v8 .col.on{flex-grow:2.2}
+.v8 .col .doc{position:absolute;inset:24px 24px 150px;border-radius:12px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .6s var(--ease)}
+.v8 .col.on .doc{opacity:1;transform:none}
+.v8 .col .lb{position:absolute;left:24px;right:24px;bottom:28px;display:flex;flex-direction:column;gap:6px}
+.v8 .col .lb .dd{font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1}.v8 .col .lb .dd.soon{color:var(--run)}
+.v8 .col .lb b{font-size:15px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 히어로 아래: 새로 올라온 사업 (모든 시안 공통) */
+.after{background:var(--paper);padding:72px 0 140px}
+.after h2{font-size:28px;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
+.after h2 span{color:var(--tx-3);font-size:18px;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:16px;padding:24px;min-height:180px;border:1px solid var(--line)}
+.card .dd{font-size:32px;font-weight:800;letter-spacing:-.04em}
+.card .dd.soon{color:var(--run)}
+.card .ct{font-size:17px;font-weight:700;line-height:1.45}
+
+/* 시안 전환 막대 */
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;
+  background:#16181D;color:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.bar button{width:36px;height:36px;border-radius:999px;font-weight:800;color:rgba(255,255,255,.7);flex:none}
+.bar button[aria-pressed=true]{background:#fff;color:#16181D}
+.bar .nm{padding:0 12px 0 10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a{font-size:12px;color:rgba(255,255,255,.6);padding-right:12px;white-space:nowrap}
+
+@media (max-width:760px){
+  .wrap,.hd{padding:0 20px}.gnav{display:none}
+  .facts{font-size:14px;justify-content:center;row-gap:4px}.facts span{padding:0 10px}
+  .v1 .stage>.doc{width:84px}.v1 .stage>.doc:nth-child(n+5){display:none}.v1 .stage>.doc .bd{display:none}
+  .v2 .rail{height:220px;margin-top:32px}.v2 .rail .doc{width:170px;height:120px;margin-top:-60px}
+  .v3 .grid{grid-template-columns:1fr;gap:32px;padding:32px 20px 48px;min-height:0}.v3 .tiles .doc .bd{display:none}
+  .v4 .box{height:420px;border-radius:18px}.v4 .wall{width:900px}
+  .v5 .cols{grid-template-columns:1fr 1fr;height:480px}.v5 .col:nth-child(n+3){display:none}
+  .v6 .half{width:150px;height:200px}
+  .v7 .fly{width:110px;margin:-73px 0 0 -55px}
+  .v8 .cols{flex-direction:column;height:auto}.v8 .c0{padding:40px 20px;border-right:0;border-bottom:1px solid var(--line)}
+  .v8 .col{flex:none;height:96px;border-right:0;border-bottom:1px solid var(--line)}.v8 .col.on{height:420px}
+  .v8 .col .doc{inset:16px 20px 110px}.v8 .col .lb{left:20px;right:20px;bottom:20px}
+  .cards{grid-template-columns:1fr}
+  .bar .nm,.bar a{display:none}.bar button{width:32px;height:32px}
+}
+@media (prefers-reduced-motion:reduce){.v1 .stage>.doc,.v4 .col,.v5 .col{animation:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="https://growthhigh.co.kr"><img src="../logo.png" alt="">GROWTH'HIGH</a>
+  <nav class="gnav" aria-label="주 메뉴"><a aria-current="page" href="#">지원사업</a><a href="https://growthhigh.co.kr/Session">세션</a><a href="#">툴킷</a><a href="https://growthhigh.co.kr">홈페이지</a></nav>
+  <a class="sub" href="#">구독하기</a>
+</header>
+<div id="views"></div>
+<section class="after"><div class="wrap"><h2>새로 올라온 사업<span id="newc"></span></h2><div class="cards" id="cards"></div></div></section>
+<nav class="bar" id="bar" aria-label="시안 바꾸기"></nav>
+
+<script>
+// ponytail: 한 장 요약 그림은 첫 판과 같은 18장(docs/*.jpg). 실제 구현에서는 이번 호 목록으로 만든다.
+const DOCS = [["600","600-gmep-2027-medical-export"],["605","605-jungnang-startup-center-2027"],["606","606-seafood-trade-meet-2027h1"],
+ ["609","609-new-growth-innovator-2027"],["607","607-heb-central-market-texas"],["608","608-gg-anyang-startup-space-2027"],
+ ["581","581-sfw-tradeshow-27fw-brand"],["582","582-sfw-tradeshow-27fw-multishowroom"],["573","573-nep-2027-1st"],
+ ["584","584-kdb-nextone-daegu-1st"],["585","585-kdb-nextone-14th"],["593","593-kdb-nextone-busan-6th"],["574","574-net-2027-1st"],
+ ["05","05-seoul-export-insurance"],["16","16-k-beauty-loan"],["17","17-tips"],["23","23-lips"],["28","28-testbed-seoul-place"]];
+const T = new Date(); T.setHours(0,0,0,0);
+const dl = p => p && p.deadline_iso ? Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5) : null;
+const dtx = n => n === null ? "상시" : n < 0 ? "마감" : n === 0 ? "오늘" : "D-" + n;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let BY = {}, OPEN = [], NEWS = [];
+const doc = (i, cls = "", st = "") => { const [id, f] = DOCS[i % DOCS.length], n = dl(BY[id]);
+  const bd = BY[id] ? `<span class="bd ${n !== null && n <= 7 ? "soon" : ""}">${dtx(n)}</span>` : "";
+  return `<a class="doc ${cls}" href="../${f}.html" style="${st}"><img src="docs/${id}.jpg" alt="">${bd}</a>`; };
+const range = (n, from = 0) => Array.from({length: n}, (_, i) => i + from);
+const NAMES = ["Orbit Cards Hero","Tilted Grid Hero","Shuffle Grid","3D Marquee","Testimonials with Vertical Marquee","Curtain Split Hero","Perspective Tunnel Hero","Editorial Column Showcase"];
+const SRC = ["@floodesign/components/orbit-cards-hero","@ruixen.ui/components/tilted-grid-hero","@vaib215/components/shuffle-grid","@manuarora700/components/3d-marquee",
+  "@scrollxui/components/testimonials-with-verticalmarquee","@daiwiikharihar/components/curtain-split-hero","@daiwiikharihar/components/perspective-tunnel-hero","@abushaidislam7/components/editorial-column-showcase"];
+let FACTS = "", CTA = "전체 사업 보기";
+const HEAD = (br = false) => `<h1 class="t1">제조업${br ? "<br>" : " "}지원사업</h1><p class="facts">${FACTS}</p><a class="btn" href="../prototype-industry-landing-v7.html#all">${CTA}</a>`;
+const tc = p => { const n = dl(p); return `<a class="tc" href="../${esc(p.file)}"><span class="dd ${n !== null && n <= 7 ? "soon" : ""}">${dtx(n)}</span>
+  ${NEWS.includes(p) ? `<span class="nw">새로 올라옴</span>` : ""}<b>${esc(p.title)}</b>${(p.meta||{})["지원"] ? `<i>${esc(p.meta["지원"])}</i>` : ""}</a>`; };
+const ORB = [[9,12,-7],[78,8,6],[3,56,5],[85,52,-5],[20,74,-4],[68,76,6]];
+
+const V = {
+ 1: () => `<section class="v v1"><div class="stage">${ORB.map(([x, y, r], i) => doc(i, "", `left:${x}%;top:${y}%;--r:${r}deg;--dl:${-i * 1.1}s`)).join("")}
+     <div class="head center">${HEAD(true)}</div></div></section>`,
+ 2: () => `<section class="v v2"><div class="wrap head center">${HEAD()}</div><div class="rail">${range(14).map(i => doc(i)).join("")}</div></section>`,
+ 3: () => `<section class="v v3"><div class="grid wrap" style="padding-left:40px;padding-right:40px"><div>${HEAD(true)}</div><div class="tiles">${range(16).map(i => doc(i)).join("")}</div></div></section>`,
+ 4: () => `<section class="v v4"><div class="wrap head center">${HEAD()}</div><div class="wrap"><div class="box"><div class="wall">
+     ${range(4).map(c => `<div class="col">${[...range(5, c * 4), ...range(5, c * 4)].map(i => doc(i)).join("")}</div>`).join("")}</div></div></div></section>`,
+ 5: () => { const L = OPEN.slice(0, 20), cols = range(4).map(c => L.filter((_, i) => i % 4 === c));
+   return `<section class="v v5"><div class="wrap head center">${HEAD()}</div><div class="wrap"><div class="cols">
+     ${cols.map(c => `<div class="col">${[...c, ...c].map(tc).join("")}</div>`).join("")}</div></div></section>`; },
+ 6: () => `<section class="v v6"><div class="sticky"><div class="head center">${HEAD()}</div>
+     <div class="half l">${doc(1, "", "rotate:-4deg")}${doc(0)}</div><div class="half r">${doc(3, "", "rotate:4deg")}${doc(2)}</div><span class="hint">아래로 내려 보세요</span></div></section>`,
+ 7: () => `<section class="v v7"><div class="sticky"><div class="head center">${HEAD()}</div>${range(12).map(i => `<div class="fly">${doc(i)}</div>`).join("")}</div></section>`,
+ 8: () => `<section class="v v8"><div class="cols"><div class="c0">${HEAD(true)}</div>
+     ${NEWS.slice(0, 4).map((p, i) => { const n = dl(p), k = DOCS.findIndex(d => d[0] === p.id);
+       return `<div class="col ${i ? "" : "on"}">${k >= 0 ? doc(k) : ""}<a class="lb" href="../${esc(p.file)}"><span class="dd ${n !== null && n <= 7 ? "soon" : ""}">${dtx(n)}</span><b>${esc(p.title)}</b></a></div>`; }).join("")}</div></section>`,
+};
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => 1 - Math.pow(1 - t, 3);
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// 7번 그림 자리: 고정 난수
+const FLY = range(12).map(i => { const a = i * 2.39996, r = .8 + (i % 3) * .25; return [Math.cos(a) * r, Math.sin(a) * r, i / 12]; });
+
+const U = {
+ 2(s, t){ const rail = s.querySelector(".rail"), W = rail.clientWidth, ds = rail.querySelectorAll(".doc"), n = ds.length,
+     cw = ds[0].offsetWidth, gap = 14, span = n * (cw + gap), c = W / 2, off = reduce ? 0 : t * .03;
+   ds.forEach((d, i) => { const x = ((i * (cw + gap) - off) % span + span) % span - (span - W) / 2 - cw / 2;
+     const k = clamp((x + cw / 2 - c) / c, -1.4, 1.4), m = Math.abs(k);
+     d.style.transform = `translateX(${x}px) rotateY(${k * 26}deg) scale(${.88 + .22 * m})`; d.style.zIndex = Math.round(m * 10); }); },
+ 6(s){ const p = ease(prog(s)), W = innerWidth, mob = W < 760, dx = (mob ? W * .36 : Math.min(W * .32, 420)) * p;
+   s.querySelector(".l").style.transform = `translate(calc(-50% - ${dx}px),-50%) rotate(${-8 * p}deg)`;
+   s.querySelector(".r").style.transform = `translate(calc(-50% + ${dx}px),-50%) rotate(${8 * p}deg)`;
+   const hd = s.querySelector(".head"); hd.style.opacity = clamp(p * 1.6); hd.style.transform = `scale(${lerp(.94, 1, p)})`;
+   s.querySelector(".hint").style.opacity = 1 - clamp(p * 4); },
+ 7(s){ const p = prog(s), W = innerWidth, H = innerHeight;
+   s.querySelectorAll(".fly").forEach((f, i) => { const [x, y, o] = FLY[i], z = lerp(-2200, 900, clamp(p * 1.15 + o * .55 - .1));
+     f.style.transform = `translate3d(${x * W * .5}px,${y * H * .5}px,${z}px)`;
+     f.style.opacity = z > 500 ? clamp((900 - z) / 400) : clamp((z + 2200) / 900); }); },
+};
+
+// 3번: 몇 초마다 칸 자리 바꾸기 (FLIP)
+let shufT = null;
+function shuffle(){ const g = document.querySelector(".v3 .tiles"); if (!g) return; const ds = [...g.children];
+  const r0 = new Map(ds.map(d => [d, d.getBoundingClientRect()]));
+  ds.sort(() => Math.random() - .5).forEach(d => g.appendChild(d));
+  ds.forEach(d => { const a = r0.get(d), b = d.getBoundingClientRect();
+    d.animate([{transform: `translate(${a.left - b.left}px,${a.top - b.top}px)`}, {transform: "none"}], {duration: 900, easing: "cubic-bezier(.23,1,.32,1)"}); }); }
+
+let cur = 0;
+function show(n){
+  cur = n; views.innerHTML = V[n]();
+  const s = views.firstElementChild; s.classList.add("on");
+  bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === n));
+  bar.querySelector(".nm").textContent = `${n}. ${NAMES[n - 1]}`;
+  bar.querySelector("a").href = `https://21st.dev/${SRC[n - 1]}`;
+  history.replaceState(null, "", `?v=${n}`); scrollTo(0, 0);
+  clearInterval(shufT); if (n === 3 && !reduce) shufT = setInterval(shuffle, 3000);
+  if (n === 8) s.querySelectorAll(".col").forEach(c => { const on = () => { s.querySelectorAll(".col").forEach(x => x.classList.toggle("on", x === c)); };
+    c.addEventListener("mouseenter", on); c.addEventListener("focusin", on); c.addEventListener("click", on); });
+}
+bar.innerHTML = range(8, 1).map(i => `<button data-v="${i}" aria-label="${i}번 ${NAMES[i - 1]}">${i}</button>`).join("")
+  + `<span class="nm"></span><a target="_blank" rel="noopener">원본 보기</a>`;
+bar.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.v); });
+(function loop(t){ const s = views.firstElementChild; if (s && U[cur]) U[cur](s, t); requestAnimationFrame(loop); })(0);
+
+fetch("../data-full.json").then(r => r.json()).then(d => {
+  d.programs.forEach(p => BY[p.id] = p);
+  const ps = d.programs.filter(p => (p.industries||[]).includes("제조업"));
+  OPEN = ps.filter(p => dl(p) === null || dl(p) >= 0).sort((a, b) => (dl(a) ?? 999) - (dl(b) ?? 999));
+  NEWS = OPEN.filter(p => /^\d+$/.test(p.id) && +p.id >= 596);
+  FACTS = `<span>접수 중 <b>${OPEN.length}건</b></span><span>이번 주 새로 <b>${NEWS.length}건</b></span><span>매주 일요일 갱신</span>`;
+  CTA = `전체 사업 ${OPEN.length}건 보기`;
+  newc.textContent = `${NEWS.length}건`;
+  cards.innerHTML = NEWS.map(p => { const n = dl(p);
+    return `<a class="card" href="../${esc(p.file)}"><span class="dd ${n !== null && n <= 7 ? "soon" : ""}">${dtx(n)}</span><span class="ct">${esc(p.title)}</span></a>`; }).join("");
+  show(+new URLSearchParams(location.search).get("v") || 1);
+});
+</script>
+</body>
+</html>
