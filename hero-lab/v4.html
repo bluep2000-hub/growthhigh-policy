@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE · 버리는 코드 · growthmaker.kr 첫 화면 구조 참고: 카드 안에서 화면 조각(지원 분야 목록·마감 카드·새 사업 표)이 움직임 (?v=1 어두운 카드, ?v=2 밝은 카드) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제조업 지원사업 | GROWTH'HIGH</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#16181D;--tx-2:#4A4F5A;--tx-3:#6B717C;--line:#E3E5EA;--paper:#F6F7F9;--ind:#1246D6;--ind-bg:#E8EEFC;--run:#B4610A;--run-bg:#FBEEDF;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.55;
+  word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ind);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+.hd{height:72px;display:flex;align-items:center;gap:40px;max-width:1280px;margin:0 auto;padding:0 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px;border-radius:6px}
+.gnav{display:flex;gap:28px;color:var(--tx-3)}
+.gnav a:hover{color:var(--ink)}.gnav a[aria-current]{color:var(--ink);font-weight:700}
+.hd .sub{margin-left:auto;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;background:var(--ink);color:#fff}
+
+/* 첫 화면 카드 */
+.hero{max-width:1280px;margin:8px auto 0;padding:0 40px}
+.card{position:relative;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 600px;gap:24px;min-height:600px;padding:64px 0 0 64px;
+  background:#16181D;background-image:radial-gradient(90% 80% at 85% 10%,#262A33 0%,#16181D 60%);color:#fff}
+.t1{font-size:clamp(48px,6vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.facts{display:flex;flex-wrap:wrap;margin-top:22px;font-size:16px;color:rgba(255,255,255,.66)}
+.facts span{padding:0 14px;border-left:1px solid rgba(255,255,255,.18)}
+.facts span:first-child{padding-left:0;border-left:0}
+.facts b{color:#fff;font-weight:800}
+.btn{display:inline-block;margin-top:36px;background:var(--ind);color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;
+  transition:transform 160ms var(--ease),filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+
+/* 오른쪽: 화면 조각 */
+.comp{position:relative;width:600px;height:540px;align-self:end}
+.tbl{position:absolute;right:-1px;top:0;width:396px;background:#fff;color:var(--ink);border-radius:18px 0 0 0;padding:22px 24px 30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tbl h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.tr{display:grid;grid-template-columns:1fr 46px 58px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px;transition:opacity .4s}
+.tr:first-of-type{border-top:0}
+.tr.dim{opacity:.32}
+.tr b{font-weight:600;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.tr small{color:var(--tx-3);font-size:12px}
+.pill{justify-self:end;font-size:12px;font-weight:800;padding:3px 9px;border-radius:7px;background:var(--ind-bg);color:var(--ind)}
+.pill.soon{background:var(--run-bg);color:var(--run)}
+.opts{position:absolute;left:0;top:250px;width:190px;display:flex;flex-direction:column;gap:8px}
+.op{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 16px;border-radius:10px;font-size:14.5px;font-weight:700;
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.42);border:1.5px solid transparent;transition:all .35s var(--ease)}
+.op span{font-size:13px;font-weight:600}
+.op.on{background:rgba(18,70,214,.18);color:#fff;border-color:var(--ind)}
+.op.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ind);margin-right:8px}
+.op.on{justify-content:flex-start}.op.on span{margin-left:auto}
+.res{position:absolute;left:214px;top:200px;width:270px;background:#fff;color:var(--ink);border-radius:18px;padding:22px 22px 18px;
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 30px 60px -24px rgba(0,0,0,.55);z-index:3}
+.res h4{font-size:16px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.res h4 span{font-size:13px;color:var(--tx-3);font-weight:700}
+.ring{position:relative;width:150px;height:150px;margin:18px auto 14px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .tk{stroke:var(--paper)}
+.ring .pg{stroke:var(--ind);transition:stroke-dashoffset 1s var(--ease),stroke .3s}
+.ring.soon .pg{stroke:var(--run)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .in small{font-size:12px;color:var(--tx-3);font-weight:600}
+.ring .in b{font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.ring.soon .in b{color:var(--run)}
+.res a{display:block;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;font-weight:700;line-height:1.45}
+.res a small{display:block;font-size:12px;color:var(--tx-3);font-weight:600;margin-top:2px}
+.res a:hover b{color:var(--ind)}
+.res .fade{transition:opacity .25s}
+.res.swap .fade{opacity:0}
+.cur{position:absolute;left:0;top:0;z-index:4;width:28px;height:28px;transition:left .7s var(--ease),top .7s var(--ease),scale .15s;pointer-events:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.cur.click{scale:.82}
+
+/* 밝은 카드 (?v=2) */
+body.light .card{background:var(--paper);background-image:none;color:var(--ink)}
+body.light .facts{color:var(--tx-2)}body.light .facts span{border-color:var(--line)}body.light .facts b{color:var(--ink)}
+body.light .op{background:#fff;color:var(--tx-3);border-color:var(--line)}
+body.light .op.on{background:var(--ind-bg);color:var(--ink);border-color:var(--ind)}
+body.light .tbl{border:1px solid var(--line);border-right:0;box-shadow:0 30px 60px -36px rgba(16,24,40,.35)}
+body.light .res{border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(16,24,40,.35)}
+body.light .cur{filter:drop-shadow(0 4px 8px rgba(16,24,40,.25))}
+
+/* 아래: 새로 올라온 사업 */
+.after{padding:72px 0 140px}
+.after h2{font-size:28px;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
+.after h2 span{color:var(--tx-3);font-size:18px;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cd{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:16px;padding:24px;min-height:170px;border:1px solid var(--line)}
+.cd .dd{font-size:30px;font-weight:800;letter-spacing:-.04em}.cd .dd.soon{color:var(--run)}
+.cd .ct{font-size:17px;font-weight:700;line-height:1.45}
+
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;
+  background:#16181D;color:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.bar button{height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13px;color:rgba(255,255,255,.7)}
+.bar button[aria-pressed=true]{background:#fff;color:#16181D}
+
+@media (max-width:1100px){
+  .card{grid-template-columns:1fr;padding:48px 0 0 40px}
+  .comp{justify-self:end}
+}
+@media (max-width:760px){
+  .hd,.wrap{padding:0 20px}.gnav{display:none}
+  .hero{padding:0 12px}
+  .card{padding:36px 0 0 24px;border-radius:22px;min-height:0;gap:28px}
+  .t1{font-size:46px}.facts{font-size:14px;row-gap:4px}.facts span{padding:0 10px}
+  .btn{margin-top:26px;font-size:15px;padding:13px 22px}
+  .comp{transform:scale(.6);transform-origin:top right;margin-bottom:calc(540px * -.4);margin-left:-260px}
+  .cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.cur{display:none}.ring .pg,.op,.tr{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="https://growthhigh.co.kr"><img src="../logo.png" alt="">GROWTH'HIGH</a>
+  <nav class="gnav" aria-label="주 메뉴"><a aria-current="page" href="#">지원사업</a><a href="https://growthhigh.co.kr/Session">세션</a><a href="#">툴킷</a><a href="https://growthhigh.co.kr">홈페이지</a></nav>
+  <a class="sub" href="#">구독하기</a>
+</header>
+<section class="hero"><div class="card">
+  <div><h1 class="t1">제조업<br>지원사업</h1><p class="facts" id="facts"></p><a class="btn" id="cta" href="../prototype-industry-landing-v7.html#all">전체 사업 보기</a></div>
+  <div class="comp" id="comp">
+    <div class="tbl"><h3>이번 주 새로 올라온 사업</h3><div id="rows"></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="res" id="res"><h4 class="fade"><b id="rt"></b><span id="rn"></span></h4>
+      <div class="ring" id="ring"><svg viewBox="0 0 120 120"><circle class="tk" cx="60" cy="60" r="50"/><circle class="pg" id="pg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+        <div class="in fade"><small>가장 가까운 마감</small><b id="rd"></b></div></div>
+      <a class="fade" id="ra" href="#"><b id="rp"></b><small id="rs"></small></a></div>
+    <svg class="cur" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7.2 1.6L9.6 20z" fill="#fff" stroke="#16181D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+</div></section>
+<section class="after"><div class="wrap"><h2>새로 올라온 사업<span id="newc"></span></h2><div class="cards" id="cards"></div></div></section>
+<nav class="bar" aria-label="시안 바꾸기"><button data-v="1">어두운 카드</button><button data-v="2">밝은 카드</button></nav>
+
+<script>
+const T = new Date(); T.setHours(0,0,0,0);
+const dl = p => p.deadline_iso ? Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5) : null;
+const dtx = n => n === null ? "상시" : n === 0 ? "오늘" : "D-" + n;
+const md = p => { const d = new Date(p.deadline_iso.slice(0,10)); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TY = [["판로수출","판로·수출"],["창업","창업"],["정책자금","정책자금"],["인증","인증"],["R&D","R&D"]];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const v = +new URLSearchParams(location.search).get("v") || 1;
+document.body.classList.toggle("light", v === 2);
+document.querySelectorAll(".bar button").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.v === v);
+  b.onclick = () => { location.search = "?v=" + b.dataset.v; }; });
+
+fetch("../data-full.json").then(r => r.json()).then(d => {
+  const open = d.programs.filter(p => (p.industries||[]).includes("제조업") && (dl(p) === null || dl(p) >= 0))
+    .sort((a, b) => (dl(a) ?? 999) - (dl(b) ?? 999));
+  const news = open.filter(p => /^\d+$/.test(p.id) && +p.id >= 596);
+  facts.innerHTML = `<span>접수 중 <b>${open.length}건</b></span><span>이번 주 새로 <b>${news.length}건</b></span><span>매주 일요일 갱신</span>`;
+  cta.textContent = `전체 사업 ${open.length}건 보기`;
+  rows.innerHTML = news.map(p => { const n = dl(p);
+    return `<a class="tr" href="../${esc(p.file)}" data-t="${esc((p.types||[]).join(","))}"><b>${esc(p.title)}</b><small>${n === null ? "" : md(p)}</small><span class="pill ${n !== null && n <= 7 ? "soon" : ""}">${dtx(n)}</span></a>`; }).join("");
+  const G = TY.map(([k, nm]) => ({k, nm, ps: open.filter(p => (p.types||[]).includes(k))})).filter(g => g.ps.length);
+  opts.innerHTML = G.map((g, i) => `<button class="op" data-i="${i}">${g.nm}<span>${g.ps.length}건</span></button>`).join("");
+  newc.textContent = `${news.length}건`;
+  cards.innerHTML = news.map(p => { const n = dl(p);
+    return `<a class="cd" href="../${esc(p.file)}"><span class="dd ${n !== null && n <= 7 ? "soon" : ""}">${dtx(n)}</span><span class="ct">${esc(p.title)}</span></a>`; }).join("");
+
+  let cur = -1;
+  function pick(i, instant){
+    cur = i; const g = G[i], p = g.ps.find(x => dl(x) !== null) || g.ps[0], n = dl(p);
+    opts.querySelectorAll(".op").forEach((o, k) => o.classList.toggle("on", k === i));
+    rows.querySelectorAll(".tr").forEach(r => r.classList.toggle("dim", !r.dataset.t.split(",").includes(g.k)));
+    const fill = () => { rt.textContent = g.nm; rn.textContent = `접수 중 ${g.ps.length}건`;
+      rd.textContent = dtx(n); ring.classList.toggle("soon", n !== null && n <= 7);
+      pg.style.strokeDashoffset = 314.16 * (n === null ? 0 : 1 - clamp(n / 30));
+      ra.href = "../" + p.file; rp.textContent = p.title; rs.textContent = n === null ? "상시 접수" : md(p) + " 마감";
+      res.classList.remove("swap"); };
+    if (instant) return fill();
+    res.classList.add("swap"); pg.style.strokeDashoffset = 314.16; setTimeout(fill, 260);
+  }
+  const clamp = x => Math.min(1, Math.max(0, x));
+  opts.addEventListener("click", e => { const o = e.target.closest(".op"); if (o) { pick(+o.dataset.i); restart(); } });
+
+  // 커서가 항목을 차례로 눌러 봄
+  function moveTo(i){ const o = opts.children[i], c = comp.getBoundingClientRect(), r = o.getBoundingClientRect(), s = c.width / comp.offsetWidth;
+    cursor.style.left = ((r.left - c.left) / s + o.offsetWidth * .72) + "px"; cursor.style.top = ((r.top - c.top) / s + o.offsetHeight * .45) + "px"; }
+  const cursor = document.getElementById("cur");
+  let tm = null;
+  function step(){ const i = (cur + 1) % G.length; moveTo(i);
+    setTimeout(() => { cursor.classList.add("click"); pick(i); setTimeout(() => cursor.classList.remove("click"), 160); }, 720); }
+  function restart(){ clearInterval(tm); if (!reduce) tm = setInterval(step, 3400); }
+  pick(0, true); moveTo(0); restart();
+});
+</script>
+</body>
+</html>
