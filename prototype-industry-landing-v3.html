@@ -136,6 +136,26 @@ details.past .row{opacity:.72}
   .sort{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 밋밋함 보강: 띠 안의 새로 올라온 사업, 큰 마감 숫자 */
+.top .wrap.newin{display:block;padding-top:8px;padding-bottom:56px}
+.newin .sec-h h2{color:#fff}.newin .sec-h .c{color:#B9C2E0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.card{display:flex;flex-direction:column;gap:6px;background:#fff;color:var(--tx);border-radius:var(--r-lg);padding:22px 22px 18px;min-height:250px;
+  transition:transform .15s ease}
+.card:hover{transform:translateY(-3px)}
+.card .big{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.big.soon,.num.soon{color:var(--run)}.big.today,.num.today{color:var(--no)}
+.card small{font-size:13px;color:var(--tx-3)}
+.ct{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.4;margin-top:10px}
+.cq{font-size:14px;color:var(--tx-2)}
+.cs{font-size:14px;font-weight:600;color:var(--tx);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.cgo{font-size:14px;font-weight:700;color:var(--ind)}
+.num{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--tx)}
+.sec:first-child{padding-top:64px}
+@media (max-width:860px){.cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding-right:18px}
+  .card{scroll-snap-align:start;min-height:220px}.num{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -151,15 +171,13 @@ details.past .row{opacity:.72}
   <div><h1 id="title">지원사업</h1><p class="cnt" id="cnt"></p></div>
   <div class="days" id="days" role="group" aria-label="앞으로 2주 마감일"></div>
   <p class="days-cap">날짜를 누르면 그날 마감 사업만 보여요</p>
+</div>
+<div class="wrap newin" id="new">
+  <div class="sec-h"><h2>새로 올라온 사업</h2><span class="c" id="newc"></span></div>
+  <div class="cards" id="newlist"></div>
 </div></section>
 
 <main class="wrap">
-  <section class="sec" id="new">
-    <div class="sec-h"><h2>새로 올라온 사업</h2><span class="c" id="newc"></span></div>
-    <p class="sec-sub">마감 가까운 순</p>
-    <div class="list" id="newlist"></div>
-  </section>
-
   <div class="slot">배너 자리 · 세션</div>
 
   <section class="sec" id="all">
@@ -199,12 +217,20 @@ const isCom = p => (p.industries||[]).length === 3;
 const WD = "일월화수목금토";
 let filter = "all", day = null;
 
+function dday(n){ return n === null ? ["상시",""] : n === 0 ? ["오늘 마감","today"] : [`D-${n}`, n <= 7 ? "soon" : ""]; }
+function card(p){
+  const [t, k] = dday(dl(p));
+  return `<a class="card" href="${esc(p.file)}">
+    <span class="big ${k}">${t}</span><small>${dl(p) === null ? "마감일 없음" : md(p) + " 마감"}</small>
+    <span class="ct">${esc(p.title)}</span>
+    ${p.brief_one ? `<span class="cq">${esc(p.brief_one)}</span>` : ""}
+    <span class="cs">${esc((p.meta||{})["지원"])}</span>
+    <span class="cgo">자세히 보기</span></a>`;
+}
 function row(p, showNew = true){
   const n = dl(p);
-  const tag = n === null ? `<span class="tag">상시</span>` :
-    n < 0 ? `<span class="tag">마감</span>` :
-    n === 0 ? `<span class="tag today">오늘 마감</span>` :
-    `<span class="tag${n <= 7 ? " soon" : ""}">D-${n}</span>`;
+  const [tt, kk] = n !== null && n < 0 ? ["마감",""] : dday(n);
+  const tag = `<span class="num ${kk}">${tt}</span>`;
   const pills = (showNew && isNew(p) ? `<span class="pill new">새로 올라옴</span>` : "") + (isCom(p) ? `<span class="pill">업종 공통</span>` : "");
   return `<a class="row" href="${esc(p.file)}">
     <span class="dd">${tag}<small>${n === null ? "마감일 없음" : md(p)}</small></span>
@@ -228,7 +254,7 @@ fetch("data-full.json").then(r => r.json()).then(d => {
 
   cnt.innerHTML = `접수 중 <b>${open.length}건</b>`;
   newc.textContent = `${news.length}건`;
-  newlist.innerHTML = news.map(p => row(p, false)).join("") || `<p class="empty">이번 주에 새로 올라온 사업이 없어요.</p>`;
+  newlist.innerHTML = news.map(card).join("") || `<p class="empty">이번 주에 새로 올라온 사업이 없어요.</p>`;
   allc.textContent = `${open.length}건`;
   document.querySelector("#past summary").textContent = `지난 사업 ${pastPs.length}건 보기`;
   pastlist.innerHTML = pastPs.slice(0, 30).map(p => row(p, false)).join("");
