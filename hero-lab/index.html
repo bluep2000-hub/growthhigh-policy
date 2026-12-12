@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE · 버리는 코드 · 21st.dev 히어로 8종을 제조업 내용으로 바꿔 끼운 비교 시안 (?v=1~8) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제조업 지원사업 | GROWTH'HIGH</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#16181D;--tx-2:#4A4F5A;--tx-3:#6B717C;--line:#E3E5EA;--ind:#1246D6;--ind-bg:#E8EEFC;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.55;
+  word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ind);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+/* 공통 머리띠 */
+.hd{position:relative;z-index:20;height:72px;display:flex;align-items:center;gap:40px;max-width:1200px;margin:0 auto;padding:0 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px;border-radius:6px}
+.gnav{display:flex;gap:28px;color:var(--tx-3)}
+.gnav a:hover{color:var(--ink)}.gnav a[aria-current]{color:var(--ink);font-weight:700}
+.hd .sub{margin-left:auto;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;background:var(--ind);color:#fff}
+
+/* 공통 글·버튼 */
+.t1{font-size:clamp(48px,8vw,104px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:24px;font-size:17px;color:var(--tx-2)}
+.facts span{padding:0 16px;border-left:1px solid var(--line)}
+.facts span:first-child{padding-left:0;border-left:0}
+.facts b{color:var(--ind);font-weight:800}
+.center .facts{justify-content:center}
+.btn{display:inline-block;margin-top:32px;background:var(--ind);color:#fff;font-weight:800;font-size:16px;padding:15px 24px;border-radius:10px;
+  transition:transform 160ms var(--ease),background .15s}
+.btn:hover{background:#0E3BB8}.btn:active{transform:scale(.97)}
+.doc{display:block;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(18,70,214,.08),0 18px 40px -16px rgba(16,24,40,.35)}
+.doc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+
+.v{display:none}.v.on{display:block}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* 1 Hero Parallax */
+.v1{height:270vh;overflow:hidden;perspective:1000px;position:relative}
+.v1 .head{position:relative;z-index:2;padding-top:72px}
+.v1 .rows{transform-style:preserve-3d;margin-top:40px;will-change:transform}
+.v1 .row{display:flex;gap:32px;margin-bottom:32px}
+.v1 .row.rev{flex-direction:row-reverse}
+.v1 .doc{flex:none;width:300px;height:400px}
+
+/* 2 Container Scroll */
+.v2{height:190vh}
+.v2 .sticky{display:flex;flex-direction:column;align-items:center;padding-top:6vh;perspective:1000px}
+.v2 .head{text-align:center;will-change:transform}
+.v2 .frame{margin-top:4vh;width:min(1000px,92vw);height:min(600px,62vh);border:4px solid #6C6C6C;background:#222;border-radius:30px;padding:16px;
+  box-shadow:0 0 #0000004d,0 9px 20px #0000004a,0 37px 37px #00000042,0 84px 50px #00000026,0 149px 60px #0000000a;will-change:transform}
+.v2 .screen{height:100%;border-radius:16px;overflow:hidden;background:#F3F4F6;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:16px;align-content:start}
+.v2 .doc{aspect-ratio:3/4;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* 3 Hero Gallery Scroll */
+.v3{height:260vh}
+.v3 .stage{position:absolute;inset:72px 2vw 2vh}
+.v3 .cell{position:absolute;will-change:left,top,width,height}
+.v3 .cell .doc{width:100%;height:100%}
+.v3 .head{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3;pointer-events:none}
+.v3 .head .btn{pointer-events:auto}
+
+/* 4 CTA + 흐르는 갤러리 */
+.v4 .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;height:calc(100vh - 72px);min-height:620px}
+.v4 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.v4 .col{display:flex;flex-direction:column;gap:16px;animation:up 46s linear infinite}
+.v4 .col.dn{animation-name:dn;animation-duration:52s}
+.v4 .col:nth-child(3){animation-duration:40s}
+.v4 .cols:hover .col{animation-play-state:paused}
+.v4 .doc{aspect-ratio:3/4;flex:none}
+@keyframes up{to{transform:translateY(-50%)}}
+@keyframes dn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+
+/* 5 부채꼴 카드 */
+.v5 .in{min-height:calc(100vh - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 48px}
+.v5 .fan{position:relative;width:min(960px,100%);height:400px;margin-top:40px}
+.v5 .doc{position:absolute;left:50%;top:20px;width:240px;height:320px;margin-left:-120px;
+  transition:transform 900ms var(--ease),box-shadow .2s;transform:translate(0,0) rotate(0)}
+.v5 .fan.open .doc{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.v5 .fan.open .doc:hover{transform:translate(var(--x),calc(var(--y) - 28px)) rotate(0);z-index:9!important;transition-duration:300ms}
+
+/* 6 원형 카드 */
+.v6{height:260vh}
+.v6 .doc{position:absolute;left:50%;top:50%;width:72px;height:96px;border-radius:8px;will-change:transform}
+.v6 .head{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;pointer-events:none}
+.v6 .head .t1{font-size:clamp(40px,5vw,64px)}
+.v6 .head .facts{font-size:15px}
+.v6 .head .btn{pointer-events:auto;margin-top:22px}
+
+/* 7 Zoom Parallax */
+.v7 .head{min-height:calc(72vh - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.v7 .zoom{height:300vh}
+.v7 .el{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.v7 .el .doc{position:relative;width:25vw;height:25vh;border-radius:6px}
+.v7 .el:nth-child(2) .doc{top:-30vh;left:5vw;width:35vw;height:30vh}
+.v7 .el:nth-child(3) .doc{top:-10vh;left:-25vw;width:20vw;height:45vh}
+.v7 .el:nth-child(4) .doc{left:27.5vw;width:25vw;height:25vh}
+.v7 .el:nth-child(5) .doc{top:27.5vh;left:5vw;width:20vw;height:25vh}
+.v7 .el:nth-child(6) .doc{top:27.5vh;left:-22.5vw;width:30vw;height:25vh}
+.v7 .el:nth-child(7) .doc{top:22.5vh;left:25vw;width:15vw;height:15vh}
+
+/* 8 복도 */
+.v8 .head{padding-top:48px;text-align:center}
+.v8 .hall{position:relative;height:440px;margin-top:40px;perspective:1100px;overflow:hidden}
+.v8 .doc{position:absolute;top:50%;left:0;width:210px;height:280px;margin-top:-140px;will-change:transform}
+
+/* 히어로 아래: 새로 올라온 사업 (모든 시안 공통) */
+.after{background:#F6F7F9;padding:72px 0 140px}
+.after h2{font-size:28px;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
+.after h2 span{color:var(--tx-3);font-size:18px;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:16px;padding:24px;min-height:200px;border:1px solid var(--line)}
+.card .dd{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--ind)}
+.card .dd.soon{color:#C03A2B}
+.card .ct{font-size:17px;font-weight:700;line-height:1.45}
+
+/* 시안 전환 막대 */
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;
+  background:#16181D;color:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.bar button{width:36px;height:36px;border-radius:999px;font-weight:800;color:rgba(255,255,255,.7);flex:none}
+.bar button[aria-pressed=true]{background:#fff;color:#16181D}
+.bar .nm{padding:0 12px 0 10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a{font-size:12px;color:rgba(255,255,255,.6);padding-right:12px;white-space:nowrap}
+
+@media (max-width:760px){
+  .wrap,.hd{padding:0 20px}.gnav{display:none}
+  .facts{font-size:14px}.facts span{padding:0 10px}
+  .v1 .doc{width:180px;height:240px}.v1 .row{gap:16px;margin-bottom:16px}
+  .v2 .screen{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}.v2 .frame{padding:8px;border-radius:22px}
+  .v4 .grid{grid-template-columns:1fr;height:auto;gap:32px;padding:32px 0 48px;min-height:0}
+  .v4 .cols{height:440px;grid-template-columns:repeat(2,1fr)}.v4 .col:nth-child(3){display:none}
+  .v5 .fan{height:300px}.v5 .doc{width:150px;height:200px;margin-left:-75px}
+  .v6 .doc{width:44px;height:58px}.v6 .head .facts{max-width:250px;justify-content:center;row-gap:4px}
+  .v7 .el .doc{border-radius:4px}
+  .v8 .hall{height:320px}.v8 .doc{width:140px;height:186px;margin-top:-93px}
+  .cards{grid-template-columns:1fr}
+  .bar .nm,.bar a{display:none}.bar button{width:32px;height:32px}
+}
+@media (prefers-reduced-motion:reduce){.v4 .col{animation:none}.v5 .doc{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="https://growthhigh.co.kr"><img src="../logo.png" alt="">GROWTH'HIGH</a>
+  <nav class="gnav" aria-label="주 메뉴"><a aria-current="page" href="#">지원사업</a><a href="https://growthhigh.co.kr/Session">세션</a><a href="#">툴킷</a><a href="https://growthhigh.co.kr">홈페이지</a></nav>
+  <a class="sub" href="#">구독하기</a>
+</header>
+<div id="views"></div>
+<section class="after"><div class="wrap"><h2>새로 올라온 사업<span id="newc"></span></h2><div class="cards" id="cards"></div></div></section>
+<nav class="bar" id="bar" aria-label="시안 바꾸기"></nav>
+
+<script>
+// ponytail: 검토서 화면은 미리 찍은 18장(docs/*.jpg). 실제 구현에서는 이번 호 검토서 목록으로 만든다.
+const DOCS = [["600","600-gmep-2027-medical-export"],["605","605-jungnang-startup-center-2027"],["606","606-seafood-trade-meet-2027h1"],
+ ["609","609-new-growth-innovator-2027"],["607","607-heb-central-market-texas"],["608","608-gg-anyang-startup-space-2027"],
+ ["581","581-sfw-tradeshow-27fw-brand"],["582","582-sfw-tradeshow-27fw-multishowroom"],["573","573-nep-2027-1st"],
+ ["584","584-kdb-nextone-daegu-1st"],["585","585-kdb-nextone-14th"],["593","593-kdb-nextone-busan-6th"],["574","574-net-2027-1st"],
+ ["05","05-seoul-export-insurance"],["16","16-k-beauty-loan"],["17","17-tips"],["23","23-lips"],["28","28-testbed-seoul-place"]];
+const doc = (i, cls = "", st = "") => { const [id, f] = DOCS[i % DOCS.length];
+  return `<a class="doc ${cls}" href="../${f}.html" style="${st}"><img src="docs/${id}.jpg" alt="" loading="eager"></a>`; };
+const range = (n, from = 0) => Array.from({length: n}, (_, i) => i + from);
+const NAMES = ["Hero Parallax","Container Scroll Animation","Hero Gallery Scroll Animation","Cta section with gallery","Gallery","Scroll Morph Hero","Zoom Parallax","Image Stream Hero"];
+const SRC = ["@manuarora700/components/hero-parallax","@manuarora700/components/container-scroll-animation","@youcefbnm/components/hero-gallery-scroll-animation",
+  "@youcefbnm/components/cta-section-with-gallery","@designali-in/components/gallery","@prashantsom75/components/scroll-morph-hero",
+  "@shaban/components/zoom-parallax","@ruixen.ui/components/image-stream-hero"];
+const HEAD = (center, br = true) => `<h1 class="t1">제조업${br ? "<br>" : " "}지원사업</h1><p class="facts">${FACTS}</p><a class="btn" href="../prototype-industry-landing-v7.html#all">${CTA}</a>`;
+let FACTS = "", CTA = "전체 사업 보기";
+
+const V = {
+ 1: () => `<section class="v v1"><div class="wrap head">${HEAD()}</div><div class="rows">
+     <div class="row rev">${range(6).map(i => doc(i)).join("")}</div>
+     <div class="row">${range(6, 6).map(i => doc(i)).join("")}</div>
+     <div class="row rev">${range(6, 12).map(i => doc(i)).join("")}</div></div></section>`,
+ 2: () => `<section class="v v2"><div class="sticky"><div class="head center">${HEAD(1, false)}</div>
+     <div class="frame"><div class="screen">${range(8).map(i => doc(i)).join("")}</div></div></div></section>`,
+ 3: () => `<section class="v v3"><div class="sticky"><div class="stage">${range(5).map(i => `<div class="cell">${doc(i)}</div>`).join("")}</div>
+     <div class="head center">${HEAD()}</div></div></section>`,
+ 4: () => `<section class="v v4"><div class="wrap grid"><div>${HEAD()}</div><div class="cols">
+     ${[0, 6, 12].map((s, c) => `<div class="col ${c === 1 ? "dn" : ""}">${[...range(6, s), ...range(6, s)].map(i => doc(i)).join("")}</div>`).join("")}</div></div></section>`,
+ 5: () => `<section class="v v5"><div class="wrap in center">${HEAD(1, false)}<div class="fan">
+     ${range(7).map(k => { const i = k - 3; return doc(k, "", `--x:${i * 118}px;--y:${Math.abs(i) * 16}px;--r:${i * 6}deg;z-index:${10 - Math.abs(i)}`); }).join("")}</div></div></section>`,
+ 6: () => `<section class="v v6"><div class="sticky">${range(18).map(i => doc(i)).join("")}<div class="head center">${HEAD()}</div></div></section>`,
+ 7: () => `<section class="v v7"><div class="wrap head center">${HEAD(1, false)}</div><div class="zoom"><div class="sticky">
+     ${range(7).map(i => `<div class="el">${doc(i)}</div>`).join("")}</div></div></section>`,
+ 8: () => `<section class="v v8"><div class="wrap head center">${HEAD(1, false)}</div><div class="hall">${range(12).map(i => doc(i)).join("")}</div></section>`,
+};
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => 1 - Math.pow(1 - t, 3);
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// 시안별 움직임: 매 프레임 호출
+const U = {
+ 1(s){ const r = s.getBoundingClientRect(), p = clamp(-r.top / r.height), q = ease(clamp(p / .2));
+   s.querySelector(".rows").style.transform = `translateY(${lerp(-640, 420, q)}px) rotateX(${15 * (1 - q)}deg) rotateZ(${20 * (1 - q)}deg)`;
+   s.querySelector(".rows").style.opacity = .2 + .8 * q;
+   s.querySelectorAll(".row").forEach((w, i) => w.style.transform = `translateX(${(i % 2 ? -1 : 1) * p * 900}px)`); },
+ 2(s){ const p = ease(prog(s)), mob = innerWidth < 760;
+   s.querySelector(".frame").style.transform = `rotateX(${20 * (1 - p)}deg) scale(${mob ? lerp(.7, .9, p) : lerp(1.05, 1, p)})`;
+   s.querySelector(".head").style.transform = `translateY(${-60 * p}px)`; },
+ 3(s){ const p = ease(prog(s)), mob = innerWidth < 760;
+   const A = mob ? [[8,2,40,22],[70,8,22,18],[4,74,26,20],[40,80,22,16],[72,70,24,24]] : [[22,0,20,28],[70,20,9,24],[6,62,12,22],[46,72,12,20],[80,62,11,30]];
+   const B = mob ? [[0,0,100,38],[0,40,49,29],[51,40,49,29],[0,71,49,29],[51,71,49,29]] : [[0,0,38,100],[40,0,29,49],[71,0,29,49],[40,51,29,49],[71,51,29,49]];
+   s.querySelectorAll(".cell").forEach((c, i) => { const [l, t, w, h] = A[i].map((a, k) => lerp(a, B[i][k], p));
+     Object.assign(c.style, {left: l + "%", top: t + "%", width: w + "%", height: h + "%"}); });
+   const hd = s.querySelector(".head"); hd.style.opacity = 1 - clamp(p * 2.2); hd.style.transform = `scale(${1 - .1 * p})`; },
+ 6(s, t){ const p = ease(prog(s)), W = innerWidth, H = innerHeight, mob = W < 760, R = Math.min(W, H) * (mob ? .42 : .36);
+   const ds = s.querySelectorAll(".doc"), n = ds.length;
+   ds.forEach((d, i) => { const a = i / n * Math.PI * 2 + (reduce ? 0 : t / 30000);
+     const cx = Math.cos(a) * R, cy = Math.sin(a) * R;
+     const u = i / (n - 1) - .5, ax = u * W * (mob ? 1.1 : .86), ay = H * .3 - Math.cos(u * Math.PI) * H * .12;
+     d.style.transform = `translate(-50%,-50%) translate(${lerp(cx, ax, p)}px,${lerp(cy, ay, p)}px) rotate(${lerp(a * 57.3 + 90, u * 30, p)}deg) scale(${lerp(1, 1.5, p)})`; });
+   s.querySelector(".head").style.transform = `translateY(${-H * .14 * p}px)`; },
+ 7(s){ const z = s.querySelector(".zoom"), p = prog(z), S = [4, 5, 6, 5, 6, 8, 9];
+   z.querySelectorAll(".el").forEach((e, i) => e.style.transform = `scale(${lerp(1, S[i], p)})`); },
+ 8(s, t){ const hall = s.querySelector(".hall"), W = hall.clientWidth, ds = hall.querySelectorAll(".doc"), n = ds.length,
+     cw = ds[0].offsetWidth, gap = cw * .35, span = n * (cw + gap), c = W / 2, off = reduce ? 0 : t * .05;
+   ds.forEach((d, i) => { let x = ((i * (cw + gap) - off) % span + span) % span - (span - W) / 2 - cw / 2;
+     const k = clamp((x + cw / 2 - c) / c, -1.3, 1.3), m = Math.abs(k);
+     d.style.transform = `translateX(${x}px) rotateY(${-k * 48}deg) scale(${.62 + .55 * m})`;
+     d.style.zIndex = Math.round(m * 10); d.style.opacity = clamp(1.6 - m); }); },
+};
+
+let cur = 0;
+function show(n){
+  cur = n; views.innerHTML = V[n]();
+  const s = views.firstElementChild; s.classList.add("on");
+  bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === n));
+  bar.querySelector(".nm").textContent = `${n}. ${NAMES[n - 1]}`;
+  bar.querySelector("a").href = `https://21st.dev/${SRC[n - 1]}`;
+  history.replaceState(null, "", `?v=${n}`); scrollTo(0, 0);
+  if (n === 5) setTimeout(() => s.querySelector(".fan").classList.add("open"), reduce ? 0 : 250);
+}
+bar.innerHTML = range(8, 1).map(i => `<button data-v="${i}" aria-label="${i}번 ${NAMES[i - 1]}">${i}</button>`).join("")
+  + `<span class="nm"></span><a target="_blank" rel="noopener">원본 보기</a>`;
+bar.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.v); });
+(function loop(t){ const s = views.firstElementChild; if (s && U[cur]) U[cur](s, t); requestAnimationFrame(loop); })(0);
+
+const T = new Date(); T.setHours(0,0,0,0);
+const dl = p => p.deadline_iso ? Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5) : null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("../data-full.json").then(r => r.json()).then(d => {
+  const ps = d.programs.filter(p => (p.industries||[]).includes("제조업"));
+  const open = ps.filter(p => dl(p) === null || dl(p) >= 0);
+  const news = open.filter(p => /^\d+$/.test(p.id) && +p.id >= 596).sort((a, b) => (dl(a) ?? 999) - (dl(b) ?? 999));
+  FACTS = `<span>접수 중 <b>${open.length}건</b></span><span>이번 주 새로 <b>${news.length}건</b></span><span>매주 일요일 갱신</span>`;
+  CTA = `전체 사업 ${open.length}건 보기`;
+  newc.textContent = `${news.length}건`;
+  cards.innerHTML = news.map(p => { const n = dl(p);
+    return `<a class="card" href="../${esc(p.file)}"><span class="dd ${n !== null && n <= 7 ? "soon" : ""}">${n === null ? "상시" : n === 0 ? "오늘" : "D-" + n}</span><span class="ct">${esc(p.title)}</span></a>`; }).join("");
+  show(+new URLSearchParams(location.search).get("v") || 1);
+});
+</script>
+</body>
+</html>
