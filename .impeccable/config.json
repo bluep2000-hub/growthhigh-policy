@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "[0-9]*.html"
+        ],
+        "createdAt": "2026-12-12T08:32:00.519Z",
+        "reason": "user confirmed: 12-12 검토서 디자인 최종 승인(609 기준)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype-industry-landing-v5.html"
+        ],
+        "createdAt": "2026-12-12T12:08:19.271Z",
+        "reason": "claude: hero 맨 위 머리줄은 높이 72px 안에서 세로 가운데 정렬이라 글자 위 여백이 약 26px 있음. 정적 검사가 flex 가운데 정렬을 못 봄"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype-industry-landing-v6.html"
+        ],
+        "createdAt": "2026-12-12T12:12:00.199Z",
+        "reason": "claude: 5판과 같은 오탐. hero 맨 위 머리줄이 72px 칸 안 세로 가운데 정렬이라 글자 위 여백 약 26px"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype-industry-landing-v7.html"
+        ],
+        "createdAt": "2026-12-12T12:18:41.206Z",
+        "reason": "claude: 5·6판과 같은 오탐. hero 맨 위 머리줄이 72px 칸 안 세로 가운데 정렬이라 글자 위 여백 약 26px"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "hero-lab/v2.html"
+        ],
+        "createdAt": "2026-12-12T12:47:44.703Z",
+        "reason": "4번 Lamp·7번 Glow Horizon은 21st.dev 원본 효과 자체가 빛 번짐이라 비교 시안에서 유지"
+      }
+    ]
+  }
+}
