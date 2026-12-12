@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE · 버리는 코드 · 업종별 랜딩 시안 3판 (?industry=제조업|지식서비스업|게임개발업) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지원사업 — GROWTH'HIGH</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 토큰: 클라이언트 페이지 라이트 팔레트 + 검토서 남색 + 뉴스레터 업종색 */
+:root{
+  --sans:'Pretendard',-apple-system,system-ui,sans-serif;
+  --bg:#FFFFFF;--panel-2:#F4F5F7;--hover:#F0F1F4;
+  --line:#E3E5EA;--line-2:#C9CDD5;
+  --tx:#16181D;--tx-2:#4A4F5A;--tx-3:#6B717C;
+  --navy:#0D1B4C;--navy-2:#1A2A63;
+  --run:#8F5F0D;--run-bg:#FDF3E0;--no:#A34B45;--no-bg:#FBEAE8;
+  --ind:#1246D6;--ind-bg:#E8EEFC;
+  --r:6px;--r-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--tx);background:var(--bg);font-size:15px;line-height:1.55;
+  word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ind);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* 머리줄 */
+.hd{height:64px;border-bottom:1px solid var(--line);background:#fff}
+.hd .wrap{height:100%;display:flex;align-items:center;gap:36px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px}
+.gnav{display:flex;gap:26px;font-size:15px;color:var(--tx-2)}
+.gnav a[aria-current]{color:var(--tx);font-weight:700}
+.gnav a:hover{color:var(--tx)}
+.hd .sub{margin-left:auto;font-size:14px;font-weight:600;padding:8px 14px;border:1px solid var(--line-2);border-radius:var(--r)}
+.hd .sub:hover{background:var(--hover)}
+
+/* 상단 띠: 제목·개수·2주 마감 막대 */
+.top{background:var(--navy);color:#fff}
+.top .wrap{padding-top:52px;padding-bottom:40px;display:grid;grid-template-columns:auto 1fr;gap:20px 64px;align-items:end}
+.top h1{font-size:48px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.top .cnt{margin-top:12px;font-size:17px;color:#B9C2E0}
+.top .cnt b{color:#fff;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-self:stretch;align-items:end}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:var(--r);color:#B9C2E0;font-size:13px}
+.day .n{font-size:13px;font-weight:700;color:#fff;height:18px}
+.day .bar{width:60%;max-width:22px;border-radius:3px 3px 0 0;background:#2B3D7A;min-height:3px}
+.day.has .bar{background:#8FA8FF}
+.day .dt{font-size:15px;font-weight:700;color:#fff}
+.day .wd{font-size:12px}
+.day.today .dt{background:#fff;color:var(--navy);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.day.has{cursor:pointer}.day.has:hover{background:var(--navy-2)}
+.day[aria-pressed="true"]{background:var(--navy-2);box-shadow:inset 0 0 0 1px #8FA8FF}
+.days-cap{grid-column:2;font-size:13px;color:#B9C2E0;margin-top:-8px}
+
+/* 칸 */
+main{padding-bottom:24px}
+.sec{padding-top:56px}
+.sec-h{display:flex;align-items:baseline;gap:10px}
+.sec-h h2{font-size:24px;font-weight:700;letter-spacing:-.025em}
+.sec-h .c{font-size:17px;color:var(--tx-3);font-weight:600}
+.sec-sub{font-size:14px;color:var(--tx-3);margin-top:2px}
+
+/* 목록 줄: 노션 데이터베이스 행처럼 평평하게 */
+.list{margin-top:16px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px 1fr 210px 88px;gap:20px;align-items:center;padding:18px 12px;border-bottom:1px solid var(--line);border-radius:0}
+.row:hover{background:var(--hover)}
+.dd{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--panel-2);color:var(--tx-2);white-space:nowrap}
+.tag.soon{background:var(--run-bg);color:var(--run)}
+.tag.today{background:var(--no-bg);color:var(--no)}
+.dd small{font-size:13px;color:var(--tx-3)}
+.t{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.q{font-size:14px;color:var(--tx-2);margin-right:4px}
+.pill{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--panel-2);color:var(--tx-2);white-space:nowrap}
+.pill.new{background:var(--ind-bg);color:var(--ind)}
+.s{font-size:14px;color:var(--tx-2)}
+.go{justify-self:end;font-size:14px;font-weight:700;color:var(--ind);padding:6px 10px;border-radius:var(--r)}
+.row:hover .go{background:var(--ind-bg)}
+
+/* 걸러 보기 */
+.tools{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0;z-index:3;border-bottom:1px solid var(--line)}
+.chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--tx-2)}
+.chip b{font-weight:700;color:var(--tx);margin-left:4px}
+.chip:hover{background:var(--hover)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#fff}
+.chip[aria-pressed="true"] b{color:#fff}
+.sort{margin-left:auto;font-size:14px;font-weight:600;color:var(--tx-2);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+.band{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--tx-2);background:var(--panel-2);padding:8px 12px;margin-top:20px}
+.band span{color:var(--tx-3);font-weight:600}
+.empty{padding:40px 12px;color:var(--tx-3)}
+
+/* 배너 자리 */
+.slot{margin-top:56px;border:1px dashed var(--line-2);border-radius:var(--r-lg);background:var(--panel-2);color:var(--tx-3);
+  height:120px;display:grid;place-items:center;font-size:14px;font-weight:600}
+
+details.past{margin-top:40px;border-top:1px solid var(--line)}
+details.past summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--tx-2);list-style:none}
+details.past summary::-webkit-details-marker{display:none}
+details.past summary::before{content:"+";display:inline-block;width:18px;color:var(--tx-3)}
+details.past[open] summary::before{content:"−"}
+details.past .row{opacity:.72}
+
+/* 바닥 */
+.ft{background:var(--panel-2);margin-top:72px;border-top:1px solid var(--line)}
+.ft .wrap{padding-top:48px;padding-bottom:56px;display:grid;grid-template-columns:1fr 420px;gap:48px}
+.ft .who{font-size:14px;color:var(--tx-2)}
+.ft .who .brand{margin-bottom:12px}
+.ft .who a{text-decoration:underline;text-underline-offset:3px}
+.subbox{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.subbox h3{font-size:17px;font-weight:700}
+.subbox p{font-size:14px;color:var(--tx-3);margin-top:2px}
+.subbox form{display:flex;gap:8px;margin-top:16px}
+.subbox input{flex:1;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line-2);border-radius:var(--r)}
+.subbox button{background:var(--tx);color:#fff;font-weight:700;padding:10px 16px;border-radius:var(--r)}
+.subbox .ph{font-size:12px;color:var(--tx-3);margin-top:10px}
+
+@media (max-width:860px){
+  .top .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:28px}
+  .days,.days-cap{display:none}
+  .row{grid-template-columns:1fr;gap:6px;padding:16px 4px}
+  .dd{flex-direction:row;align-items:center;gap:8px}
+  .go{display:none}
+  .ft .wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .gnav{display:none}
+  .top h1{font-size:34px}
+  .sec{padding-top:40px}
+  .sec-h h2{font-size:21px}
+  .t{font-size:16px}
+  .sort{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="brand" href="https://growthhigh.co.kr"><img src="logo.png" alt="">GROWTH'HIGH</a>
+  <nav class="gnav" aria-label="주 메뉴">
+    <a aria-current="page" href="#">지원사업</a><a href="https://growthhigh.co.kr/Session">세션</a><a href="#">툴킷</a><a href="https://growthhigh.co.kr">홈페이지</a>
+  </nav>
+  <a class="sub" href="#subscribe">구독하기</a>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <div><h1 id="title">지원사업</h1><p class="cnt" id="cnt"></p></div>
+  <div class="days" id="days" role="group" aria-label="앞으로 2주 마감일"></div>
+  <p class="days-cap">날짜를 누르면 그날 마감 사업만 보여요</p>
+</div></section>
+
+<main class="wrap">
+  <section class="sec" id="new">
+    <div class="sec-h"><h2>새로 올라온 사업</h2><span class="c" id="newc"></span></div>
+    <p class="sec-sub">마감 가까운 순</p>
+    <div class="list" id="newlist"></div>
+  </section>
+
+  <div class="slot">배너 자리 · 세션</div>
+
+  <section class="sec" id="all">
+    <div class="sec-h"><h2>전체 사업</h2><span class="c" id="allc"></span></div>
+    <div class="tools" id="tools"></div>
+    <div id="alllist"></div>
+  </section>
+
+  <div class="slot">배너 자리 · 툴킷</div>
+
+  <details class="past" id="past"><summary></summary><div class="list" id="pastlist"></div></details>
+</main>
+
+<footer class="ft" id="subscribe"><div class="wrap">
+  <div class="who">
+    <div class="brand"><img src="logo.png" alt="">GROWTH'HIGH</div>
+    <p>그로스하이 · <a href="https://growthhigh.co.kr">growthhigh.co.kr</a></p>
+  </div>
+  <div class="subbox">
+    <h3 id="subt">지원사업</h3><p>매주 일요일</p>
+    <form onsubmit="return false"><input type="email" placeholder="이메일 주소" aria-label="이메일 주소"><button type="submit">구독하기</button></form>
+    <p class="ph">구독 자리 (연결 전)</p>
+  </div>
+</div></footer>
+
+<script>
+// ponytail: 신규 기준은 이번 호 new_ids_from 고정값. 실제 구현에서는 허브에 올린 이번 호 신규 id 목록을 읽는다.
+const NEW_FROM = 596;
+const IND_COLOR = {"제조업":["#1246D6","#E8EEFC"],"지식서비스업":["#6D28D9","#F0E9FC"],"게임개발업":["#C81851","#FCE7EE"]};
+const ind = new URLSearchParams(location.search).get("industry") || "제조업";
+const T = new Date(); T.setHours(0,0,0,0);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dl = p => p.deadline_iso ? Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5) : null;
+const md = p => { const d = new Date(p.deadline_iso.slice(0,10)); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`; };
+const isNew = p => /^\d+$/.test(p.id) && +p.id >= NEW_FROM;
+const isCom = p => (p.industries||[]).length === 3;
+const WD = "일월화수목금토";
+let filter = "all", day = null;
+
+function row(p, showNew = true){
+  const n = dl(p);
+  const tag = n === null ? `<span class="tag">상시</span>` :
+    n < 0 ? `<span class="tag">마감</span>` :
+    n === 0 ? `<span class="tag today">오늘 마감</span>` :
+    `<span class="tag${n <= 7 ? " soon" : ""}">D-${n}</span>`;
+  const pills = (showNew && isNew(p) ? `<span class="pill new">새로 올라옴</span>` : "") + (isCom(p) ? `<span class="pill">업종 공통</span>` : "");
+  return `<a class="row" href="${esc(p.file)}">
+    <span class="dd">${tag}<small>${n === null ? "마감일 없음" : md(p)}</small></span>
+    <span><span class="t">${esc(p.title)}</span><span class="meta">${p.brief_one ? `<span class="q">${esc(p.brief_one)}</span>` : ""}${pills}</span></span>
+    <span class="s">${esc((p.meta||{})["지원"])}</span>
+    <span class="go">자세히 보기</span></a>`;
+}
+
+fetch("data-full.json").then(r => r.json()).then(d => {
+  const [c1, c2] = IND_COLOR[ind] || IND_COLOR["제조업"];
+  document.documentElement.style.setProperty("--ind", c1);
+  document.documentElement.style.setProperty("--ind-bg", c2);
+  document.title = `${ind} 지원사업 — GROWTH'HIGH`;
+  title.textContent = `${ind} 지원사업`; subt.textContent = `${ind} 지원사업`;
+
+  const ps = d.programs.filter(p => (p.industries||[]).includes(ind));
+  const ord = (a, b) => (dl(a) ?? 9999) - (dl(b) ?? 9999);
+  const open = ps.filter(p => dl(p) === null || dl(p) >= 0).sort(ord);
+  const pastPs = ps.filter(p => dl(p) !== null && dl(p) < 0).sort((a,b) => dl(b) - dl(a));
+  const news = open.filter(isNew);
+
+  cnt.innerHTML = `접수 중 <b>${open.length}건</b>`;
+  newc.textContent = `${news.length}건`;
+  newlist.innerHTML = news.map(p => row(p, false)).join("") || `<p class="empty">이번 주에 새로 올라온 사업이 없어요.</p>`;
+  allc.textContent = `${open.length}건`;
+  document.querySelector("#past summary").textContent = `지난 사업 ${pastPs.length}건 보기`;
+  pastlist.innerHTML = pastPs.slice(0, 30).map(p => row(p, false)).join("");
+
+  // 2주 마감 막대
+  const cntOn = i => open.filter(p => dl(p) === i).length;
+  const max = Math.max(1, ...Array.from({length:14}, (_, i) => cntOn(i)));
+  days.innerHTML = Array.from({length:14}, (_, i) => {
+    const dt = new Date(T); dt.setDate(T.getDate() + i); const c = cntOn(i);
+    return `<button class="day${c ? " has" : ""}${i === 0 ? " today" : ""}" data-i="${i}" ${c ? "" : "disabled"} aria-pressed="false" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일 마감 ${c}건">
+      <span class="n">${c || ""}</span><span class="bar" style="height:${8 + c / max * 56}px"></span>
+      <span class="dt">${dt.getDate()}</span><span class="wd">${WD[dt.getDay()]}</span></button>`;
+  }).join("");
+
+  const F = {
+    all:  ["전체", () => true],
+    soon: ["마감 임박", p => dl(p) !== null && dl(p) <= 7],
+    new:  ["새로 올라온 사업", isNew],
+    com:  ["업종 공통", isCom],
+    always: ["상시", p => dl(p) === null],
+  };
+  tools.innerHTML = Object.entries(F).map(([k, [lab, f]]) =>
+    `<button class="chip" data-f="${k}" aria-pressed="${k === "all"}">${lab}<b>${open.filter(f).length}</b></button>`).join("")
+    + `<button class="sort" id="sortb">마감 순</button>`;
+
+  let sortNew = false;
+  const BANDS = [["7일 안 마감", n => n !== null && n <= 7], ["2주 안 마감", n => n !== null && n > 7 && n <= 14],
+    ["한 달 안 마감", n => n !== null && n > 14 && n <= 31], ["한 달 이후", n => n !== null && n > 31], ["상시 접수", n => n === null]];
+  function render(){
+    let xs = open.filter(F[filter][1]);
+    if (day !== null) xs = xs.filter(p => dl(p) === day);
+    if (!xs.length){ alllist.innerHTML = `<p class="empty">조건에 맞는 사업이 없어요. 「전체」를 눌러 다시 보세요.</p>`; return; }
+    if (sortNew){ alllist.innerHTML = `<div class="list">${[...xs].sort((a,b) => (+b.id||0) - (+a.id||0)).map(p => row(p)).join("")}</div>`; return; }
+    alllist.innerHTML = BANDS.map(([lab, f]) => { const g = xs.filter(p => f(dl(p)));
+      return g.length ? `<div class="band">${lab}<span>${g.length}건</span></div><div class="list" style="margin-top:0;border-top:0">${g.map(p => row(p)).join("")}</div>` : ""; }).join("");
+  }
+  tools.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "sortb"){ sortNew = !sortNew; b.textContent = sortNew ? "최신 순" : "마감 순"; return render(); }
+    filter = b.dataset.f; day = null;
+    tools.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    days.querySelectorAll(".day").forEach(c => c.setAttribute("aria-pressed", "false"));
+    render();
+  });
+  days.addEventListener("click", e => {
+    const b = e.target.closest(".day.has"); if (!b) return;
+    const i = +b.dataset.i; day = day === i ? null : i; filter = "all";
+    days.querySelectorAll(".day").forEach(c => c.setAttribute("aria-pressed", String(+c.dataset.i === day)));
+    tools.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === "all"));
+    render(); document.getElementById("all").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  });
+  render();
+});
+</script>
+</body>
+</html>
