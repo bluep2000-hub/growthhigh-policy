@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top-row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:36px 0 32px;border-bottom:1px solid var(--bk-line)}
 .hero h1{font-size:64px;font-weight:800;letter-spacing:-.045em;line-height:1}
 .facts{display:flex;flex-wrap:wrap;font-size:16px;color:var(--bk-tx2);padding-bottom:6px}
-.facts span{padding:0 14px;border-left:1px solid var(--bk-line)}
+.facts span{padding:0 14px;border-left:1px solid var(--bk-line);white-space:nowrap}
 .facts span:first-child{padding-left:0;border-left:0}
 .facts b{color:#fff;font-weight:800}
 
@@ -179,6 +179,9 @@ details.past .row{opacity:.7}
 .ft .wrap{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--tx-2)}
 .ft a{text-decoration:underline;text-underline-offset:3px}
 
+@media (max-width:1180px){
+  .top-row{flex-direction:column;align-items:flex-start;gap:16px}
+}
 @media (max-width:1080px){
   .spot{grid-template-columns:1fr 320px;gap:36px}
   .ftit{font-size:30px}
@@ -186,7 +189,6 @@ details.past .row{opacity:.7}
 @media (max-width:860px){
   .wrap{padding:0 20px}
   .topbar{font-size:13px;padding:9px 16px}
-  .gnav{display:none}
   .hd{height:64px}
   .hero{padding-bottom:44px}
   .top-row{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 0 28px}
@@ -197,8 +199,7 @@ details.past .row{opacity:.7}
   .side{display:none}
   .feat{min-height:0}
   .ftit{font-size:26px}
-  .fnum{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:20px}
-  .fnum div{min-width:0}
+  .fnum{gap:12px 28px;margin-top:20px}
   .fnum b{font-size:20px}
   .fact{padding-top:24px}
   .days{padding-top:40px}
@@ -220,6 +221,13 @@ details.past .row{opacity:.7}
   .subscribe{margin-top:64px}
   .subscribe .wrap{grid-template-columns:1fr;gap:32px;padding-top:56px;padding-bottom:56px}
   .subscribe h2{font-size:44px}
+}
+@media (max-width:640px){
+  .gnav{display:none}
+}
+@media (max-width:560px){
+  .fnum{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+  .fnum div{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
