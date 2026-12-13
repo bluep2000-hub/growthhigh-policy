@@ -303,7 +303,7 @@ const IND = {"제조업":["#1246D6","#E8EEFC","#8CAEFF"],"지식서비스업":["
 const q0 = new URLSearchParams(location.search).get("industry");
 const ind = IND[q0] ? q0 : "제조업";
 const T = new Date(); T.setHours(0,0,0,0);
-const BASE = location.protocol === "file:" ? "https://curation.growthhigh.co.kr/" : "";
+const BASE = /^https?:$/.test(location.protocol) ? "" : "https://curation.growthhigh.co.kr/";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* 상시·수시·소진 접수는 날짜 계산에서 뺀다(저장소 규칙). 이미 끝난 것만 지난 사업으로 보낸다 */
 const roll = p => /상시|수시|소진/.test((p.deadline_display || "") + ((p.meta || {})["마감"] || ""));
