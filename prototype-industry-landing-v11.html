@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>지원사업 | GROWTH'HIGH</title>
+<title>그로스하이 큐레이션</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 색: 바탕은 홈페이지(growthhigh.co.kr)와 같은 거의 검정 + 흰 영역. 업종색은 글자·막대·선택 상태에만(면 금지).
@@ -65,7 +65,6 @@ a.ftit:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
 .fnum small{font-size:13px;font-weight:600;color:var(--bk-tx3)}
 .fnum b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:24px;font-weight:800;letter-spacing:-.035em;color:var(--ind-hi)}
 .fnum b.soon{color:#FFB066}.fnum b.today{color:#FF8A7A}
-.fnote{font-size:15px;color:var(--bk-tx2);margin-top:18px;max-width:40em;min-height:1.55em}
 .fact{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:28px}
 .go{font-size:15px;font-weight:700;padding:12px 20px;border-radius:12px;background:#fff;color:var(--ink);transition:transform .16s var(--ease),background .15s}
 .go:hover{background:rgba(255,255,255,.86)}.go:active{transform:scale(.97)}
@@ -149,7 +148,6 @@ a.ftit:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
 .dd small{font-size:13px;color:var(--tx-3);font-weight:600}
 .t{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
-.q{font-size:14px;color:var(--tx-2);margin-right:4px}
 .pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--tx-2);white-space:nowrap}
 .pill.new{background:var(--ind);color:#fff}
 .s{font-size:14px;color:var(--tx-2)}
@@ -201,7 +199,6 @@ details.past .row{opacity:.7}
   .ftit{font-size:26px}
   .fnum{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:20px}
   .fnum div{min-width:0}
-  .fnote{min-height:3.1em}
   .fnum b{font-size:20px}
   .fact{padding-top:24px}
   .days{padding-top:40px}
@@ -238,7 +235,7 @@ details.past .row{opacity:.7}
       </nav>
       <a class="sub" href="#subscribe">구독하기</a>
     </header>
-    <div class="top-row"><h1 id="title">지원사업</h1><p class="facts" id="facts"></p></div>
+    <div class="top-row"><h1 id="title">그로스하이 큐레이션</h1><p class="facts" id="facts"></p></div>
 
     <div class="spot" id="spot">
       <div class="feat" id="feat">
@@ -247,7 +244,6 @@ details.past .row{opacity:.7}
           <div class="ftag" id="ftag"></div>
           <a class="ftit" id="ftit" href="#"></a>
           <div class="fnum" id="fnum"></div>
-          <p class="fnote" id="fnote"></p>
         </div>
         <div class="fact">
           <a class="go" id="fgo" href="#">한 장 요약 보기</a>
@@ -281,7 +277,7 @@ details.past .row{opacity:.7}
 </main>
 
 <section class="subscribe" id="subscribe"><div class="wrap">
-  <div><h2 id="subt">지원사업</h2></div>
+  <div><h2 id="subt">그로스하이 큐레이션</h2></div>
   <form class="subform" onsubmit="return false">
     <label for="em">매주 일요일에 받을 이메일</label>
     <div class="f"><input id="em" type="email" placeholder="이메일 주소"><button type="submit">구독하기</button></div>
@@ -316,20 +312,20 @@ const row = (p, showNew = true) => { const n = dl(p), [t, k] = dday(n);
   const pills = (showNew && isNew(p) ? `<span class="pill new">새로 올라옴</span>` : "") + (isCom(p) ? `<span class="pill">업종 공통</span>` : "");
   return `<a class="row" href="${esc(p.file)}">
     <span class="dd"><span class="num ${k}">${t}</span><small>${n === null ? "마감일 없음" : md(p)}</small></span>
-    <span><span class="t">${esc(p.title)}</span><span class="meta">${p.brief_one ? `<span class="q">${esc(p.brief_one)}</span>` : ""}${pills}</span></span>
+    <span><span class="t">${esc(p.title)}</span>${pills ? `<span class="meta">${pills}</span>` : ""}</span>
     <span class="s">${M(p,"지원") ? `<em>지원</em>${M(p,"지원")}` : ""}</span><span class="rgo">자세히 보기</span></a>`; };
 
 fetch("data-full.json").then(r => r.json()).then(d => {
   const [c1, c2, c3] = IND[ind], root = document.documentElement.style;
   root.setProperty("--ind", c1); root.setProperty("--ind-bg", c2); root.setProperty("--ind-hi", c3);
-  document.title = `${ind} 지원사업 | GROWTH'HIGH`;
-  title.textContent = subt.textContent = `${ind} 지원사업`;
+  document.title = `그로스하이 큐레이션 | ${ind}`;
+  title.textContent = subt.textContent = "그로스하이 큐레이션";
 
   const ps = d.programs.filter(p => (p.industries||[]).includes(ind));
   const open = ps.filter(p => dl(p) === null || dl(p) >= 0).sort((a, b) => (dl(a) ?? 9999) - (dl(b) ?? 9999));
   const pastPs = ps.filter(p => dl(p) !== null && dl(p) < 0).sort((a, b) => dl(b) - dl(a));
   const news = open.filter(isNew);
-  facts.innerHTML = `<span>접수 중 <b>${open.length}건</b></span><span>이번 주 새로 <b>${news.length}건</b></span><span>매주 일요일 갱신</span>`;
+  facts.innerHTML = `<span><b>${ind}</b></span><span>접수 중 <b>${open.length}건</b></span><span>이번 주 새로 <b>${news.length}건</b></span><span>매주 일요일 갱신</span>`;
 
   /* 새 사업 한 건씩 (없는 주에는 곧 마감 6건) */
   const S = news.length ? news : open.filter(p => dl(p) !== null).slice(0, 6);
@@ -347,7 +343,6 @@ fetch("data-full.json").then(r => r.json()).then(d => {
       ftit.textContent = p.title; ftit.href = fgo.href = p.file;
       fnum.innerHTML = [["규모", M(p,"규모"), ""], ["지원", M(p,"지원"), ""], ["마감", n === null ? "상시" : `${t} · ${md(p)}`, k]]
         .filter(x => x[1]).map(([a, b, c]) => `<div><small>${a}</small><b class="${c}">${b}</b></div>`).join("");
-      fnote.textContent = p.brief_one || "";
       feat.classList.remove("out");
     };
     if (first || reduce) fill(); else { feat.classList.add("out"); setTimeout(fill, 200); }
