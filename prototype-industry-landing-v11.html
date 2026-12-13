@@ -93,74 +93,61 @@ a.ftit:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
 .qi.on .qb::after{content:"";position:absolute;inset:-1px 0 0;background:var(--ind-hi);transform-origin:left;transform:scaleX(0);animation:fill 6s linear forwards}
 .qi.done .qb::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28)}
 
-/* 앞으로 2주 마감 날짜 띠 */
-.days{padding-top:40px}
-.days-h{display:flex;align-items:baseline;gap:10px}
-.days-h h2{font-size:24px;font-weight:800;letter-spacing:-.035em}
-.days-h span{font-size:16px;font-weight:700;color:var(--tx-3)}
-.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:18px}
-.dc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 12px;border-radius:12px;border:1px solid var(--line);transition:background .15s,border-color .15s}
-.dc small{font-size:12px;font-weight:700;color:var(--tx-3)}
-.dc .dn{font-size:20px;font-weight:800;letter-spacing:-.03em}
-.dc .dk{font-size:12px;font-weight:700;color:var(--tx-3);height:18px}
-.dc.has{border-color:var(--line-2)}
-.dc.has .dk{color:var(--ind)}
-.dc.has:hover{border-color:var(--ind)}
-.dc:disabled{cursor:default}
-.dc:disabled .dn{color:var(--tx-3)}
-.dc.sun small,.dc.sun .dn{color:var(--no)}
-.dc.today{border-color:var(--ink)}
-.dc.today .dn,.dc.today small{color:var(--ink)}
-.dc[aria-pressed="true"]{background:var(--ind);border-color:var(--ind)}
-.dc[aria-pressed="true"] *{color:#fff!important}
-
 /* 배너 자리 */
-.slot{margin-top:72px;border-radius:16px;background:var(--paper);border:1px dashed var(--line-2);height:150px;
+.slot{margin:28px 0;border-radius:16px;background:var(--paper);border:1px dashed var(--line-2);height:150px;
   display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--tx-3)}
 
-/* 전체 사업 */
-.all{padding-top:72px}
-.all-h{display:flex;align-items:baseline;gap:12px}
+/* 접수 중인 사업: 지원 종류로 고르고, 줄마다 마감·사업·지원·규모 */
+.all{padding-top:64px}
+.all-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
 .all-h h2{font-size:40px;font-weight:800;letter-spacing:-.045em}
 .all-h span{font-size:20px;font-weight:700;color:var(--tx-3)}
-.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:3;background:#fff;
-  padding:14px 0;margin-top:20px;border-bottom:1px solid var(--line)}
-.chip{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--tx-2);transition:background .15s}
-.chip b{font-weight:800;color:var(--ink);margin-left:5px}
-.chip:hover{background:var(--paper)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip[aria-pressed="true"] b{color:#fff}
-.chip.day{background:var(--ind);border-color:var(--ind);color:#fff}
-.sort{margin-left:auto;font-size:14px;font-weight:700;color:var(--tx-2);padding:7px 12px;border-radius:12px;border:1px solid var(--line)}
-.sort:hover{background:var(--paper)}
-
-.grp{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:36px}
-.grp-h{position:sticky;top:84px;align-self:start;padding-top:20px}
-.grp-h h3{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
-.grp-h h3.soon{color:var(--run)}
-.grp-h p{font-size:15px;font-weight:600;color:var(--tx-3);margin-top:4px}
-.rows{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:84px 1fr 200px 84px;gap:20px;align-items:center;padding:20px 14px;border-bottom:1px solid var(--line);transition:background .15s}
+.tools{position:sticky;top:0;z-index:3;background:#fff;margin-top:20px}
+.tabs-row{display:flex;border-bottom:1px solid var(--line-2)}
+.tabs{display:flex;gap:28px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0 2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font-size:18px;font-weight:700;letter-spacing:-.025em;color:var(--tx-3);padding:16px 0 14px;white-space:nowrap;transition:color .15s}
+.tab b{font-size:14px;font-weight:700;margin-left:5px}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.tab[aria-pressed="true"] b{color:var(--ind)}
+.tab:focus-visible{outline-offset:-2px}
+.sort{margin-left:auto;align-self:center;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--paper)}
+.sort button{font-size:13px;font-weight:700;color:var(--tx-2);padding:6px 12px;border-radius:9px}
+.sort button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-2)}
+.cols,.row{display:grid;grid-template-columns:128px minmax(0,1fr) auto 20px;gap:28px;padding-left:14px;padding-right:14px}
+.cols{font-size:13px;font-weight:700;color:var(--tx-3);padding-top:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.rk{display:grid;grid-template-columns:220px 150px;gap:28px;align-items:center}
+.row{align-items:center;padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line);transition:background .15s}
 .row:hover{background:var(--paper)}
-.dd{display:flex;flex-direction:column;gap:3px}
-.num{font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1}
-.num.soon{color:var(--run)}.num.today{color:var(--no)}
-.dd small{font-size:13px;color:var(--tx-3);font-weight:600}
-.t{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
-.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.dd{display:flex;flex-direction:column;gap:4px}
+.num{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.num.soon{color:var(--run)}.num.today{color:var(--no)}.num.past{color:var(--tx-3)}
+.dd small{font-size:13px;color:var(--tx-3);font-weight:600;line-height:1.35}
+.main{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.tg{display:flex;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--tx-3);line-height:1.3}
+.tg span{padding:0 9px;border-left:1px solid var(--line-2)}
+.tg span:first-child{padding-left:0;border-left:0}
+.t{font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.4}
+.row:hover .t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--tx-2);white-space:nowrap}
 .pill.new{background:var(--ind);color:#fff}
-.s{font-size:14px;color:var(--tx-2)}
-.s em{font-style:normal;font-size:12px;font-weight:700;color:var(--tx-3);margin-right:6px}
-.rgo{justify-self:end;font-size:14px;font-weight:700;color:var(--ind)}
-.empty{padding:48px 0;color:var(--tx-2);font-size:16px}
+.s{font-size:15px;font-weight:600;color:var(--ink);line-height:1.45;min-width:0}
+.s.k{font-weight:500;color:var(--tx-2)}
+.s em{display:none;font-style:normal;font-size:12px;font-weight:700;color:var(--tx-3);margin-right:6px}
+.ch{width:20px;height:20px;color:var(--line-2);transition:transform .16s var(--ease),color .15s}
+.row:hover .ch{color:var(--ind);transform:translateX(3px)}
 
-details.past{margin-top:56px;border-top:1px solid var(--line)}
+details.past{margin-top:48px;border-top:1px solid var(--line)}
 details.past summary{cursor:pointer;padding:20px 0;font-size:16px;font-weight:700;color:var(--tx-2);list-style:none}
 details.past summary::-webkit-details-marker{display:none}
 details.past summary::before{content:"+";display:inline-block;width:20px;color:var(--tx-3)}
 details.past[open] summary::before{content:"−"}
-details.past .row{opacity:.7}
+details.past .rows{border-top:1px solid var(--line)}
+details.past .t{color:var(--tx-2)}
+.more-past{margin:20px 0 0;font-size:14px;font-weight:700;color:var(--tx-2);padding:9px 14px;border-radius:12px;border:1px solid var(--line-2)}
+.more-past:hover{background:var(--paper)}
 
 /* 바닥: 첫 화면과 같은 검정으로 닫기 */
 .subscribe{background:var(--bk);color:#fff;margin-top:96px}
@@ -185,6 +172,11 @@ details.past .row{opacity:.7}
 @media (max-width:1080px){
   .spot{grid-template-columns:1fr 320px;gap:36px}
   .ftit{font-size:30px}
+  .cols{display:none}
+  .tools{border-bottom:0}
+  .row{grid-template-columns:112px minmax(0,1fr) 210px 20px;gap:20px}
+  .rk{grid-template-columns:1fr;gap:3px}
+  .s em{display:inline}
 }
 @media (max-width:860px){
   .wrap{padding:0 20px}
@@ -202,22 +194,21 @@ details.past .row{opacity:.7}
   .fnum{gap:12px 28px;margin-top:20px}
   .fnum b{font-size:20px}
   .fact{padding-top:24px}
-  .days{padding-top:40px}
-  .days-h h2{font-size:21px}
-  .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 6px}
-  .slot{margin-top:40px;height:110px}
-  .all{padding-top:56px}
+  .slot{height:110px;margin:20px 0}
+  .all{padding-top:44px}
   .all-h h2{font-size:30px}
-  .tools{flex-wrap:nowrap;overflow-x:auto;margin:16px -20px 0;padding:12px 20px}
-  .chip,.sort{flex:none}
-  .grp{grid-template-columns:1fr;gap:0;padding-top:28px}
-  .grp-h{position:static;padding:0 0 12px;display:flex;align-items:baseline;gap:8px}
-  .grp-h h3{font-size:21px}
-  .grp-h p{margin:0}
-  .row{grid-template-columns:64px 1fr;gap:4px 14px;padding:16px 4px;align-items:start}
-  .row .s{grid-column:2}
-  .row .rgo{display:none}
-  .num{font-size:21px}
+  .all-h span{font-size:17px}
+  .tools{margin:12px -20px 0}
+  .tabs{gap:22px;padding:0 20px}
+  .tab{font-size:16px;padding:12px 0 11px}
+  .row{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 2px}
+  .dd{flex-direction:row;align-items:baseline;gap:8px}
+  .num{font-size:19px}
+  .t{font-size:17px}
+  .rk{display:flex;flex-wrap:wrap;gap:2px 16px}
+  .s{font-size:14px}
+  .ch{display:none}
+  details.past{margin-top:36px}
   .subscribe{margin-top:64px}
   .subscribe .wrap{grid-template-columns:1fr;gap:32px;padding-top:56px;padding-bottom:56px}
   .subscribe h2{font-size:44px}
@@ -268,20 +259,18 @@ details.past .row{opacity:.7}
 </section>
 
 <main class="wrap">
-  <section class="days">
-    <div class="days-h"><h2>앞으로 2주 마감</h2><span id="daysc"></span></div>
-    <div class="strip" id="strip"></div>
-  </section>
-
   <section class="all" id="all">
-    <div class="all-h"><h2>전체 사업</h2><span id="allc"></span></div>
-    <div class="tools" id="tools"></div>
-    <div id="alllist"></div>
+    <div class="all-h"><h2>접수 중인 사업</h2><span id="allc"></span><div class="sort" id="sort" role="group" aria-label="순서"><button data-s="0">마감 순</button><button data-s="1">최신 순</button></div></div>
+    <div class="tools">
+      <div class="tabs-row">
+        <div class="tabs" id="tabs" role="group" aria-label="지원 종류"></div>
+      </div>
+      <div class="cols" aria-hidden="true"><span>마감</span><span>사업</span><span class="rk"><span>지원</span><span>규모</span></span><span></span></div>
+    </div>
+    <div class="rows" id="alllist"></div>
   </section>
 
-  <div class="slot">배너 자리 (툴킷)</div>
-
-  <details class="past" id="past"><summary></summary><div class="rows" id="pastlist" style="border-top:0"></div></details>
+  <details class="past" id="past"><summary></summary><div class="rows" id="pastlist"></div></details>
 </main>
 
 <section class="subscribe" id="subscribe"><div class="wrap">
@@ -305,23 +294,28 @@ const q0 = new URLSearchParams(location.search).get("industry");
 const ind = IND[q0] ? q0 : "제조업";
 const T = new Date(); T.setHours(0,0,0,0);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const dl = p => p.deadline_iso ? Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5) : null;
+/* 상시·수시·소진 접수는 날짜 계산에서 뺀다(저장소 규칙). 이미 끝난 것만 지난 사업으로 보낸다 */
+const roll = p => /상시|수시|소진/.test((p.deadline_display || "") + ((p.meta || {})["마감"] || ""));
+const dl = p => { if (!p.deadline_iso) return null;
+  const n = Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5); return n >= 0 && roll(p) ? null : n; };
 const md = p => { const d = new Date(p.deadline_iso.slice(0,10)); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`; };
 const isNew = p => /^\d+$/.test(p.id) && +p.id >= NEW_FROM;
 const isCom = p => (p.industries||[]).length === 3;
 const M = (p, k) => esc((p.meta||{})[k]);
-const WD = "일월화수목금토";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let filter = "all", day = null, sortNew = false;
+let type = "all", sortNew = false;
 
-const dday = n => n === null ? ["상시",""] : n < 0 ? ["마감",""] : n === 0 ? ["오늘","today"] : [`D-${n}`, n <= 7 ? "soon" : ""];
+const dday = n => n === null ? ["상시",""] : n < 0 ? ["마감","past"] : n === 0 ? ["D-DAY","today"] : [`D-${n}`, n <= 7 ? "soon" : ""];
+const CH = `<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
 
-const row = (p, showNew = true) => { const n = dl(p), [t, k] = dday(n);
+/* 한 줄: 마감(D-n + 공고에 적힌 마감 글) · 기관·분야 + 사업명 · 지원 · 규모 */
+const row = (p, showNew = true) => { const n = dl(p), [t, k] = dday(n), tg = p.tags || [], due = M(p,"마감");
+  const tags = [tg[2], tg[0]].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
   const pills = (showNew && isNew(p) ? `<span class="pill new">새로 올라옴</span>` : "") + (isCom(p) ? `<span class="pill">업종 공통</span>` : "");
   return `<a class="row" href="${esc(p.file)}">
-    <span class="dd"><span class="num ${k}">${t}</span><small>${n === null ? "마감일 없음" : md(p)}</small></span>
-    <span><span class="t">${esc(p.title)}</span>${pills ? `<span class="meta">${pills}</span>` : ""}</span>
-    <span class="s">${M(p,"지원") ? `<em>지원</em>${M(p,"지원")}` : ""}</span><span class="rgo">자세히 보기</span></a>`; };
+    <span class="dd"><span class="num ${k}">${t}</span>${due && due !== t ? `<small>${due}</small>` : ""}</span>
+    <span class="main">${tags || pills ? `<span class="top">${tags ? `<span class="tg">${tags}</span>` : ""}${pills}</span>` : ""}<span class="t">${esc(p.title)}</span></span>
+    <span class="rk"><span class="s">${M(p,"지원") ? `<em>지원</em>${M(p,"지원")}` : ""}</span><span class="s k">${M(p,"규모") ? `<em>규모</em>${M(p,"규모")}` : ""}</span></span>${CH}</a>`; };
 
 fetch("data-full.json").then(r => r.json()).then(d => {
   const [c1, c2, c3] = IND[ind], root = document.documentElement.style;
@@ -338,7 +332,7 @@ fetch("data-full.json").then(r => r.json()).then(d => {
   /* 새 사업 한 건씩 (없는 주에는 곧 마감 6건) */
   const S = news.length ? news : open.filter(p => dl(p) !== null).slice(0, 6);
   sh.textContent = news.length ? "이번 주 새로 올라온 사업" : "곧 마감하는 사업";
-  allgo.textContent = `전체 사업 ${open.length}건 보기`;
+  allgo.textContent = `접수 중인 사업 ${open.length}건 보기`;
   queue.innerHTML = S.map((p, i) => { const [t] = dday(dl(p));
     return `<li class="qi"><button data-i="${i}"><span class="qt">${esc(p.title)}</span><span class="qd">${t}</span><span class="qb"></span></button></li>`; }).join("");
   let cur = -1, userPaused = reduce, hover = false, kbd = false;
@@ -375,62 +369,35 @@ fetch("data-full.json").then(r => r.json()).then(d => {
   if (S.length < 2) [prev, next, pause, cnt].forEach(x => x.hidden = true), userPaused = true;
   show(0); sync();
 
-  /* 앞으로 2주 마감 날짜 띠 */
-  const in14 = open.filter(p => dl(p) !== null && dl(p) <= 13);
-  daysc.textContent = `${in14.length}건`;
-  strip.innerHTML = Array.from({length: 14}, (_, n) => {
-    const dt = new Date(T); dt.setDate(T.getDate() + n);
-    const c = open.filter(p => dl(p) === n).length;
-    return `<button class="dc ${c ? "has" : ""} ${n === 0 ? "today" : ""} ${dt.getDay() === 0 ? "sun" : ""}" data-n="${n}" ${c ? "" : "disabled"}
-      aria-pressed="false" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일 마감 ${c}건"><small>${n === 0 ? "오늘" : WD[dt.getDay()]}</small><span class="dn">${dt.getDate()}</span><span class="dk">${c ? c + "건" : ""}</span></button>`; }).join("");
-  strip.addEventListener("click", e => {
-    const b = e.target.closest(".dc"); if (!b) return;
-    day = day === +b.dataset.n ? null : +b.dataset.n; filter = "all";
-    strip.querySelectorAll(".dc").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === day));
-    renderTools(); render();
-    if (day !== null) document.getElementById("all").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
-  });
-
-  /* 전체 사업 */
+  /* 접수 중인 사업 */  /* 전체 사업 */
   allc.textContent = `${open.length}건`;
   document.querySelector("#past summary").textContent = `지난 사업 ${pastPs.length}건 보기`;
   let pastN = 0;
   const morePast = () => { pastlist.querySelector(".more-past")?.remove(); pastN += 30;
     pastlist.insertAdjacentHTML("beforeend", pastPs.slice(pastN - 30, pastN).map(p => row(p, false)).join("")
-      + (pastN < pastPs.length ? `<button class="sort more-past" style="margin:20px 0 0">지난 사업 더 보기 (${pastPs.length - pastN}건 남음)</button>` : "")); };
+      + (pastN < pastPs.length ? `<button class="more-past">지난 사업 더 보기 (${pastPs.length - pastN}건 남음)</button>` : "")); };
   pastlist.addEventListener("click", e => { if (e.target.closest(".more-past")) morePast(); });
   morePast();
 
-  const F = {all:["전체", () => true], soon:["마감 임박", p => dl(p) !== null && dl(p) <= 7], new:["새로 올라온 사업", isNew],
-    com:["업종 공통", isCom], always:["상시", p => dl(p) === null]};
-  function renderTools(){
-    let dayChip = "";
-    if (day !== null){ const dt = new Date(T); dt.setDate(T.getDate() + day);
-      dayChip = `<button class="chip day" data-f="clearday">${dt.getMonth()+1}.${dt.getDate()} 마감만 보는 중 · 해제</button>`; }
-    tools.innerHTML = dayChip + Object.entries(F).map(([k, [lab, f]]) =>
-      `<button class="chip" data-f="${k}" aria-pressed="${day === null && k === filter}">${lab}<b>${open.filter(f).length}</b></button>`).join("")
-      + `<button class="sort" id="sortb">${sortNew ? "최신 순" : "마감 순"}</button>`;
-  }
-  const BANDS = [["7일 안 마감", n => n !== null && n <= 7, "soon"], ["2주 안 마감", n => n !== null && n > 7 && n <= 14],
-    ["한 달 안 마감", n => n !== null && n > 14 && n <= 31], ["한 달 이후", n => n !== null && n > 31], ["상시 접수", n => n === null]];
-  const grp = (lab, xs, k = "") => `<div class="grp"><div class="grp-h"><h3 class="${k}">${lab}</h3><p>${xs.length}건</p></div>
-    <div class="rows">${xs.map(p => row(p)).join("")}</div></div>`;
+  /* 지원 종류 탭: 데이터의 종류 순서 그대로, 이 업종에 있는 것만 */
+  const has = t => p => (p.types||[]).includes(t);
+  const TY = d.filters.types.filter(t => open.some(has(t)));
+  tabs.innerHTML = [["all", "전체", open.length], ...TY.map(t => [t, t, open.filter(has(t)).length])]
+    .map(([k, lab, c]) => `<button class="tab" data-t="${esc(k)}">${esc(lab)}<b>${c}</b></button>`).join("");
+  const SLOT = `<div class="slot">배너 자리 (툴킷)</div>`;
   function render(){
-    let xs = open.filter(F[filter][1]);
-    if (day !== null) xs = xs.filter(p => dl(p) === day);
-    allc.textContent = xs.length === open.length ? `${open.length}건` : `${xs.length}건 / ${open.length}건`;
-    if (!xs.length) return alllist.innerHTML = `<p class="empty">조건에 맞는 사업이 없어요. 「전체」를 눌러 다시 보세요.</p>`;
-    alllist.innerHTML = sortNew ? grp("최신 순", [...xs].sort((a, b) => (+b.id||0) - (+a.id||0)))
-      : BANDS.map(([lab, f, k]) => { const g = xs.filter(p => f(dl(p))); return g.length ? grp(lab, g, k) : ""; }).join("");
+    tabs.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === type));
+    sort.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!+b.dataset.s === sortNew));
+    let xs = type === "all" ? open : open.filter(has(type));
+    if (sortNew) xs = [...xs].sort((a, b) => (+b.id||0) - (+a.id||0));
+    const h = xs.map(p => row(p));
+    /* 배너는 열 번째 줄 뒤. 줄이 적으면 목록 끝 */
+    if (h.length > 12) h.splice(10, 0, SLOT); else h.push(SLOT);
+    alllist.innerHTML = h.join("");
   }
-  tools.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "sortb") sortNew = !sortNew;
-    else if (b.dataset.f === "clearday"){ day = null; strip.querySelectorAll(".dc").forEach(x => x.setAttribute("aria-pressed", "false")); }
-    else { filter = b.dataset.f; day = null; strip.querySelectorAll(".dc").forEach(x => x.setAttribute("aria-pressed", "false")); }
-    renderTools(); render();
-  });
-  renderTools(); render();
+  tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { type = b.dataset.t; render(); } });
+  sort.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { sortNew = !!+b.dataset.s; render(); } });
+  render();
 });
 </script>
 </body>
