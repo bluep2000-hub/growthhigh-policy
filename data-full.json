@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated_at": "2026-12-06T18:00:00+09:00",
+ "updated_at": "2026-12-13T18:00:00+09:00",
  "filters": {
   "industries": [
    "제조업",
@@ -17496,6 +17496,408 @@
    "types": [
     "경영/기타"
    ]
+  },
+  {
+   "id": "610",
+   "file": "610-sogongin-online-mall-deal-add.html",
+   "title": "2026년 소상공인 온라인쇼핑몰 판매지원사업 참여기업 추가 모집",
+   "summary": "소상공인 150개사 내외에 G마켓·롯데온 등 5개 온라인쇼핑몰 1대1 매칭 단독딜 구좌 노출 지원(국비 1,800,000원).",
+   "tags": [
+    "판로",
+    "온라인쇼핑몰",
+    "소상공인"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "단독딜 노출(국비 1,800,000원)",
+    "규모": "150개사 내외",
+    "마감": "12.18(금)18시"
+   },
+   "brief_one": "희망 쇼핑몰 입점·상품등록 완료 상태 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128295",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "611",
+   "file": "611-kfashion-coterie-newyork-2027.html",
+   "title": "2027 상반기 글로벌 패션 전시회 참가 지원 모집 공고",
+   "summary": "수출실적 연 1만 불 이상 국내 패션 브랜드 6개사 내외에 2027 F/W 뉴욕 코트리 르돔 공동부스 참가 지원(기업 부담 20%).",
+   "tags": [
+    "수출",
+    "해외전시회",
+    "패션"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-18T11:00:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "뉴욕 코트리 공동부스(기업 부담 20%)",
+    "규모": "6개사 내외",
+    "마감": "12.18(금)11시"
+   },
+   "brief_one": "최근 3개년 중 연간 수출 실적 1만 불 이상 브랜드",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128297",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "612",
+   "file": "612-dubai-vitashow-healthfood-2027.html",
+   "title": "2027 두바이 전역 건강기능식품 및 영양·기능성 식품 시장 판로 개척 수출컨소시엄(전시회) 한국관 참가사 모집",
+   "summary": "건강기능식품·영양·기능성 식품 중소기업 10개사에 2027 두바이 비타쇼 한국관 부스·장치비 9sqm의 70%, 해상운송 1cbm 100%, 통역비 50% 지원.",
+   "tags": [
+    "수출",
+    "해외전시회",
+    "건강기능식품"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "deadline_display": "2026.12.18",
+   "meta": {
+    "지원": "부스 70%·운송 100%·통역 50%",
+    "규모": "10개사 모집",
+    "마감": "12.18(금)18시"
+   },
+   "brief_one": "마감 전 참가신청금 4,000,000원 입금 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128281",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "613",
+   "file": "613-quantum-grand-manufacturing-2027.html",
+   "title": "2027년도 국산양자컴퓨터 그랜드 제조 챌린지 신규과제 공모",
+   "summary": "본사가 국내에 소재한 기업이 주관하는 풀스택 양자컴퓨터 완제품 개발에 2단계 과제당 정부출연금 최대 648.75억원 지원.",
+   "tags": [
+    "R&D",
+    "양자컴퓨팅",
+    "한국연구재단"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2026-12-28T12:00:00+09:00",
+   "deadline_display": "2026.12.28",
+   "meta": {
+    "지원": "과제당 최대 648.75억원",
+    "규모": "1단계 5개 내외",
+    "마감": "12.28(월)12시"
+   },
+   "brief_one": "본사 국내 소재 기업 주관 필수, 2단계는 2개 내외",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128285",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "614",
+   "file": "614-seoul-growth-center-2027.html",
+   "title": "2027년도 서울창업성장센터 신규 입주기업 모집",
+   "summary": "창업 7년 미만 기술 스타트업 대상 KIST 내 서울창업성장센터 입주공간 임대료 무상(24개월)·사업화 최대 1천만원·기술이전 R&D 연계 지원(최대 4년).",
+   "tags": [
+    "창업",
+    "입주공간",
+    "서울 성북구"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-31T18:00:00+09:00",
+   "deadline_display": "2026.12.31",
+   "meta": {
+    "지원": "임대료 무상·사업화",
+    "규모": "선정 수 미정",
+    "마감": "12.31(목)18시"
+   },
+   "brief_one": "입주 후 1개월 내 본점·연구전담 지점 센터 이전 필수",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179969",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "615",
+   "file": "615-rda-agri-tech-rnd-2027.html",
+   "title": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모",
+   "summary": "대학·연구기관·기업 등 연구개발기관 대상 농업과학기술 14개 사업 78과제에 총 2,004억원 이내 연구개발비 지원.",
+   "tags": [
+    "R&D",
+    "농업과학기술",
+    "농촌진흥청"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-05T18:00:00+09:00",
+   "deadline_display": "2027.01.05",
+   "meta": {
+    "지원": "총 2,004억원 이내",
+    "규모": "14개 사업 78과제",
+    "마감": "1.5(화)18시"
+   },
+   "brief_one": "RFP별 자격 확인, 내외부 과제는 한 쌍 응모",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128292",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "616",
+   "file": "616-ax-demo-valley-gwangju-2027.html",
+   "title": "2027년 AX실증밸리조성(R&D) 사업 신규지원 대상과제 공고",
+   "summary": "전남광주통합특별시 실증 컨소시엄 대상 도시·생활혁신 AX·자율주행 모빌리티 AX 9개 과제에 과제당 최대 64.8억원 지원.",
+   "tags": [
+    "R&D",
+    "인공지능 실증",
+    "전남광주통합특별시"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-06T17:00:00+09:00",
+   "deadline_display": "2027.01.06",
+   "meta": {
+    "지원": "과제당 최대 64.8억원",
+    "규모": "9개 과제",
+    "마감": "1.6(수)17시"
+   },
+   "brief_one": "전남광주통합특별시 실증·지역 배정 50% 이상 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128296",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "617",
+   "file": "617-kau-bi-tenant-2027.html",
+   "title": "한국항공대학교 창업보육센터 신규 입주기업 모집",
+   "summary": "예비창업자·창업 5년 이내 기업 대상 한국항공대학교 창업보육센터 보육실(9~20평, 6개사) 입주, 3년 계약·회의실·교육·네트워킹 지원.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "경기 고양"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "deadline_display": "2026.12.20",
+   "meta": {
+    "지원": "보육실·교육·네트워킹",
+    "규모": "6개사",
+    "마감": "12.20(일)23:59"
+   },
+   "brief_one": "입주 1개월 내 항공대 BI로 본점 이전 등록 필수",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179983",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "618",
+   "file": "618-kotra-overseas-logistics-center-2027.html",
+   "title": "2027 해외공동물류센터 사업 참가기업 모집",
+   "summary": "수출 중(예정 포함)인 중소·중견기업에 KOTRA 해외공동물류센터 풀필먼트·수출마케팅 지원(무역관별 최대 1,300만원, 최대 3개 무역관).",
+   "tags": [
+    "수출",
+    "해외물류",
+    "KOTRA"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "deadline_display": "2026.12.20",
+   "meta": {
+    "지원": "무역관별 최대 1,300만원",
+    "규모": "선정 수 미정",
+    "마감": "12.20(일)"
+   },
+   "brief_one": "참가비 매칭 필수(중소 30%·중견 50%)",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128352",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "619",
+   "file": "619-canneseries-overseas-2027.html",
+   "title": "2027년 칸 시리즈 연계 방송콘텐츠 해외유통 지원 사업",
+   "summary": "국내 드라마 6편 이내를 뽑아 칸 시리즈 현지 극장상영(Screening)·Industry Club 네트워킹(K-Biz Lounge)과 운임·숙박비 지원.",
+   "tags": [
+    "방송콘텐츠",
+    "해외유통",
+    "방미통위·KCA"
+   ],
+   "industries": [
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-28T14:00:00+09:00",
+   "deadline_display": "2026.12.28",
+   "meta": {
+    "지원": "현지 상영·운임·숙박",
+    "규모": "6편 이내",
+    "마감": "12.28(월)14시"
+   },
+   "brief_one": "해외 판매 저작권 보유 필수·동일 작품 복수 지원 불가",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128333",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "620",
+   "file": "620-sme-export-integrated-2027.html",
+   "title": "2027년 중소기업 수출지원사업 통합공고",
+   "summary": "중소기업·창업기업·소상공인 대상 수출기반바우처·수출성장패키지·글로벌 스케일업 500 등 2027년 수출지원사업 안내(정부지원 총 사업비의 40∼80%).",
+   "tags": [
+    "수출",
+    "수출바우처",
+    "중소벤처기업부"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": null,
+   "deadline_display": "상시(세부사업별 상이)",
+   "meta": {
+    "지원": "사업비 40∼80%",
+    "규모": "세부사업별 상이",
+    "마감": "상시"
+   },
+   "brief_one": "신청자격·지원기준은 세부사업 개별 공고 확인 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128349",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "621",
+   "file": "621-robot-manufacturing-innovation-2027.html",
+   "title": "2027년 로봇활용 제조혁신 지원사업",
+   "summary": "제조 중소·중견기업과 로봇 SI기업 컨소시엄 191개 내외 대상 로봇자동화시스템 도입·엔지니어링·안전 컨설팅 패키지 지원(총 사업비 50%, 최대 2.5억원).",
+   "tags": [
+    "스마트제조",
+    "제조로봇 도입",
+    "한국로봇산업진흥원"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-21T17:00:00+09:00",
+   "deadline_display": "2027.01.21",
+   "meta": {
+    "지원": "사업비 50%(최대 2.5억원)",
+    "규모": "191개 내외",
+    "마감": "01.21(목)17시"
+   },
+   "brief_one": "공급기업 Pool 등록 로봇 SI기업과 컨소시엄 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128358",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "622",
+   "file": "622-manufacturing-process-automation-2027.html",
+   "title": "2027년 제조기반기업 공정자동화 구축 지원사업",
+   "summary": "제조 중소기업과 자동화솔루션 공급기업 컨소시엄 127개 내외 대상 자동화 설비 신규 구축·기존 설비 고도화 지원(총 사업비 50% 이내, 최대 9.5천만원).",
+   "tags": [
+    "스마트제조",
+    "공정자동화",
+    "국가뿌리산업진흥센터"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-21T17:00:00+09:00",
+   "deadline_display": "2027.01.21",
+   "meta": {
+    "지원": "사업비 50%(최대 9.5천만원)",
+    "규모": "127개 내외",
+    "마감": "01.21(목)17시"
+   },
+   "brief_one": "민간부담금이 정부지원금 이상인 과제만 신청 가능",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128359",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "623",
+   "file": "623-ktalpha-gachi-broadcast-2027.html",
+   "title": "KT알파 쇼핑과 함께하는 ‘가치&같이’ 방송 참여기업 모집",
+   "summary": "홈쇼핑 판매 상품을 생산하는 (예비)사회적기업 5개소 이내를 뽑아 KT알파 쇼핑 ‘가치&같이’ 방송 최소 1회 송출·판매수수료 우대 지원(2027년 내).",
+   "tags": [
+    "홈쇼핑",
+    "판로",
+    "사회적기업"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2027-01-29T13:00:00+09:00",
+   "deadline_display": "2027.01.29",
+   "meta": {
+    "지원": "홈쇼핑 방송·수수료 우대",
+    "규모": "5개소 이내",
+    "마감": "01.29(금)13시"
+   },
+   "brief_one": "KT알파 쇼핑 방송 첫 참여 (예비)사회적기업 한정",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128357",
+   "added_at": "2026-12-13"
   }
  ],
  "clients": [
