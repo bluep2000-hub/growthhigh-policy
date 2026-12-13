@@ -27,7 +27,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
 
 /* 맨 위 배너 띠 */
-.topbar{background:#22262F;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:10px 20px}
 
 /* 첫 화면: 검정 */
 .hero{background:var(--bk);color:#fff;padding-bottom:56px}
@@ -94,8 +93,15 @@ a.ftit:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
 .qi.done .qb::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28)}
 
 /* 배너 자리 */
-.slot{margin:28px 0;border-radius:16px;background:var(--paper);border:1px dashed var(--line-2);height:150px;
+.bn{position:relative;padding-top:40px}
+.bn-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.bn-track::-webkit-scrollbar{display:none}
+.slot{flex:0 0 100%;scroll-snap-align:start;height:150px;border-radius:16px;background:var(--paper);border:1px dashed var(--line-2);
   display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--tx-3)}
+.bn-nav{position:absolute;right:14px;bottom:10px;display:flex}
+.bn-nav button{width:24px;height:24px;display:grid;place-items:center}
+.bn-nav button::after{content:"";width:8px;height:8px;border-radius:999px;background:var(--line-2);transition:width .2s var(--ease),background .2s}
+.bn-nav button[aria-current]::after{width:20px;background:var(--ink)}
 
 /* 접수 중인 사업: 지원 종류로 고르고, 줄마다 마감·사업·지원·규모 */
 .all{padding-top:64px}
@@ -131,8 +137,7 @@ a.ftit:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
 .t{font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.4}
 .row:hover .t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--tx-2);white-space:nowrap}
-.pill.new{background:var(--ind);color:#fff}
+.new{font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--ind);color:#fff}
 .s{font-size:15px;font-weight:600;color:var(--ink);line-height:1.45;min-width:0}
 .s.k{font-weight:500;color:var(--tx-2)}
 .s em{display:none;font-style:normal;font-size:12px;font-weight:700;color:var(--tx-3);margin-right:6px}
@@ -180,7 +185,6 @@ details.past .t{color:var(--tx-2)}
 }
 @media (max-width:860px){
   .wrap{padding:0 20px}
-  .topbar{font-size:13px;padding:9px 16px}
   .hd{height:64px}
   .hero{padding-bottom:44px}
   .top-row{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 0 28px}
@@ -194,7 +198,8 @@ details.past .t{color:var(--tx-2)}
   .fnum{gap:12px 28px;margin-top:20px}
   .fnum b{font-size:20px}
   .fact{padding-top:24px}
-  .slot{height:110px;margin:20px 0}
+  .bn{padding-top:28px}
+  .slot{height:110px}
   .all{padding-top:44px}
   .all-h h2{font-size:30px}
   .all-h span{font-size:17px}
@@ -224,7 +229,6 @@ details.past .t{color:var(--tx-2)}
 </style>
 </head>
 <body>
-<div class="topbar">배너 자리 (세션)</div>
 <section class="hero">
   <div class="wrap">
     <header class="hd">
@@ -259,8 +263,13 @@ details.past .t{color:var(--tx-2)}
 </section>
 
 <main class="wrap">
+  <section class="bn" id="bn" aria-label="배너">
+    <div class="bn-track" id="bnt"><div class="slot">배너 자리 1 (세션)</div><div class="slot">배너 자리 2 (툴킷)</div></div>
+    <div class="bn-nav" id="bnn"></div>
+  </section>
+
   <section class="all" id="all">
-    <div class="all-h"><h2>접수 중인 사업</h2><span id="allc"></span><div class="sort" id="sort" role="group" aria-label="순서"><button data-s="0">마감 순</button><button data-s="1">최신 순</button></div></div>
+    <div class="all-h"><h2>접수 중인 사업</h2><span id="allc"></span><div class="sort" id="sort" role="group" aria-label="순서"><button data-s="1">최신 순</button><button data-s="0">마감 순</button></div></div>
     <div class="tools">
       <div class="tabs-row">
         <div class="tabs" id="tabs" role="group" aria-label="지원 종류"></div>
@@ -300,10 +309,9 @@ const dl = p => { if (!p.deadline_iso) return null;
   const n = Math.round((new Date(p.deadline_iso.slice(0,10)+"T00:00:00") - T) / 864e5); return n >= 0 && roll(p) ? null : n; };
 const md = p => { const d = new Date(p.deadline_iso.slice(0,10)); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`; };
 const isNew = p => /^\d+$/.test(p.id) && +p.id >= NEW_FROM;
-const isCom = p => (p.industries||[]).length === 3;
 const M = (p, k) => esc((p.meta||{})[k]);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let type = "all", sortNew = false;
+let type = "all", sortNew = true;
 
 const dday = n => n === null ? ["상시",""] : n < 0 ? ["마감","past"] : n === 0 ? ["D-DAY","today"] : [`D-${n}`, n <= 7 ? "soon" : ""];
 const CH = `<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
@@ -311,11 +319,21 @@ const CH = `<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor
 /* 한 줄: 마감(D-n + 공고에 적힌 마감 글) · 기관·분야 + 사업명 · 지원 · 규모 */
 const row = (p, showNew = true) => { const n = dl(p), [t, k] = dday(n), tg = p.tags || [], due = M(p,"마감");
   const tags = [tg[2], tg[0]].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
-  const pills = (showNew && isNew(p) ? `<span class="pill new">새로 올라옴</span>` : "") + (isCom(p) ? `<span class="pill">업종 공통</span>` : "");
+  const pills = showNew && isNew(p) ? `<span class="new">NEW</span>` : "";
   return `<a class="row" href="${esc(p.file)}">
     <span class="dd"><span class="num ${k}">${t}</span>${due && due !== t ? `<small>${due}</small>` : ""}</span>
     <span class="main">${tags || pills ? `<span class="top">${tags ? `<span class="tg">${tags}</span>` : ""}${pills}</span>` : ""}<span class="t">${esc(p.title)}</span></span>
     <span class="rk"><span class="s">${M(p,"지원") ? `<em>지원</em>${M(p,"지원")}` : ""}</span><span class="s k">${M(p,"규모") ? `<em>규모</em>${M(p,"규모")}` : ""}</span></span>${CH}</a>`; };
+
+/* 배너: 한 자리에서 옆으로 넘김. 5초마다 다음 배너, 올려 두거나 초점이 있으면 멈춤 */
+{ const N = bnt.children.length; let bi = 0, hold = false;
+  bnn.innerHTML = Array.from({length: N}, (_, i) => `<button aria-label="배너 ${i + 1}"></button>`).join("");
+  const mark = () => { bi = Math.round(bnt.scrollLeft / bnt.clientWidth); [...bnn.children].forEach((b, i) => b.toggleAttribute("aria-current", i === bi)); };
+  const go = i => bnt.scrollTo({left: ((i + N) % N) * bnt.clientWidth, behavior: reduce ? "auto" : "smooth"});
+  bnt.addEventListener("scroll", mark); mark();
+  bnn.addEventListener("click", e => { const i = [...bnn.children].indexOf(e.target.closest("button")); if (i >= 0) go(i); });
+  for (const [on, v] of [["mouseenter", true], ["mouseleave", false], ["focusin", true], ["focusout", false]]) bn.addEventListener(on, () => hold = v);
+  if (!reduce && N > 1) setInterval(() => { if (!hold && !document.hidden) go(bi + 1); }, 5000); }
 
 fetch("data-full.json").then(r => r.json()).then(d => {
   const [c1, c2, c3] = IND[ind], root = document.documentElement.style;
@@ -384,16 +402,12 @@ fetch("data-full.json").then(r => r.json()).then(d => {
   const TY = d.filters.types.filter(t => open.some(has(t)));
   tabs.innerHTML = [["all", "전체", open.length], ...TY.map(t => [t, t, open.filter(has(t)).length])]
     .map(([k, lab, c]) => `<button class="tab" data-t="${esc(k)}">${esc(lab)}<b>${c}</b></button>`).join("");
-  const SLOT = `<div class="slot">배너 자리 (툴킷)</div>`;
   function render(){
     tabs.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === type));
     sort.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!+b.dataset.s === sortNew));
     let xs = type === "all" ? open : open.filter(has(type));
     if (sortNew) xs = [...xs].sort((a, b) => (+b.id||0) - (+a.id||0));
-    const h = xs.map(p => row(p));
-    /* 배너는 열 번째 줄 뒤. 줄이 적으면 목록 끝 */
-    if (h.length > 12) h.splice(10, 0, SLOT); else h.push(SLOT);
-    alllist.innerHTML = h.join("");
+    alllist.innerHTML = xs.map(p => row(p)).join("");
   }
   tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { type = b.dataset.t; render(); } });
   sort.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { sortNew = !!+b.dataset.s; render(); } });
