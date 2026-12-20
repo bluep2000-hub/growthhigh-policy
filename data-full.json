@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated_at": "2026-12-17T10:00:00+09:00",
+ "updated_at": "2026-12-20T18:00:00+09:00",
  "filters": {
   "industries": [
    "제조업",
@@ -18328,6 +18328,289 @@
    "brief_one": "예비창업자는 공고일 기준 사업자등록 미보유 필수",
    "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118436",
    "added_at": "2026-12-17"
+  },
+  {
+   "id": "639",
+   "file": "639-jongno-youth-startup-center-2027.html",
+   "title": "2027년 종로청년창업센터 입주경진대회 입주기업 모집",
+   "summary": "만 39세 이하 대표의 창업 7년 미만 기업·예비창업자 20팀에 종로청년창업센터 사무실 보증금·임대료·관리비 전액과 창업 자문 지원.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "서울 종로구"
+   ],
+   "industries": [
+    "제조업",
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-22T16:00:00+09:00",
+   "deadline_display": "2026.12.22",
+   "meta": {
+    "지원": "보증금·임대료·관리비 전액",
+    "규모": "총 20팀",
+    "마감": "12.22(화)16시"
+   },
+   "brief_one": "대표 만 39세 이하, 입주공간에 사업자등록 필수",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=180008",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "640",
+   "file": "640-content-production-6th.html",
+   "title": "2026년 콘텐츠 제작 지원사업 참여기업 6차 모집 공고",
+   "summary": "온라인 판매·예약 소상공인 20개사 내외에 상품 1종 홍보영상·이미지컷·GIF 패키지 제작비 2,349,000원(90%) 지원.",
+   "tags": [
+    "판로",
+    "콘텐츠 제작",
+    "소상공인"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-23T13:00:00+09:00",
+   "deadline_display": "2026.12.23",
+   "meta": {
+    "지원": "홍보영상 제작 2,349,000원(90%)",
+    "규모": "20개사 내외",
+    "마감": "12.23(수)13시"
+   },
+   "brief_one": "과거 지원받은 동일 상품은 재지원 불가",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128364",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "641",
+   "file": "641-detail-page-production-6th.html",
+   "title": "2026년 상세페이지 제작지원사업 참여기업 6차 모집 공고",
+   "summary": "온라인 판매용 B2C 상품 보유 소상공인 35개사 내외에 사진 15컷 이상·GIF 포함 상세페이지 제작비 1,602,000원(90%) 지원.",
+   "tags": [
+    "판로",
+    "상세페이지",
+    "소상공인"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-23T13:00:00+09:00",
+   "deadline_display": "2026.12.23",
+   "meta": {
+    "지원": "상세페이지 제작 1,602,000원(90%)",
+    "규모": "35개사 내외",
+    "마감": "12.23(수)13시"
+   },
+   "brief_one": "B2C 상품 한정, 과거 지원받은 동일 상품 제외",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128365",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "642",
+   "file": "642-dongguk-bi-chungmuro-2026.html",
+   "title": "2026 동국대학교 창업보육센터 신규 입주기업 모집",
+   "summary": "AI·플랫폼 분야 예비창업자·창업 7년 이내 기업 대상 동국대 충무로관 보육실 입주(기본 3년), 산학협력·멘토링·투자 연계 지원.",
+   "tags": [
+    "창업",
+    "입주공간",
+    "서울 중구"
+   ],
+   "industries": [
+    "지식서비스업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "창업"
+   ],
+   "deadline_iso": "2026-12-29T11:00:00+09:00",
+   "deadline_display": "2026.12.29",
+   "meta": {
+    "지원": "보육실 입주 (기본 3년)",
+    "규모": "16형 2실, 17·33·40형 각 1실",
+    "마감": "12.29(화)11시"
+   },
+   "brief_one": "AI·플랫폼 분야, 입주 시 본점 센터 이전 필수",
+   "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179910",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "643",
+   "file": "643-at-heb-central-market-2027.html",
+   "title": "2027년 H-E-B Central Market 유통망 입점 지원 사업 공고",
+   "summary": "프리미엄 가공식품 수출(예정)업체에 H-E-B Central Market 1:1 온·오프라인 상담과 '27.9 텍사스 판촉행사 참가 지원(참가비 무료).",
+   "tags": [
+    "수출",
+    "미국 유통망 입점",
+    "K-푸드"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-30T23:59:00+09:00",
+   "deadline_display": "2026.12.30",
+   "meta": {
+    "지원": "1:1 상담·현지 판촉행사(무료)",
+    "규모": "선정 수 미정",
+    "마감": "12.30(수)23:59"
+   },
+   "brief_one": "2월 마지막 주 서울 바이어 상품설명회 참석 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128422",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "644",
+   "file": "644-kotra-service-bm-2027.html",
+   "title": "2027 서비스 브랜드 마케팅(BM) 해외진출 지원사업 참가기업 모집",
+   "summary": "프랜차이즈·에듀테크·콘텐츠·ICT 등 서비스 분야 중소·중견기업 80개사에 해외진출 컨설팅·마케팅 비용 최대 45백만원(분담금 포함) 지원.",
+   "tags": [
+    "판로수출",
+    "서비스 해외진출",
+    "KOTRA"
+   ],
+   "industries": [
+    "지식서비스업",
+    "게임개발업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2026-12-31T18:00:00+09:00",
+   "deadline_display": "2026.12.31",
+   "meta": {
+    "지원": "최대 45백만원 (분담금 포함)",
+    "규모": "80개사",
+    "마감": "12.31(목)18시"
+   },
+   "brief_one": "발표 후 1주일 내 기업분담금 납부 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128368",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "645",
+   "file": "645-foodpolis-tech-commercialization-2027.html",
+   "title": "2027년도 공동기술개발(기술사업화지원) 사업",
+   "summary": "전국 식품 관련 기업 55개 과제 내외 대상 대체식품·K-소스·기능성 원료·포장·양산화 기술개발 지원(최대 70백만원, 기능성 100백만원).",
+   "tags": [
+    "식품",
+    "기술사업화",
+    "한국식품산업클러스터진흥원"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-08T13:00:00+09:00",
+   "deadline_display": "2027.01.08",
+   "meta": {
+    "지원": "최대 70백만원(기능성 100백만원)",
+    "규모": "55개 과제 내외",
+    "마감": "01.08(금)13시"
+   },
+   "brief_one": "공고일 이후 BASA 경영진단 완료 기업만 신청 가능",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128383",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "646",
+   "file": "646-foodpolis-regional-product-2027.html",
+   "title": "2027년도 공동기술개발(지역특화 상품개발) 사업",
+   "summary": "식품융합클러스터 조성사업 수행 권역 내 식품기업·거점기관 컨소시엄 13개 과제 내외 대상 지역 농·축·수산물 제품개발·사업화 지원(최대 70백만원).",
+   "tags": [
+    "식품",
+    "지역특화 상품개발",
+    "식품융합클러스터 권역"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-08T13:00:00+09:00",
+   "deadline_display": "2027.01.08",
+   "meta": {
+    "지원": "최대 70백만원",
+    "규모": "13개 과제 내외",
+    "마감": "01.08(금)13시"
+   },
+   "brief_one": "식품융합클러스터 조성사업 수행 권역 기업만 신청 가능",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128385",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "647",
+   "file": "647-functional-labeling-food-2027.html",
+   "title": "2027년도 기능성표시식품 개발 기술지원사업",
+   "summary": "전국 식품 관련 기업 25개 과제 대상 기능성원료 추천·공급, 시험분석, 표시·광고 자율심의 교육·자문 지원(기업별 최대 18백만원).",
+   "tags": [
+    "식품",
+    "기능성표시식품",
+    "한국식품산업클러스터진흥원"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "R&D"
+   ],
+   "deadline_iso": "2027-01-08T13:00:00+09:00",
+   "deadline_display": "2027.01.08",
+   "meta": {
+    "지원": "최대 18백만원(지원금 60%)",
+    "규모": "25개 과제",
+    "마감": "01.08(금)13시"
+   },
+   "brief_one": "BASA 경영진단 완료 및 기업부담금 40% 이상 필수",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128387",
+   "added_at": "2026-12-20"
+  },
+  {
+   "id": "648",
+   "file": "648-seoul-award-2027-1st.html",
+   "title": "2027년도 서울어워드(1차) 우수제품 모집 공고",
+   "summary": "서울 소재 중소기업이 직접 기획·제조한 뷰티·식품·리빙 제품 150개 내외에 선정확인서·엠블럼 제공, 라운지 전시 지원.",
+   "tags": [
+    "판로",
+    "우수제품 선정",
+    "서울 한정"
+   ],
+   "industries": [
+    "제조업"
+   ],
+   "sub_industries": [],
+   "types": [
+    "판로수출"
+   ],
+   "deadline_iso": "2027-01-15T14:00:00+09:00",
+   "deadline_display": "2027.01.15",
+   "meta": {
+    "지원": "선정확인서·엠블럼·라운지 전시",
+    "규모": "150개 내외 제품",
+    "마감": "01.15(금)14시"
+   },
+   "brief_one": "파인드시스템·T-MY DATA 정보제공동의 필수",
+   "source_url": "https://www.sba.seoul.kr/Pages/BusinessApply/PostingDetail.aspx?p=0&mid=250b5168-81fa-f111-b404-d4f5ef4a1e33",
+   "added_at": "2026-12-20"
   }
  ],
  "clients": [
