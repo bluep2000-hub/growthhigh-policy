@@ -211,6 +211,11 @@ def finalize(job_path, entry_path, do_push=True):
     # summary로 폴백 렌더링함).
     entry.setdefault("brief_one", "")
 
+    # 목록 거르기용 칸(대상·지역·기업 형태·수출 실적 등) — 검토서 HTML에서 뽑는다.
+    # 클라이언트페이지 「추천 지원사업」 담당자 편집이 이 칸으로 목록을 좁힌다.
+    import classify_fields
+    classify_fields.apply(entry, html)
+
     # data-full.json 삽입
     if entry["types"][0] not in data["filters"]["types"]:
         data["filters"]["types"].append(entry["types"][0])
